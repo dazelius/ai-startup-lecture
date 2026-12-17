@@ -126,7 +126,7 @@ const server = http.createServer(async (req, res) => {
       const ping = setInterval(() => res.write(': ping\n\n'), 20000); req.on('close', () => clearInterval(ping));
       return;
     }
-    if (m === 'GET' && p === '/api') return send(res, 200, { help: 'AGENTS.md 참고', endpoints: ['GET /api/slides', 'GET /api/slides/:page', 'POST /api/slides/:page/claim', 'DELETE /api/slides/:page/claim', 'PUT /api/slides/:page', 'PATCH /api/slides/:page/items/:itemId', 'POST /api/slides', 'DELETE /api/slides/:page', 'POST /api/slides/:page/move', 'GET /api/activity', 'GET /api/deck'] });
+    if (m === 'GET' && p === '/api') return send(res, 200, { help: 'AGENTS.md 참고', endpoints: ['GET /api/slides', 'GET /api/slides/:page', 'POST /api/slides/:page/claim', 'DELETE /api/slides/:page/claim', 'PUT /api/slides/:page', 'PATCH /api/slides/:page/items/:itemId', 'POST /api/slides', 'DELETE /api/slides/:page', 'POST /api/slides/:page/move', 'GET /api/activity', 'GET /api/deck', 'POST /api/assets'] });
     if (m === 'GET' && p === '/api/slides') return send(res, 200, { rev, title: state.document.title, pages: summary() });
     if (m === 'GET' && p === '/api/deck') return send(res, 200, { rev, document: state.document });
     if (m === 'GET' && p === '/api/activity') return send(res, 200, { rev, activity });
@@ -200,6 +200,29 @@ const server = http.createServer(async (req, res) => {
       rev++; state.document.slides.splice(i, 1); state.document.slides.splice(to, 0, slide);
       log(agent, `${i + 1}p → ${to + 1}p 이동`); scheduleSave(); pushDeck(agent);
       return send(res, 200, { rev, pages: summary() });
+    }
+    // 이미지·HTML 리소스 올리기 → assetId 를 받아 image/html 항목에 쓴다
+    if (m === 'POST' && p === '/api/assets') {
+      const body = await readBodyOnce();
+      let asset;
+      if (body.kind === 'html') {
+        if (typeof body.code !== 'string' || !body.code.trim()) return send(res, 400, { error: 'code(HTML 전체)가 필요합니다' });
+        if (Buffer.byteLength(body.code) > 40 * 1024 * 1024) return send(res, 400, { error: 'HTML은 40MB 이하' });
+        asset = { kind: 'html', code: body.code, name: String(body.name || 'HTML').slice(0, 150) };
+      } else {
+        let data = body.data;
+        if (!data && body.path) { // 서버와 같은 컴퓨터의 파일 경로로도 받는다
+          const buf = fs.readFileSync(path.resolve(ROOT, body.path));
+          const ext = path.extname(body.path).slice(1).toLowerCase().replace('jpg', 'jpeg');
+          data = `data:image/${ext};base64,${buf.toString('base64')}`;
+        }
+        if (typeof data !== 'string' || !/^data:image\/(png|jpeg|webp|gif|avif);base64,[A-Za-z0-9+/=]+$/.test(data)) return send(res, 400, { error: 'data 는 data:image/(png|jpeg|webp|gif|avif);base64,… 형식이거나 path 로 파일을 주세요' });
+        if (data.length > 23 * 1024 * 1024) return send(res, 400, { error: '이미지는 16MB 이하' });
+        asset = { data, width: num(Number(body.width), 1, 100000, 1600), height: num(Number(body.height), 1, 100000, 900), name: String(body.name || '이미지').slice(0, 150) };
+      }
+      const id = uid(); rev++; state.assets[id] = asset;
+      log(agent, `리소스 추가 · ${asset.name}`); scheduleSave(); pushDeck(agent);
+      return send(res, 201, { assetId: id, rev });
     }
     if (m === 'POST' && p === '/api/slides') {
       const body = await readBodyOnce();

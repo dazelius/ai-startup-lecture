@@ -31,6 +31,7 @@
 | `DELETE /api/slides/:page` | 페이지 삭제 `{baseRev}` |
 | `POST /api/slides/:page/move` | 순서 이동 `{to:N}` |
 | `GET /api/activity` | 최근 변경 기록 |
+| `POST /api/assets` | 이미지 올리기 `{path:"assets/x.png", name, width, height}` 또는 `{data:"data:image/png;base64,…"}`, HTML은 `{kind:"html", code, name}`. 응답의 `assetId`를 항목에 쓴다 |
 
 ```bash
 A='-H content-type:application/json -H X-Agent:writer-1'
@@ -51,7 +52,9 @@ curl -s -X DELETE $A localhost:4777/api/slides/5/claim
 - **shape**: `{kind:"shape", shape:"rect|round|ellipse|line|arrow|taper", fill, stroke}`
 - **markdown**: `{kind:"markdown", text, size}`. 표나 목록을 빠르게 넣을 때 씁니다.
 - **link**: `{kind:"link", url, name}`
-- 이미지·HTML·영상 파일은 서버 API로 넣을 수 없습니다. 브라우저에서 넣어 달라고 사람에게 요청하세요.
+- **image**: `{kind:"image", assetId, x,y,w,h}`. 먼저 `POST /api/assets`로 올려 `assetId`를 받는다. `w:h`는 원본 비율에 맞춘다.
+- **html**: `{kind:"html", assetId}`. 슬라이드 안에서 실행되는 인터랙티브 요소(퀴즈, 시뮬레이터). 이미지·CSS·스크립트를 한 파일에 넣는다.
+- 이미지 파일은 `assets/` 폴더에 두고 출처를 `assets/SOURCES.md`와 해당 페이지 대본에 적는다. 게임 화면은 공식 스토어·보도자료 페이지의 이미지를 쓴다.
 
 ## 디자인 규칙
 
