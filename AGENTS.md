@@ -59,6 +59,16 @@ curl -s -X DELETE $A localhost:4777/api/slides/5/claim
 - **html**: `{kind:"html", assetId}`. 슬라이드 안에서 실행되는 인터랙티브 요소(퀴즈, 시뮬레이터). 이미지·CSS·스크립트를 한 파일에 넣는다.
 - 이미지 파일은 `assets/` 폴더에 두고 출처를 `assets/SOURCES.md`와 해당 페이지 대본에 적는다. 게임 화면은 공식 스토어·보도자료 페이지의 이미지를 쓴다.
 
+## 발표 효과 (fx)
+
+항목과 슬라이드에 `fx`를 붙이면 발표 보기에서 동작합니다. 편집 화면 오른쪽 "효과" 패널에서도 같은 값을 고칩니다.
+
+- 항목 `fx`: `build`(1부터, n번째 클릭에 등장), `effect`(`fade` `rise` `zoom` `left` `right` `blur` `type` `count`), `dur`(ms), `key`(앞뒤 페이지에서 같은 key면 매직 무브로 이어짐), `radius`, `shadow`, `textShadow`
+  - 이미지 전용: `fit:"cover"`(꽉 채우기), `filter`(`gray` `dark` `warm` `blur`), `slowZoom:true`(발표 중 천천히 확대)
+  - `count`는 글 속 숫자를 0부터 세어 올립니다. 큰 숫자 한 개짜리 글상자에 씁니다.
+- 슬라이드 `fx`: `transition`(`fade` `push` `zoom` `magic`), `gradient:[색1, 색2, 각도]`, `bgAsset`(배경 이미지 assetId), `overlay`(0~0.8, 배경 위를 어둡게)
+- 빌드는 한 페이지에 3~4단계 이하로. 모든 요소에 효과를 걸지 말고, 말할 순서대로 드러낼 것만 겁니다.
+
 ## 디자인 규칙
 
 - 색: 글자 `#303b34`, 강조 `#b64e24`, 보조 `#747d6b`, 배경 `#fffefa`, 카드 `#f6efe4`/`#eef0ea`, 섹션 표지 배경 `#22302a`.
