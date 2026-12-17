@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#fffefa;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#303b34}
+.wrap{height:100%;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:3vw;padding:4vh 3vw}
+.ad{background:#22302a;color:#fffefa;border-radius:2.4vh;padding:4vh 2.4vw;display:flex;flex-direction:column;justify-content:space-between}
+.ad small{opacity:.6;font-size:2.2vh}.ad h2{font-size:4.6vh;margin:1.5vh 0;line-height:1.25}.ad p{font-size:2.4vh;opacity:.8;margin:0}
+.ad button{margin-top:3vh;background:#b64e24;color:#fff;border:0;border-radius:1.4vh;font-size:3vh;font-weight:700;padding:2vh;cursor:pointer}
+.right{display:flex;flex-direction:column;min-width:0}
+.step{font-size:2.4vh;color:#747d6b;margin-bottom:1vh}
+.rule{display:flex;align-items:center;gap:1vw;font-size:3.2vh;font-weight:700}
+.rule input{width:7vw;font-size:3.2vh;font-weight:800;text-align:center;border:2px solid #d6dace;border-radius:1vh;padding:.6vh;color:#b64e24;background:#fff}
+.rule input:disabled{background:#f6efe4;border-color:#f6efe4}
+.ctl{display:flex;gap:1vw;margin:2.5vh 0 1.5vh}
+.ctl button{font-size:2.4vh;padding:1.4vh 1.6vw;border-radius:1.2vh;border:1px solid #d6dace;background:#fff;cursor:pointer;font-weight:700}
+.ctl button.main{background:#303b34;color:#fff;border-color:#303b34}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:.6vh;align-content:start;max-width:100%}
+.dot{aspect-ratio:1;border-radius:50%;background:#e6e1d6;transition:background .2s,transform .2s}
+.dot.seen{background:#b9b3a6}.dot.hit{background:#b64e24;transform:scale(1.25)}
+.res{font-size:3.4vh;font-weight:800;min-height:5vh;margin-top:1vh}.res.go{color:#2f6b4f}.res.no{color:#b64e24}
+</style></head><body><div class="wrap">
+<div class="ad"><div><small>광고 · 출시 전</small><h2>퇴근 후 30분,<br>우리 동네 배드민턴 번개</h2><p>같은 동네, 같은 실력끼리만 모여요.</p></div><button id="cta">사전 신청하기 →</button></div>
+<div class="right">
+<div class="step">① 결과를 보기 전에 기준부터</div>
+<div class="rule">100명 중 <input id="th" type="number" min="1" max="100" value="5"> 명 이상 신청하면 만든다</div>
+<div class="ctl"><button class="main" id="run">100명에게 보여주기</button><button id="reset">다시</button></div>
+<div class="step">② 노출 <span id="seen">0</span>명 · 신청 <b id="hits">0</b>명</div>
+<div class="dots" id="dots"></div>
+<div class="res" id="res"></div></div></div>
+<script>
+const dots=document.getElementById('dots'),th=document.getElementById('th');let timer=null,manual=0;
+for(let i=0;i<100;i++){const d=document.createElement('div');d.className='dot';dots.append(d);}
+function reset(){clearInterval(timer);timer=null;manual=0;th.disabled=false;[...dots.children].forEach(d=>d.className='dot');set(0,0);document.getElementById('res').textContent='';document.getElementById('res').className='res';}
+function set(s,h){document.getElementById('seen').textContent=s;document.getElementById('hits').textContent=h;}
+document.getElementById('reset').onclick=reset;
+// 발표자가 누르는 버튼: 청중이 '신청'을 외칠 때마다 한 명씩 늘린다
+document.getElementById('cta').onclick=()=>{manual++;const free=[...dots.children].filter(d=>!d.classList.contains('hit'));if(free.length){const d=free[Math.floor(Math.random()*free.length)];d.className='dot hit';}document.getElementById('hits').textContent=dots.querySelectorAll('.hit').length;};
+document.getElementById('run').onclick=()=>{if(timer)return;th.disabled=true;const rate=0.02+Math.random()*0.07;let i=0;const order=[...Array(100).keys()].sort(()=>Math.random()-.5);
+timer=setInterval(()=>{const d=dots.children[order[i]];if(!d.classList.contains('hit'))d.className='dot '+(Math.random()<rate?'hit':'seen');i++;const h=dots.querySelectorAll('.hit').length;set(i,h);
+if(i>=100){clearInterval(timer);timer=null;const ok=h>=Number(th.value);const r=document.getElementById('res');r.className='res '+(ok?'go':'no');r.textContent=ok?`신청 ${h}명 ≥ 기준 ${th.value}명 → 다음 단계로`:`신청 ${h}명 < 기준 ${th.value}명 → 가설을 고친다`;}},45);};
+</script></body></html>

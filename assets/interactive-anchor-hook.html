@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#fffefa;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#303b34}
+.wrap{height:100%;display:flex;flex-direction:column;padding:3.5vh 3vw}
+h1{margin:0 0 2.5vh;font-size:5.2vh;font-weight:800}h1 small{font-size:2.6vh;color:#747d6b;font-weight:400;margin-left:1vw}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2vh 1.5vw}
+.card{perspective:1200px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.card.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:2vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2vh 1.5vw}
+.front{background:#22302a;color:#fffefa}.front b{font-size:4.6vh}.front span{font-size:2.3vh;opacity:.6;margin-top:1vh}
+.back{background:#f6efe4;transform:rotateY(180deg)}
+.back .a{font-size:2.6vh;color:#747d6b}.back .a b{display:block;font-size:3.6vh;color:#303b34;margin:.3vh 0 1.4vh}
+.back .h{font-size:2.6vh;color:#b64e24}.back .h b{display:block;font-size:3.6vh;margin-top:.3vh}
+.card.you .front{background:#b64e24}
+</style></head><body><div class="wrap"><h1>익숙한 것 + 한 겹 = ? <small>카드를 눌러 정답 확인</small></h1><div class="grid" id="g"></div></div>
+<script>
+const games=[
+['Vampire Survivors','2021 · 솔로 개발','모바일 게임 Magic Survival','캐슬바니아풍 + 끝없는 몬스터 물량'],
+['Balatro','2024 · 솔로 개발','포커 족보','로그라이크 덱빌딩'],
+['Palworld','2024 · Pocketpair','Ark · Rust식 생존 제작','몬스터를 모아 일 시키기'],
+['포트나이트 배틀로얄','2017 · Epic','PUBG식 배틀로얄','건설 + 무료'],
+['어몽어스','2018 · 3인 팀','마피아 게임','우주선 미션 + 투표'],
+['우리 팀','?','이미 쓰이는 방식은?','우리 고객만의 한 겹은?']];
+const g=document.getElementById('g');
+games.forEach(([n,m,a,h],i)=>{const c=document.createElement('div');c.className='card'+(i===5?' you':'');
+c.innerHTML=`<div class="inner"><div class="face front"><b>${n}</b><span>${m}</span></div><div class="face back"><div class="a">앵커<b>${a}</b></div><div class="h">+ 훅<b>${h}</b></div></div></div>`;
+c.onclick=()=>c.classList.toggle('open');g.append(c);});
+</script></body></html>
