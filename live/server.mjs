@@ -16,7 +16,7 @@ const HOST = arg('host', '127.0.0.1');
 const DATA = path.resolve(ROOT, arg('data', 'deck/AI시대-선택받는-창업아이디어.memo.json'));
 const APP = path.resolve(ROOT, arg('app', 'tools/슬라이드-메모장.html'));
 const HTML_OUT = DATA.replace(/\.memo\.json$/, '.html');
-const CLIENT = fs.readFileSync(path.join(ROOT, 'live/client.js'), 'utf8');
+const CLIENT_PATH = path.join(ROOT, 'live/client.js'); // 요청마다 읽어서, client.js 를 고치면 새로고침만으로 반영된다
 const W = 960, H = 540, KINDS = ['text', 'code', 'markdown', 'image', 'html', 'video', 'link', 'shape'];
 const CLAIM_MS = 3 * 60 * 1000;
 
@@ -98,7 +98,7 @@ function injectedApp(live) {
     // 메모장 스크립트는 하나의 즉시 실행 함수 안에 있으므로, 그 함수가 닫히기 직전에 넣어야 deck·render 등에 닿는다.
     const end = app.lastIndexOf('\n})();\n</script>');
     if (end < 0) throw new Error('메모장 HTML 구조가 달라 실시간 스크립트를 넣지 못했습니다');
-    app = app.slice(0, end) + '\n' + CLIENT + app.slice(end);
+    app = app.slice(0, end) + '\n' + fs.readFileSync(CLIENT_PATH, 'utf8') + app.slice(end);
   }
   return app;
 }
