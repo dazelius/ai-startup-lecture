@@ -2,8 +2,11 @@
 // 메모장 스크립트의 전역 바인딩(deck, assets, selected, render, changed, toast)을 그대로 쓴다.
 (() => {
   const me = 'b-' + Math.random().toString(36).slice(2, 8);
-  let serverJSON = '', applying = false, pending = null, pushTimer = null, lastPresence = null;
-  const docJSON = d => JSON.stringify({ title: d.title, slides: d.slides });
+  // base: 서버에서 마지막으로 확인한 각 페이지의 JSON. 화면의 페이지가 base 와 다르면 "아직 안 보낸 내 편집"이다.
+  const base = new Map(); let baseOrder = '', baseTitle = '';
+  let applying = false, pushTimer = null, pushing = null, lastPresence = null, synced = false;
+  const J = x => JSON.stringify(x);
+  const dirty = s => !base.has(s.id) || base.get(s.id) !== J(s);
 
   const panel = document.createElement('div');
   panel.id = 'live-panel';
@@ -12,44 +15,93 @@
   document.body.append(panel);
   const conn = t => { document.getElementById('live-conn').textContent = t; };
 
-  function editing() {
+  function editingSlideId() {
     const a = document.activeElement;
-    return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && a.id !== 'paste-target') || document.querySelector('dialog[open]');
+    const typing = a && (a.isContentEditable || /^(INPUT|TEXTAREA)$/.test(a.tagName)) && $('canvas')?.contains(a);
+    return typing ? deck.activeId : null;
   }
-  function apply(data) {
+
+  // 서버 → 화면. 내가 고치고 있거나 아직 보내지 않은 페이지는 절대 덮지 않는다.
+  function merge(msg, initial) {
     applying = true;
     try {
-      const keepActive = deck?.activeId, keepSel = selected;
-      deck = { ...data.document, slides: data.document.slides };
-      if (keepActive && deck.slides.some(s => s.id === keepActive)) deck.activeId = keepActive;
-      else if (!deck.slides.some(s => s.id === deck.activeId)) deck.activeId = deck.slides[0].id;
-      assets = data.assets || {};
+      if (msg.assetsAdded) Object.assign(assets, msg.assetsAdded);
+      const incoming = new Map(msg.slides.map(x => [x.slide.id, x.slide]));
+      if (initial) deck.slides = []; // 첫 연결: 화면 문서는 버리고 서버 문서를 그대로 쓴다 (메모장이 불러올 때 id를 새로 만들기 때문)
+      const local = new Map(deck.slides.map(s => [s.id, s]));
+      const editingId = editingSlideId();
+      let currentChanged = false;
+      const keep = id => !initial && (id === editingId || (local.has(id) && dirty(local.get(id))));
+      // 페이지 내용
+      for (const [id, s] of incoming) {
+        if (keep(id)) { base.set(id, J(s)); continue; } // 서버 버전을 기준으로 기억하되 화면은 내 것을 유지 → 다음 동기화 때 내 것이 이긴다
+        base.set(id, J(s));
+        if (!local.has(id) || J(local.get(id)) !== J(s)) { local.set(id, s); if (id === deck.activeId) currentChanged = true; }
+      }
+      // 서버에서 사라진 페이지: 내가 손대지 않은 것만 지운다
+      for (const id of [...local.keys()]) if (!incoming.has(id) && base.has(id) && !keep(id)) { local.delete(id); base.delete(id); if (id === deck.activeId) currentChanged = true; }
+      // 순서: 서버 순서를 따르고, 아직 서버에 없는 내 새 페이지는 원래 자리 근처에 둔다
+      const order = msg.order.filter(id => local.has(id));
+      const mine = deck.slides.filter(s => local.has(s.id) && !incoming.has(s.id));
+      const next = order.map(id => local.get(id));
+      for (const s of mine) { const at = deck.slides.indexOf(s); next.splice(Math.min(at, next.length), 0, s); }
+      const orderChanged = next.map(s => s.id).join() !== deck.slides.map(s => s.id).join();
+      deck.slides = next; baseOrder = msg.order.join(); baseTitle = msg.title;
+      if (initial || !editingId) deck.title = msg.title;
+      if (initial && !deck.slides.some(s => s.id === deck.activeId)) deck.activeId = (msg.activeId && deck.slides.some(s => s.id === msg.activeId)) ? msg.activeId : deck.slides[0].id;
+      if (!deck.slides.some(s => s.id === deck.activeId)) { deck.activeId = deck.slides[0].id; currentChanged = true; }
       const cur = deck.slides.find(s => s.id === deck.activeId);
-      selected = cur && cur.items.some(i => i.id === keepSel) ? keepSel : null;
-      serverJSON = docJSON(deck);
-      render();
+      if (selected && !cur.items.some(i => i.id === selected)) selected = null;
+      if (initial) render();
+      else if (currentChanged) { renderCanvas(); renderThumbs(); }
+      else if (orderChanged || msg.slides.length) renderThumbs();
     } finally { applying = false; }
     decorate();
   }
-  function tryPending() {
-    if (!pending) return;
-    if (editing()) return setTimeout(tryPending, 800);
-    const d = pending; pending = null; apply(d);
-    if (d.by && d.by !== 'server') try { toast(d.by + ' 님의 수정이 반영됐어요'); } catch {}
-  }
+
+  // 화면 → 서버. 바뀐 페이지만 보낸다.
   async function push() {
-    if (typeof deck === 'undefined' || !deck) return;
-    const j = docJSON(deck);
-    if (j === serverJSON) return;           // 페이지 이동처럼 내용이 그대로면 보내지 않는다
-    serverJSON = j;
-    try {
-      const used = {}; for (const s of deck.slides) for (const it of s.items) if (it.assetId && assets[it.assetId]) used[it.assetId] = assets[it.assetId];
-      const r = await fetch('/api/deck', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ document: deck, assets: used, client: me, by: '브라우저' }) });
-      if (!r.ok) { const e = await r.json().catch(() => ({})); toast('서버 저장 실패: ' + (e.error || r.status)); }
-    } catch { conn('끊김 · 다시 연결 중'); }
+    if (!synced) return;
+    if (pushing) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 300); return; }
+    const put = deck.slides.filter(dirty).map(s => ({ slide: s }));
+    const ids = new Set(deck.slides.map(s => s.id));
+    const deleted = [...base.keys()].filter(id => !ids.has(id));
+    const order = deck.slides.map(s => s.id);
+    const orderChanged = order.join() !== baseOrder, titleChanged = deck.title !== baseTitle;
+    if (!put.length && !deleted.length && !orderChanged && !titleChanged) return;
+    const used = {}; for (const x of put) for (const it of x.slide.items) if (it.assetId && assets[it.assetId]) used[it.assetId] = assets[it.assetId];
+    const sent = put.map(x => [x.slide.id, J(x.slide)]);
+    pushing = fetch('/api/sync', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client: me, put, deleted, order: orderChanged ? order : undefined, title: titleChanged ? deck.title : undefined, assets: used }) })
+      .then(async r => {
+        if (!r.ok) { const e = await r.json().catch(() => ({})); toast('서버 저장 실패: ' + (e.error || r.status)); return; }
+        for (const [id, j] of sent) base.set(id, j);
+        for (const id of deleted) base.delete(id);
+        baseOrder = order.join(); baseTitle = deck.title;
+      })
+      .catch(() => conn('끊김 · 다시 연결 중'))
+      .finally(() => { pushing = null; if (deck.slides.some(dirty)) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 400); } });
   }
   const origChanged = changed;
-  changed = function (...a) { const r = origChanged.apply(this, a); if (!applying) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 500); } return r; };
+  changed = function (...a) { const r = origChanged.apply(this, a); if (!applying) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 350); holdCurrent(); } return r; };
+
+  // 사람이 만지는 페이지는 "사용자" 이름으로 잠가서 에이전트가 못 건드리게 한다.
+  let held = null, lastTouch = 0;
+  async function holdCurrent() {
+    lastTouch = Date.now();
+    const id = deck.activeId;
+    if (held === id) return;
+    if (held) fetch(`/api/slides/${held}/claim?agent=${encodeURIComponent('사용자')}`, { method: 'DELETE' }).catch(() => {});
+    held = id;
+    fetch(`/api/slides/${id}/claim?agent=${encodeURIComponent('사용자')}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ note: '직접 편집 중', seconds: 120, force: true }) }).catch(() => {});
+  }
+  for (const ev of ['pointerdown', 'keydown', 'input']) document.addEventListener(ev, e => { if (e.isTrusted && (e.target.closest?.('#canvas') || ev !== 'pointerdown')) holdCurrent(); }, true);
+  setInterval(() => {
+    if (!held) return;
+    if (Date.now() - lastTouch > 90000) { fetch(`/api/slides/${held}/claim?agent=${encodeURIComponent('사용자')}`, { method: 'DELETE' }).catch(() => {}); held = null; return; }
+    fetch(`/api/slides/${held}/claim?agent=${encodeURIComponent('사용자')}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ note: '직접 편집 중', seconds: 120, force: true }) }).catch(() => {});
+    if (deck.activeId !== held && Date.now() - lastTouch < 5000) holdCurrent();
+  }, 20000);
+  addEventListener('pagehide', () => { if (held) navigator.sendBeacon?.(`/api/slides/${held}/claim/release?agent=${encodeURIComponent('사용자')}`); });
 
   function decorate() {
     const p = lastPresence; if (!p) return;
@@ -76,13 +128,16 @@
   function start() {
     if (typeof ready === 'undefined' || !ready) return setTimeout(start, 100);
     const es = new EventSource('/events');
-    es.addEventListener('deck', e => {
+    es.addEventListener('deck', e => { // 처음 연결(또는 재연결) 때 서버 문서 전체
       const d = JSON.parse(e.data);
-      if (d.client === me) return;
-      if (docJSON(d.document) === docJSON(deck) && !d.initial) { serverJSON = docJSON(deck); return; }
-      if (editing() && !d.initial) { pending = d; return tryPending(); }
-      apply(d);
-      if (!d.initial && d.by) try { toast(d.by + ' 님의 수정이 반영됐어요'); } catch {}
+      merge({ slides: d.document.slides.map(slide => ({ slide })), order: d.document.slides.map(s => s.id), title: d.document.title, activeId: d.document.activeId, assetsAdded: d.assets }, !synced);
+      synced = true; push();
+    });
+    es.addEventListener('patch', e => {
+      const d = JSON.parse(e.data);
+      if (d.client === me) { for (const x of d.slides) if (!deck.slides.some(s => s.id === x.slide.id && dirty(s))) base.set(x.slide.id, J(x.slide)); baseOrder = d.order.join(); return; }
+      merge(d, false);
+      if (d.by && d.by !== '사용자') try { toast(d.by + ' 님의 수정이 반영됐어요'); } catch {}
     });
     es.addEventListener('presence', e => showPresence(JSON.parse(e.data)));
     es.onerror = () => conn('끊김 · 다시 연결 중');
@@ -178,6 +233,6 @@
     }
   }, true);
 
-  window.__live = { get deck() { return deck; }, edit(fn) { fn(deck); changed(); } }; // 디버그·테스트용
+  window.__live = { get deck() { return deck; }, edit(fn) { fn(deck); changed(); }, base }; // 디버그·테스트용
   start();
 })();

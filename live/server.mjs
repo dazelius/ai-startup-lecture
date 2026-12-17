@@ -27,6 +27,11 @@ const slideRev = new Map(state.document.slides.map(s => [s.id, rev]));
 const claims = new Map();                                 // slideId -> {agent, until, note}
 const activity = [];                                      // 최근 변경 기록
 const clients = new Set();
+const HUMAN = '사용자';                                   // 브라우저에서 사람이 고칠 때의 이름. 사람의 편집은 항상 이긴다
+const HISTORY = path.join(ROOT, 'live/history.jsonl');    // 페이지별 변경 전·후 기록 (되살리기용, 커밋하지 않음)
+function record(by, before, after, what) {
+  try { fs.appendFileSync(HISTORY, JSON.stringify({ at: new Date().toISOString(), rev, by, what, id: (after || before)?.id, before: before || null, after: after || null }) + '\n'); } catch (e) { console.error('기록 실패', e.message); }
+}
 
 const uid = () => crypto.randomUUID();
 function log(by, what) { activity.unshift({ at: new Date().toISOString(), rev, by, what }); activity.length = Math.min(activity.length, 200); console.log(`[r${rev}] ${by}: ${what}`); }
@@ -39,6 +44,8 @@ function summary() {
 
 // ---- 저장 ----
 let saveTimer = null;
+function saveNowSync() { clearTimeout(saveTimer); state.savedAt = Date.now(); fs.writeFileSync(DATA + '.tmp', JSON.stringify(state, null, 1)); fs.renameSync(DATA + '.tmp', DATA); }
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { try { saveNowSync(); console.log('종료 전 저장 완료'); } finally { process.exit(0); } });
 function scheduleSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
@@ -68,7 +75,12 @@ function cleanSlide(s, keepId) {
 
 // ---- 브로드캐스트 ----
 function broadcast(event, data) { const msg = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`; for (const c of clients) c.res.write(msg); }
-function pushDeck(by, client = null) { broadcast('deck', { rev, by, client, document: state.document, assets: state.assets }); broadcast('presence', presence()); }
+let sentAssets = new Set(Object.keys(state.assets));
+function pushDeck(by, client = null) {
+  const assetsAdded = {}; for (const [k, v] of Object.entries(state.assets)) if (!sentAssets.has(k)) { assetsAdded[k] = v; sentAssets.add(k); }
+  broadcast('patch', { rev, by, client, title: state.document.title, order: state.document.slides.map(s => s.id), slides: state.document.slides.map(s => ({ slide: s, rev: slideRev.get(s.id) || 0 })), assetsAdded });
+  broadcast('presence', presence());
+}
 function presence() { return { claims: summary().filter(s => s.claimedBy).map(s => ({ page: s.page, id: s.id, agent: s.claimedBy, note: s.claimNote })), activity: activity.slice(0, 8), viewers: clients.size }; }
 
 // ---- 페이지 찾기: 번호(1부터) 또는 id ----
@@ -80,7 +92,7 @@ function findSlide(key) {
 }
 function checkClaim(slide, agent, force) {
   const c = liveClaims().get(slide.id);
-  if (c && c.agent !== agent && !force) { const e = new Error(`${c.agent} 가 이 페이지를 편집 중입니다 (${Math.ceil((c.until - Date.now()) / 1000)}초 남음). 다른 페이지를 고르거나 잠시 뒤 다시 시도하세요.`); e.status = 423; e.extra = { claimedBy: c.agent }; throw e; }
+  if (c && c.agent !== agent && (!force || c.agent === HUMAN)) { const e = new Error(`${c.agent} 가 이 페이지를 편집 중입니다 (${Math.ceil((c.until - Date.now()) / 1000)}초 남음). 다른 페이지를 고르거나 잠시 뒤 다시 시도하세요.`); e.status = 423; e.extra = { claimedBy: c.agent, humanEditing: c.agent === HUMAN }; throw e; }
 }
 function checkRev(slide, baseRev) {
   const cur = slideRev.get(slide.id) || 0;
@@ -131,7 +143,44 @@ const server = http.createServer(async (req, res) => {
     if (m === 'GET' && p === '/api/deck') return send(res, 200, { rev, document: state.document });
     if (m === 'GET' && p === '/api/activity') return send(res, 200, { rev, activity });
 
-    // 브라우저가 문서 전체를 보낸다
+    // 브라우저(사람)가 바뀐 페이지만 보낸다. 사람의 편집은 잠금과 rev 를 무시하고 항상 반영한다 (덮어쓴 쪽은 history 에 남는다).
+    if (m === 'POST' && p === '/api/sync') {
+      const body = await readBodyOnce();
+      const by = HUMAN, slides = state.document.slides, touched = [];
+      for (const raw of body.put || []) {
+        const next = cleanSlide(raw.slide);
+        const i = slides.findIndex(x => x.id === next.id);
+        if (i >= 0 && JSON.stringify(slides[i]) === JSON.stringify(next)) continue;
+        record(by, i >= 0 ? slides[i] : null, next, i >= 0 ? 'put' : 'add'); rev++;
+        if (i >= 0) slides[i] = next; else slides.push(next);
+        slideRev.set(next.id, rev); touched.push(next.id);
+      }
+      for (const id of body.deleted || []) {
+        const i = slides.findIndex(x => x.id === id); if (i < 0 || slides.length <= 1) continue;
+        record(by, slides[i], null, 'delete'); rev++; slides.splice(i, 1); claims.delete(id); touched.push(id);
+      }
+      if (Array.isArray(body.order)) { // 사람의 순서를 따르되, 그 사이 에이전트가 추가한 페이지는 원래 자리 근처에 남긴다
+        const pos = new Map(body.order.map((id, k) => [id, k]));
+        const known = slides.filter(x => pos.has(x.id)).sort((a, b) => pos.get(a.id) - pos.get(b.id));
+        const out = []; let k = 0;
+        for (const x of slides) out.push(pos.has(x.id) ? known[k++] : x);
+        if (out.map(x => x.id).join() !== slides.map(x => x.id).join()) { rev++; state.document.slides = out; touched.push('order'); }
+      }
+      if (typeof body.title === 'string' && body.title && body.title !== state.document.title) { rev++; state.document.title = body.title.slice(0, 100); touched.push('title'); }
+      if (body.assets && typeof body.assets === 'object') for (const [k, v] of Object.entries(body.assets)) if (!state.assets[k]) { state.assets[k] = v; sentAssets.add(k); }
+      if (touched.length) {
+        const pages = touched.filter(t => t !== 'order' && t !== 'title').map(id => state.document.slides.findIndex(x => x.id === id) + 1).filter(n => n > 0);
+        log(by, pages.length ? `${pages.join(', ')}p 편집` : (touched.includes('order') ? '순서 변경' : '제목 변경')); scheduleSave(); pushDeck(by, body.client || null);
+      }
+      return send(res, 200, { rev, revs: Object.fromEntries(state.document.slides.map(x => [x.id, slideRev.get(x.id) || 0])) });
+    }
+    if (m === 'GET' && p === '/api/history') {
+      const id = url.searchParams.get('slide'); const lim = Number(url.searchParams.get('limit') || 30);
+      let lines = []; try { lines = fs.readFileSync(HISTORY, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch {}
+      if (id) lines = lines.filter(l => l.id === id);
+      return send(res, 200, { entries: lines.slice(-lim).reverse() });
+    }
+    // 브라우저가 문서 전체를 보낸다 (예전 방식, 호환용)
     if (m === 'PUT' && p === '/api/deck') {
       const body = await readBodyOnce();
       if (!body.document || !Array.isArray(body.document.slides)) return send(res, 400, { error: 'document 가 필요합니다' });
@@ -158,7 +207,7 @@ const server = http.createServer(async (req, res) => {
         const body = await readBodyOnce();
         checkClaim(slide, agent, body.force); checkRev(slide, body.baseRev);
         const next = cleanSlide(body.slide, slide.id);
-        rev++; state.document.slides[i] = next; slideRev.set(next.id, rev);
+        record(agent, slide, next, 'put'); rev++; state.document.slides[i] = next; slideRev.set(next.id, rev);
         log(agent, `${i + 1}p 수정${body.note ? ' · ' + body.note : ''}`); scheduleSave(); pushDeck(agent);
         return send(res, 200, { page: i + 1, rev, slide: next });
       }
@@ -166,7 +215,7 @@ const server = http.createServer(async (req, res) => {
         const body = await readBodyOnce();
         checkClaim(slide, agent, body.force); checkRev(slide, body.baseRev ?? url.searchParams.get('baseRev'));
         if (state.document.slides.length <= 1) return send(res, 400, { error: '마지막 페이지는 지울 수 없습니다' });
-        rev++; state.document.slides.splice(i, 1); claims.delete(slide.id);
+        record(agent, slide, null, 'delete'); rev++; state.document.slides.splice(i, 1); claims.delete(slide.id);
         if (state.document.activeId === slide.id) state.document.activeId = state.document.slides[0].id;
         log(agent, `${i + 1}p 삭제 (${titleOf(slide)})`); scheduleSave(); pushDeck(agent);
         return send(res, 200, { rev, pages: summary() });
@@ -182,6 +231,10 @@ const server = http.createServer(async (req, res) => {
       }
       if (m === 'DELETE') { const c = claims.get(slide.id); if (c && c.agent === agent) claims.delete(slide.id); broadcast('presence', presence()); return send(res, 200, { ok: true }); }
     }
+    if ((mm = p.match(/^\/api\/slides\/([^/]+)\/claim\/release$/)) && m === 'POST') { // 브라우저 창을 닫을 때 (sendBeacon)
+      try { const { slide } = findSlide(decodeURIComponent(mm[1])); const c = claims.get(slide.id); if (c && c.agent === agent) claims.delete(slide.id); broadcast('presence', presence()); } catch {}
+      return send(res, 200, { ok: true });
+    }
     if ((mm = p.match(/^\/api\/slides\/([^/]+)\/items\/([^/]+)$/)) && m === 'PATCH') {
       const { i, slide } = findSlide(decodeURIComponent(mm[1]));
       const body = await readBodyOnce(); checkClaim(slide, agent, body.force);
@@ -190,7 +243,7 @@ const server = http.createServer(async (req, res) => {
       const patch = { ...body.set }; delete patch.id;
       if (typeof patch.text === 'string' && !body.set.richText) delete slide.items[k].richText; // 글을 바꾸면 이전 서식은 버린다
       const next = cleanSlide({ ...slide, items: slide.items.map((it, j) => j === k ? { ...it, ...patch } : it) }, slide.id);
-      rev++; state.document.slides[i] = next; slideRev.set(next.id, rev);
+      record(agent, slide, next, 'patch'); rev++; state.document.slides[i] = next; slideRev.set(next.id, rev);
       log(agent, `${i + 1}p 항목 수정${body.note ? ' · ' + body.note : ''}`); scheduleSave(); pushDeck(agent);
       return send(res, 200, { page: i + 1, rev, item: next.items[k] });
     }
@@ -229,7 +282,7 @@ const server = http.createServer(async (req, res) => {
       const after = body.after === undefined ? state.document.slides.length : num(Number(body.after), 0, state.document.slides.length, state.document.slides.length);
       if (state.document.slides.length >= 300) return send(res, 400, { error: '최대 300페이지' });
       const next = cleanSlide(body.slide, uid());
-      rev++; state.document.slides.splice(after, 0, next); slideRev.set(next.id, rev);
+      record(agent, null, next, 'add'); rev++; state.document.slides.splice(after, 0, next); slideRev.set(next.id, rev);
       if (body.claim !== false) claims.set(next.id, { agent, note: String(body.note || ''), until: Date.now() + CLAIM_MS });
       log(agent, `${after + 1}p 추가 (${titleOf(next)})`); scheduleSave(); pushDeck(agent);
       return send(res, 201, { page: after + 1, id: next.id, rev, slide: next });

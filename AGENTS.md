@@ -13,6 +13,8 @@
    `409`가 오면 그 사이 누가 고친 것이니 다시 읽고 반영한다.
 5. 끝나면 잠금을 푼다: `DELETE /api/slides/:page/claim`.
 
+**사람이 우선입니다.** 브라우저에서 사람이 만지고 있는 페이지는 `claimedBy: "사용자"`로 자동 잠깁니다. 이 페이지는 `force`로도 고칠 수 없고 `423`(`humanEditing: true`)이 옵니다. 다른 페이지를 하거나, 사람이 손을 뗀 뒤(약 90초) 다시 시도하세요. 사람의 편집은 잠금과 상관없이 항상 반영되고, 덮어쓴 내용은 `live/history.jsonl`에 남습니다.
+
 `:page`는 1부터 세는 페이지 번호나 슬라이드 `id`입니다. 페이지 추가·삭제·이동이 동시에 일어날 수 있으니, 여러 번 요청할 때는 **id를 쓰는 편이 안전**합니다.
 
 에이전트 이름은 `X-Agent` 헤더(한글이면 URL 인코딩), `?agent=` 쿼리, 또는 본문의 `"agent"`로 알립니다. 브라우저 패널에 그 이름으로 표시됩니다.
@@ -31,6 +33,7 @@
 | `DELETE /api/slides/:page` | 페이지 삭제 `{baseRev}` |
 | `POST /api/slides/:page/move` | 순서 이동 `{to:N}` |
 | `GET /api/activity` | 최근 변경 기록 |
+| `GET /api/history?slide=ID` | 페이지별 변경 전·후 기록 (되살리기용) |
 | `POST /api/assets` | 이미지 올리기 `{path:"assets/x.png", name, width, height}` 또는 `{data:"data:image/png;base64,…"}`, HTML은 `{kind:"html", code, name}`. 응답의 `assetId`를 항목에 쓴다 |
 
 ```bash
