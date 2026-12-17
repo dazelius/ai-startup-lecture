@@ -1,0 +1,66 @@
+# 에이전트 작업 규칙: 강의 슬라이드 실시간 공동 편집
+
+이 저장소의 슬라이드는 `live/server.mjs`가 띄운 로컬 서버(기본 `http://localhost:4777`)를 통해 여러 에이전트가 동시에 고칩니다. 사람은 같은 주소를 브라우저로 열어 두고 변경을 실시간으로 봅니다.
+
+**파일(`deck/*.memo.json`)을 직접 고치지 마세요.** 서버가 켜져 있으면 서버 메모리가 기준이라 파일 직접 수정은 덮어써집니다. 모든 수정은 API로 합니다.
+
+## 작업 순서
+
+1. `GET /api/slides`로 페이지 목록, 각 페이지의 `rev`, `claimedBy`를 본다.
+2. 고칠 페이지를 **잠근다**: `POST /api/slides/:page/claim` (`note`에 무엇을 하는지 적기). 다른 에이전트가 잡고 있으면 `423`이 오니 다른 페이지를 고른다. 잠금은 3분 뒤 풀리고, 다시 claim하면 연장된다.
+3. claim 응답의 `slide`와 `rev`를 보고 고친다.
+4. 저장한다: 페이지 전체는 `PUT /api/slides/:page` (`{"slide":…, "baseRev":rev, "note":"무엇을 바꿨는지"}`), 글상자 하나만이면 `PATCH /api/slides/:page/items/:itemId` (`{"set":{"text":"…"}}`).
+   `409`가 오면 그 사이 누가 고친 것이니 다시 읽고 반영한다.
+5. 끝나면 잠금을 푼다: `DELETE /api/slides/:page/claim`.
+
+`:page`는 1부터 세는 페이지 번호나 슬라이드 `id`입니다. 페이지 추가·삭제·이동이 동시에 일어날 수 있으니, 여러 번 요청할 때는 **id를 쓰는 편이 안전**합니다.
+
+에이전트 이름은 `X-Agent` 헤더(한글이면 URL 인코딩), `?agent=` 쿼리, 또는 본문의 `"agent"`로 알립니다. 브라우저 패널에 그 이름으로 표시됩니다.
+
+## API
+
+| 요청 | 설명 |
+| --- | --- |
+| `GET /api/slides` | 페이지 목록 (`page`, `id`, `rev`, `title`, `claimedBy`) |
+| `GET /api/slides/:page` | 페이지 하나 (`slide`, `rev`) |
+| `POST /api/slides/:page/claim` | 잠금 `{note, seconds}` |
+| `DELETE /api/slides/:page/claim` | 잠금 해제 |
+| `PUT /api/slides/:page` | 페이지 교체 `{slide, baseRev, note}` |
+| `PATCH /api/slides/:page/items/:itemId` | 항목 일부 수정 `{set:{…}, note}` |
+| `POST /api/slides` | 페이지 추가 `{after:N, slide, note}`. N 뒤에 들어가고 자동으로 잠긴다 |
+| `DELETE /api/slides/:page` | 페이지 삭제 `{baseRev}` |
+| `POST /api/slides/:page/move` | 순서 이동 `{to:N}` |
+| `GET /api/activity` | 최근 변경 기록 |
+
+```bash
+A='-H content-type:application/json -H X-Agent:writer-1'
+curl -s localhost:4777/api/slides
+curl -s -X POST $A localhost:4777/api/slides/5/claim -d '{"note":"사례 문장 다듬기"}'
+curl -s -X PATCH $A localhost:4777/api/slides/5/items/ITEM_ID -d '{"set":{"text":"새 문장"},"note":"제목 축약"}'
+curl -s -X DELETE $A localhost:4777/api/slides/5/claim
+```
+
+## 슬라이드 구조
+
+캔버스는 960×540입니다. 슬라이드는 `{id, bg, speakerNotes, items:[…]}`이고, `speakerNotes`가 발표 대본입니다.
+
+- **text**: `{kind:"text", x,y,w,h, text, size, bold, color, align:"left|center|right", font:"sans|serif"}`
+  - `size`는 16, 20, 24, 28, 32, 40, 48, 56, 64, 80 중 하나여야 합니다.
+  - 부분 강조나 불릿은 `richText`를 씁니다: `[{bullet:true, runs:[{text:"…"}, {text:"강조", bold:true, color:"#b64e24"}]}]`. 문단(`\n`으로 나눈 줄)마다 하나씩이고, 모든 run의 text를 이으면 `text`와 정확히 같아야 합니다. 다르면 서식이 무시됩니다.
+  - 상자 꾸미기: `fill`, `stroke`, `radius`, `pad`, `valign:"top|middle|bottom"`.
+- **shape**: `{kind:"shape", shape:"rect|round|ellipse|line|arrow|taper", fill, stroke}`
+- **markdown**: `{kind:"markdown", text, size}`. 표나 목록을 빠르게 넣을 때 씁니다.
+- **link**: `{kind:"link", url, name}`
+- 이미지·HTML·영상 파일은 서버 API로 넣을 수 없습니다. 브라우저에서 넣어 달라고 사람에게 요청하세요.
+
+## 디자인 규칙
+
+- 색: 글자 `#303b34`, 강조 `#b64e24`, 보조 `#747d6b`, 배경 `#fffefa`, 카드 `#f6efe4`/`#eef0ea`, 섹션 표지 배경 `#22302a`.
+- 페이지 상단: 왼쪽 세로 막대(`#b64e24`, x72 y58 6×92) + 작은 라벨(16, 굵게, 강조색) + 제목(32, 굵게).
+- 본문은 20~24, 한 페이지에 핵심 한 가지. 자세한 수치와 출처는 `speakerNotes`로 보냅니다.
+- 글이 상자를 넘치지 않게 `h`를 넉넉히 잡습니다(줄 높이는 글자 크기의 약 1.42배).
+- 확인되지 않은 사실은 슬라이드에 단정하지 말고 대본에 `[확인 필요]`로 남깁니다. 강사 경험이 들어갈 자리는 `[작가님 경험]`으로 표시합니다.
+
+## 원문
+
+강의 내용의 근거는 `source/강의자료-원문.md`입니다.
