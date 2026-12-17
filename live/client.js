@@ -174,7 +174,7 @@
     setInterval(decorate, 700);
   }
 
-  // ---- 우클릭 Claude: 슬라이드 위에서 우클릭(또는 ⌘K)하면 그 자리에 입력창이 뜬다 ----
+  // ---- 빠른 Claude: ⌘K(Ctrl+K)를 누르면 선택한 항목 옆에 입력창이 뜬다. 우클릭은 브라우저 기본 메뉴(붙여넣기 등)에 맡긴다 ----
   const qc = document.createElement('div');
   qc.id = 'quick-claude'; qc.hidden = true;
   qc.innerHTML = `<style>
@@ -245,14 +245,6 @@
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeQuick(); }
   });
   qcText.addEventListener('input', () => { qcText.style.height = 'auto'; qcText.style.height = Math.min(160, qcText.scrollHeight) + 'px'; });
-  let focusBeforeRight = null; // 우클릭이 글상자에 포커스를 주기 전, 이미 글을 쓰던 중이었는지
-  document.addEventListener('pointerdown', e => { if (e.button === 2) focusBeforeRight = document.activeElement; }, true);
-  document.addEventListener('contextmenu', e => {
-    const canvas = $('canvas'); if (!canvas || !canvas.contains(e.target)) return;
-    const ed = e.target.closest('[contenteditable]'); if (ed && ed.isContentEditable && focusBeforeRight && ed.contains(focusBeforeRight)) return; // 글을 쓰는 중이면 기본 메뉴(맞춤법 등)를 둔다
-    e.preventDefault();
-    openQuick(e.clientX + 4, e.clientY + 4, e.target.closest('.item')?.dataset.id || null);
-  });
   document.addEventListener('mousedown', e => { if (!qc.hidden && !qc.contains(e.target)) closeQuick(); });
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
