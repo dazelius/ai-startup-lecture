@@ -10,3 +10,14 @@
 - `tools/render_slides.js`: 페이지별 미리보기 렌더링 (puppeteer-core)
 
 대본에 `[작가님 경험]`은 경험을 넣을 자리, `[확인 필요]`는 출처를 더 확인해야 하는 사례입니다.
+
+## 수정 흐름
+
+`tools/build_deck.py`를 고친 뒤 아래 순서로 다시 만듭니다. 문서 ID는 고정되어 있어 메모장 보관함 링크가 유지됩니다.
+
+```
+python3 tools/build_deck.py deck/AI시대-선택받는-창업아이디어.memo.json
+python3 tools/make_html.py tools/슬라이드-메모장.html deck/AI시대-선택받는-창업아이디어.memo.json deck/AI시대-선택받는-창업아이디어.html
+```
+
+생성된 HTML은 브라우저 자동 저장본보다 파일이 더 새로우면 파일 내용을 보여줍니다. 열어 둔 창에서 새로고침하면 최신 버전이 보입니다.
