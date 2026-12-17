@@ -103,16 +103,45 @@
   }, 20000);
   addEventListener('pagehide', () => { if (held) navigator.sendBeacon?.(`/api/slides/${held}/claim/release?agent=${encodeURIComponent('사용자')}`); });
 
+  // 에이전트가 고치는 페이지 표시: 썸네일에 배지, 지금 보는 페이지면 캔버스 위에 띠
+  const deco = document.createElement('style');
+  deco.textContent = `
+    .live-badge{position:absolute;right:6px;top:6px;z-index:3;background:#b64e24;color:#fff;font:600 11px/1 -apple-system,"Apple SD Gothic Neo",sans-serif;padding:4px 7px;border-radius:999px;display:flex;gap:5px;align-items:center;pointer-events:none;box-shadow:0 2px 6px #0003}
+    .live-badge i,.live-banner i{width:7px;height:7px;border-radius:50%;background:#fff;animation:livePulse 1s ease-in-out infinite}
+    .live-busy{outline:3px solid #b64e24!important;outline-offset:-1px;border-radius:8px}
+    .live-busy .thumb-preview{opacity:.55}
+    .live-banner{position:absolute;left:0;right:0;top:-38px;height:30px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#b64e24;color:#fff;font:600 13px -apple-system,"Apple SD Gothic Neo",sans-serif;border-radius:8px;z-index:20;pointer-events:none}
+    #canvas.live-busy-canvas{outline:4px solid #b64e24;outline-offset:2px;animation:liveGlow 1.6s ease-in-out infinite}
+    @keyframes livePulse{50%{opacity:.25}}
+    @keyframes liveGlow{50%{outline-color:#b64e2455}}`;
+  document.head.append(deco);
   function decorate() {
-    const p = lastPresence; if (!p) return;
-    const byId = new Map(p.claims.map(c => [c.id, c]));
+    const p = lastPresence; if (!p || !deck) return;
+    const byId = new Map(p.claims.filter(c => c.agent !== '사용자').map(c => [c.id, c])); // 내 잠금은 표시하지 않는다
     document.querySelectorAll('.thumb-preview').forEach((el, i) => {
       const s = deck.slides[i]; const c = s && byId.get(s.id); const row = el.parentElement;
-      row.style.outline = c ? '3px solid #e07b39' : ''; row.style.borderRadius = c ? '8px' : '';
-      row.title = c ? `${c.agent} 편집 중${c.note ? ' · ' + c.note : ''}` : '';
+      row.classList.toggle('live-busy', !!c);
+      if (getComputedStyle(row).position === 'static') row.style.position = 'relative';
+      let badge = row.querySelector(':scope > .live-badge');
+      if (c) {
+        if (!badge) { badge = document.createElement('div'); badge.className = 'live-badge'; row.append(badge); }
+        const label = `${c.agent} 고치는 중`;
+        if (badge.dataset.label !== label) { badge.dataset.label = label; badge.innerHTML = '<i></i>' + esc(label); }
+        row.title = `${c.agent}${c.note ? ' · ' + c.note : ''}`;
+      } else if (badge) { badge.remove(); row.title = ''; }
     });
+    const canvas = $('canvas'); if (!canvas) return;
     const cur = deck.slides.find(s => s.id === deck.activeId), cc = cur && byId.get(cur.id);
-    const canvas = document.getElementById('canvas'); if (canvas) canvas.style.outline = cc ? '4px solid #e07b39' : '';
+    canvas.classList.toggle('live-busy-canvas', !!cc);
+    const host = canvas.parentElement; if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    let banner = host.querySelector(':scope > .live-banner');
+    if (cc) {
+      if (!banner) { banner = document.createElement('div'); banner.className = 'live-banner'; host.append(banner); }
+      const r = canvas.getBoundingClientRect(), hr = host.getBoundingClientRect();
+      banner.style.left = (r.left - hr.left) + 'px'; banner.style.width = r.width + 'px'; banner.style.right = 'auto'; banner.style.top = (r.top - hr.top - 38) + 'px';
+      const label = `${cc.agent}가 이 페이지를 고치는 중이에요${cc.note ? ' · ' + cc.note : ''} — 지금 고치시면 사용자 편집이 우선이에요`;
+      if (banner.dataset.label !== label) { banner.dataset.label = label; banner.innerHTML = '<i></i>' + esc(label); }
+    } else if (banner) banner.remove();
   }
   function showPresence(p) {
     lastPresence = p;
@@ -141,7 +170,7 @@
     });
     es.addEventListener('presence', e => showPresence(JSON.parse(e.data)));
     es.onerror = () => conn('끊김 · 다시 연결 중');
-    setInterval(decorate, 1500);
+    setInterval(decorate, 700);
   }
 
   // ---- 우클릭 Claude: 슬라이드 위에서 우클릭(또는 ⌘K)하면 그 자리에 입력창이 뜬다 ----
