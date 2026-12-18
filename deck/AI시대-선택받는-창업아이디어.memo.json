@@ -1,6 +1,6 @@
 {
  "version": 1,
- "savedAt": 1797563284674,
+ "savedAt": 1797568403268,
  "document": {
   "version": 1,
   "id": "2a1a0fcc-4319-4f29-b70e-29cde679b034",
@@ -859,18 +859,18 @@
     },
     "items": [
      {
-      "kind": "text",
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "bold": true,
-      "x": 72,
-      "y": 150,
-      "w": 400,
-      "h": 30,
-      "text": "왜 하필 게임 이야기인가",
-      "size": 16,
-      "id": "ac1a6137-9d51-4297-91ee-cf802bfbbce3"
+      "kind": "image",
+      "assetId": "a22d1755-83b9-49ee-8245-a28f837d5c7b",
+      "x": 440,
+      "y": 0,
+      "w": 520,
+      "h": 540,
+      "id": "0217df7a-41b6-445c-a7f7-673f2eeb1a6c",
+      "fx": {
+       "fit": "cover",
+       "mask": "left",
+       "slowZoom": true
+      }
      },
      {
       "kind": "text",
@@ -878,26 +878,40 @@
       "align": "left",
       "font": "sans",
       "bold": true,
+      "id": "b7f01520-8ddb-4d26-8bba-1e445ab46411",
+      "x": 72,
+      "y": 150,
+      "w": 420,
+      "h": 36,
+      "text": "왜 하필 게임 이야기인가",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "serif",
+      "bold": true,
+      "id": "f1b65993-bc6b-458b-94d4-31e94c2b22d1",
       "x": 72,
       "y": 196,
-      "w": 816,
-      "h": 96,
+      "w": 440,
+      "h": 150,
       "text": "AI가 만드는 초풍요,",
-      "size": 56,
-      "id": "2a24e631-dd4b-41c0-9bb0-f1726b4180ea"
+      "size": 56
      },
      {
       "kind": "text",
       "color": "#303b34",
       "align": "left",
-      "font": "sans",
+      "font": "serif",
       "bold": true,
       "x": 72,
-      "y": 292,
-      "w": 816,
-      "h": 96,
+      "y": 330,
+      "w": 440,
+      "h": 180,
       "text": "남는 건 시간과 놀이",
-      "size": 56,
+      "size": 64,
       "richText": [
        {
         "bullet": false,
@@ -920,7 +934,7 @@
       "id": "80509534-04ae-42d4-94d0-62b6ca6901e0"
      }
     ],
-    "speakerNotes": "[작가님 관점] 강사의 관점입니다. AI가 일을 대신할수록 사람들에게 남는 시간이 늘고, 그 시간은 놀이로 갑니다. 풍요의 시대에는 게임이 잘된다는 이야기로 엽니다. 사실로 단정하지 말고 \"제가 보기에는\"으로 말해 주세요.\n다음 장: 반대로 경기가 나쁠 때도 사람들은 놀았다.",
+    "speakerNotes": "[작가님 관점] 강사의 관점입니다. AI가 일을 대신할수록 사람들에게 남는 시간이 늘고, 그 시간은 놀이로 갑니다. 풍요의 시대에는 게임이 잘된다는 이야기로 엽니다. 사실로 단정하지 말고 \"제가 보기에는\"으로 말해 주세요.\n다음 장: 반대로 경기가 나쁠 때도 사람들은 놀았다.\n이미지: Stardew Valley Steam 스토어 공식 스크린샷(store.steampowered.com/app/413150) — 여유와 놀이의 분위기.",
     "id": "961328ef-4139-4bdc-9b88-2531aa82bcab"
    },
    {
@@ -938,9 +952,9 @@
       "x": 72,
       "y": 56,
       "w": 816,
-      "h": 76,
+      "h": 96,
       "text": "불황에도 사람들은 놀았다",
-      "size": 48,
+      "size": 56,
       "richText": [
        {
         "bullet": false,
@@ -959,19 +973,26 @@
       "id": "d9c3ca98-426b-4bbe-a63d-86aa4583ecca"
      },
      {
-      "kind": "shape",
-      "shape": "round",
-      "stroke": "none",
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "6acc0d59-e997-400a-82b7-d91169c6d82a",
       "x": 72,
-      "y": 168,
-      "w": 396,
-      "h": 290,
-      "fill": "#f6efe4",
+      "y": 176,
+      "w": 400,
+      "h": 288,
+      "text": "10,000",
+      "size": 80,
+      "pad": 30,
+      "valign": "middle",
+      "placeholder": "",
       "fx": {
+       "card": "elevated",
        "build": 1,
-       "effect": "rise"
-      },
-      "id": "d8e73b4a-8df7-458f-b76a-c91feb284f5b"
+       "effect": "count"
+      }
      },
      {
       "kind": "text",
@@ -979,35 +1000,17 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 100,
-      "y": 192,
+      "id": "35066ce5-18b8-4c05-ac08-68d4024c8cd6",
+      "x": 102,
+      "y": 200,
       "w": 340,
-      "h": 38,
+      "h": 36,
       "text": "1997 외환위기 그 뒤",
       "size": 20,
       "fx": {
        "build": 1,
        "effect": "rise"
-      },
-      "id": "3965f9d4-eb69-4ddf-886f-ba1c4756395f"
-     },
-     {
-      "kind": "text",
-      "color": "#303b34",
-      "align": "left",
-      "font": "sans",
-      "bold": true,
-      "x": 100,
-      "y": 232,
-      "w": 340,
-      "h": 96,
-      "text": "10,000곳",
-      "size": 64,
-      "fx": {
-       "build": 1,
-       "effect": "count"
-      },
-      "id": "a8ddc559-5ac2-4b2a-a7b9-715867814f9f"
+      }
      },
      {
       "kind": "text",
@@ -1015,50 +1018,39 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 100,
-      "y": 334,
+      "id": "5c30b761-6c03-415e-b7f3-642d1a163edc",
+      "x": 102,
+      "y": 396,
       "w": 340,
-      "h": 42,
+      "h": 46,
       "text": "1999년 10월, 전국 PC방",
       "size": 24,
       "fx": {
        "build": 1,
        "effect": "rise"
-      },
-      "id": "77c0195c-4d5e-479f-b208-0d66d1cf5d9c"
+      }
      },
      {
       "kind": "text",
-      "color": "#747d6b",
+      "color": "#303b34",
       "align": "left",
       "font": "sans",
-      "bold": false,
-      "x": 100,
-      "y": 384,
-      "w": 340,
-      "h": 56,
-      "text": "1998년 3,000여 곳 → 스타크래프트(1998.4)와 함께 급증",
-      "size": 16,
+      "bold": true,
+      "id": "0a9ef13e-4268-4af4-9851-44a1b3e27284",
+      "x": 488,
+      "y": 176,
+      "w": 400,
+      "h": 288,
+      "text": "213억",
+      "size": 80,
+      "pad": 30,
+      "valign": "middle",
+      "placeholder": "",
       "fx": {
-       "build": 1,
-       "effect": "rise"
-      },
-      "id": "46da3655-a8da-4094-af75-b6c8d5c4e49c"
-     },
-     {
-      "kind": "shape",
-      "shape": "round",
-      "stroke": "none",
-      "x": 492,
-      "y": 168,
-      "w": 396,
-      "h": 290,
-      "fill": "#eef0ea",
-      "fx": {
+       "card": "elevated",
        "build": 2,
-       "effect": "rise"
-      },
-      "id": "150e0f1e-b677-4cdd-a480-c0a412d99a37"
+       "effect": "count"
+      }
      },
      {
       "kind": "text",
@@ -1066,17 +1058,35 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 520,
-      "y": 192,
+      "id": "7a2bb17b-1fa6-454b-949f-5f04db9f54e7",
+      "x": 518,
+      "y": 200,
       "w": 340,
-      "h": 38,
+      "h": 36,
       "text": "2008 금융위기",
       "size": 20,
       "fx": {
        "build": 2,
        "effect": "rise"
-      },
-      "id": "9616aef4-dc57-4220-9aa1-7ded709bbbd2"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "b5427fab-c14b-4b7c-a6a9-b93c50224e52",
+      "x": 518,
+      "y": 396,
+      "w": 340,
+      "h": 46,
+      "text": "미국 게임 판매, 역대 최고",
+      "size": 24,
+      "fx": {
+       "build": 2,
+       "effect": "rise"
+      }
      },
      {
       "kind": "text",
@@ -1084,53 +1094,35 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 520,
-      "y": 232,
-      "w": 340,
-      "h": 96,
-      "text": "213억 달러",
-      "size": 56,
+      "id": "3bac0521-19cc-4f0e-9dad-c8deda90da1a",
+      "x": 736,
+      "y": 290,
+      "w": 120,
+      "h": 66,
+      "text": "달러",
+      "size": 40,
       "fx": {
        "build": 2,
-       "effect": "count"
-      },
-      "id": "acc5564d-2d5c-4116-bc19-d327f9a8f511"
+       "effect": "rise"
+      }
      },
      {
       "kind": "text",
       "color": "#303b34",
       "align": "left",
       "font": "sans",
-      "bold": false,
-      "x": 520,
-      "y": 334,
-      "w": 340,
-      "h": 42,
-      "text": "미국 게임 판매, 역대 최고",
-      "size": 24,
+      "bold": true,
+      "id": "622111c5-2886-44bb-a36a-d3665ab6b335",
+      "x": 381,
+      "y": 290,
+      "w": 80,
+      "h": 66,
+      "text": "곳",
+      "size": 40,
       "fx": {
-       "build": 2,
+       "build": 1,
        "effect": "rise"
-      },
-      "id": "b794c595-5c07-49bc-9a33-e190aca4ae70"
-     },
-     {
-      "kind": "text",
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "bold": false,
-      "x": 520,
-      "y": 384,
-      "w": 340,
-      "h": 56,
-      "text": "NPD 집계 · 2007년 약 180억 달러",
-      "size": 16,
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      },
-      "id": "c1cb239b-3611-4203-a208-3f2edef22793"
+      }
      },
      {
       "kind": "text",
@@ -1139,7 +1131,7 @@
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 478,
+      "y": 490,
       "w": 816,
       "h": 28,
       "text": "출처: 전자신문 1999.10.15 · 게임메카 2007.5 · AP/NBC News 2009.1.15(NPD)",
@@ -1147,27 +1139,48 @@
       "id": "8c1b6cf7-4c1c-424d-8966-7ab8b44586fc"
      }
     ],
-    "speakerNotes": "1997년 외환위기 뒤, 일자리를 잃은 젊은 퇴직자들이 PC방 창업으로 몰리면서 PC방 붐이 일었습니다. 1998년 4월 스타크래프트가 나오면서 폭발적으로 늘었고, 1998년 3,000여 곳이던 PC방이 1999년 10월 전국 1만 곳을 넘었습니다(전년 하반기보다 3배 이상, 하루 100만 명 이상 이용 추산).\n같은 시기 외환위기 속에서 벤처 생태계가 생겼고, 넥슨·네오위즈 같은 온라인 게임·인터넷 회사들이 PC방 과금과 월정액 같은 사업 모델을 만들었습니다(전자신문 전성민의 디지털 창업사 7).\n2008년 금융위기 때 미국 게임 판매(기기·소프트웨어·주변기기)는 213억 3천만 달러로 역대 최고였습니다(전년 약 180억 달러, NPD).\n주의: 게임메카 기사도 \"PC방 확산의 원인이 전적으로 IMF에 있다고 하긴 무리지만 기폭제였다\"고 씁니다. 불황이 게임을 잘되게 했다고 단정하지 말고 \"불황에도 사람들은 놀았다\"까지만 말합니다.\n[확인 필요] 2009년에는 미국 게임 판매가 약 8% 줄었다는 보도(CNBC 2010.1.14, NPD)가 있다고 알려져 있으나 원문을 확인하지 못했습니다. 발표 전에 확인하고, 불황에도 늘 오른다고 과장하지 않습니다.\n[확인 필요] 게임메카는 1999년 PC방을 15,000여 곳으로 적어, 1999년 10월 1만 곳(전자신문)과 시점 차이가 있습니다. 화면에는 전자신문 수치를 썼습니다.\n출처: 전자신문 1999-10-15 \"전국 PC방 1만개 돌파.. N세대 문화공간 각광\" https://www.etnews.com/199910150126 / 게임메카 2007-05-12 \"한국 온라인게임 10년, 그 영욕의 세월(上)\" https://www.gamemeca.com/view.php?gid=36130 / 전자신문 2026-07-29 [전성민의 디지털 창업사] 7 https://www.etnews.com/20260729000044 / AP·NBC News 2009-01-15 \"Video game sales top $21 billion in 2008\" https://www.nbcnews.com/news/amp/wbna28682836",
+    "speakerNotes": "1997년 외환위기 뒤, 일자리를 잃은 젊은 퇴직자들이 PC방 창업으로 몰리면서 PC방 붐이 일었습니다. 1998년 4월 스타크래프트가 나오면서 폭발적으로 늘었고, 1998년 3,000여 곳이던 PC방이 1999년 10월 전국 1만 곳을 넘었습니다(전년 하반기보다 3배 이상, 하루 100만 명 이상 이용 추산).\n같은 시기 외환위기 속에서 벤처 생태계가 생겼고, 넥슨·네오위즈 같은 온라인 게임·인터넷 회사들이 PC방 과금과 월정액 같은 사업 모델을 만들었습니다(전자신문 전성민의 디지털 창업사 7).\n2008년 금융위기 때 미국 게임 판매(기기·소프트웨어·주변기기)는 213억 3천만 달러로 역대 최고였습니다(전년 약 180억 달러, NPD).\n주의: 게임메카 기사도 \"PC방 확산의 원인이 전적으로 IMF에 있다고 하긴 무리지만 기폭제였다\"고 씁니다. 불황이 게임을 잘되게 했다고 단정하지 말고 \"불황에도 사람들은 놀았다\"까지만 말합니다.\n[확인 필요] 2009년에는 미국 게임 판매가 약 8% 줄었다는 보도(CNBC 2010.1.14, NPD)가 있다고 알려져 있으나 원문을 확인하지 못했습니다. 발표 전에 확인하고, 불황에도 늘 오른다고 과장하지 않습니다.\n[확인 필요] 게임메카는 1999년 PC방을 15,000여 곳으로 적어, 1999년 10월 1만 곳(전자신문)과 시점 차이가 있습니다. 화면에는 전자신문 수치를 썼습니다.\n출처: 전자신문 1999-10-15 \"전국 PC방 1만개 돌파.. N세대 문화공간 각광\" https://www.etnews.com/199910150126 / 게임메카 2007-05-12 \"한국 온라인게임 10년, 그 영욕의 세월(上)\" https://www.gamemeca.com/view.php?gid=36130 / 전자신문 2026-07-29 [전성민의 디지털 창업사] 7 https://www.etnews.com/20260729000044 / AP·NBC News 2009-01-15 \"Video game sales top $21 billion in 2008\" https://www.nbcnews.com/news/amp/wbna28682836\n[화면에서 옮김] 1998년 3,000여 곳 → 스타크래프트(1998.4)와 함께 급증. NPD 집계 · 2007년 약 180억 달러.",
     "id": "130619fb-6e21-4bc3-b6e0-b5806d4a2c42"
    },
    {
     "bg": "#22302a",
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "grain": true,
+     "glow": [
+      "#b64e24",
+      82,
+      78
+     ],
+     "vignette": true
     },
     "items": [
      {
       "kind": "text",
-      "color": "#fffefa",
+      "color": "#e6d7c3",
       "align": "left",
       "font": "sans",
+      "bold": false,
+      "id": "0bff5088-8e3d-490e-b0a0-a25634d61dbf",
+      "x": 72,
+      "y": 124,
+      "w": 600,
+      "h": 44,
+      "text": "풍요가 와도, 불황이 와도",
+      "size": 24
+     },
+     {
+      "kind": "text",
+      "color": "#fffefa",
+      "align": "left",
+      "font": "serif",
       "bold": true,
       "x": 72,
-      "y": 186,
+      "y": 178,
       "w": 816,
-      "h": 96,
+      "h": 124,
       "text": "유희는 언제나",
-      "size": 64,
+      "size": 80,
       "richText": [
        {
         "bullet": false,
@@ -1191,17 +1204,17 @@
       "kind": "text",
       "color": "#fffefa",
       "align": "left",
-      "font": "sans",
+      "font": "serif",
       "bold": true,
       "x": 72,
-      "y": 282,
+      "y": 296,
       "w": 816,
-      "h": 96,
+      "h": 124,
       "text": "함께 있다.",
-      "size": 64,
+      "size": 80,
       "fx": {
        "build": 1,
-       "effect": "fade"
+       "effect": "blur"
       },
       "id": "ee57c2e7-4144-471e-a295-0b864abb6675"
      }
@@ -1216,19 +1229,19 @@
     "items": [
      {
       "kind": "text",
-      "id": "d1-mxrvbu0e-0",
-      "x": 72,
-      "y": 64,
-      "w": 760,
-      "h": 190,
-      "text": "AI 시대,\n세 가지가 바뀌었다",
-      "size": 64,
-      "bold": true,
       "color": "#303b34",
       "align": "left",
       "font": "sans",
+      "bold": true,
+      "x": 72,
+      "y": 56,
+      "w": 816,
+      "h": 190,
+      "text": "AI 시대,\n세 가지가 바뀌었다",
+      "size": 64,
       "richText": [
        {
+        "bullet": false,
         "runs": [
          {
           "text": "AI 시대,"
@@ -1236,9 +1249,11 @@
         ]
        },
        {
+        "bullet": false,
         "runs": [
          {
           "text": "세 가지",
+          "bold": true,
           "color": "#b64e24"
          },
          {
@@ -1246,236 +1261,424 @@
          }
         ]
        }
-      ]
-     },
-     {
-      "kind": "shape",
-      "id": "d1-mxrvbu0e-1",
-      "shape": "round",
-      "x": 72,
-      "y": 300,
-      "w": 256,
-      "h": 168,
-      "fill": "#f6efe4",
-      "stroke": "none",
-      "radius": 16,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
+      ],
+      "id": "2ae41c83-8dca-426c-9842-da4c1d2af64e"
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0e-2",
-      "x": 96,
-      "y": 318,
-      "w": 200,
-      "h": 34,
-      "text": "01",
-      "size": 20,
-      "bold": true,
-      "color": "#747d6b",
+      "color": "#303b34",
       "align": "left",
       "font": "sans",
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu0e-3",
-      "x": 96,
-      "y": 356,
-      "w": 220,
-      "h": 52,
+      "bold": true,
+      "x": 72,
+      "y": 288,
+      "w": 256,
+      "h": 200,
       "text": "공급 폭발",
       "size": 32,
+      "fx": {
+       "card": "elevated",
+       "build": 1,
+       "effect": "rise"
+      },
+      "id": "b923068f-aedd-4f15-a9ff-5b5a9b5c0852",
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": ""
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
       "bold": true,
+      "x": 98,
+      "y": 310,
+      "w": 210,
+      "h": 46,
+      "text": "01",
+      "size": 24,
+      "fx": {
+       "build": 1,
+       "effect": "rise"
+      },
+      "id": "b575abb4-f032-4045-a21e-5bef699d2f44"
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "x": 98,
+      "y": 430,
+      "w": 220,
+      "h": 38,
+      "text": "주목은 그대로",
+      "size": 20,
+      "fx": {
+       "build": 1,
+       "effect": "rise"
+      },
+      "id": "2f562c00-f7ff-4c80-906f-edab3d763e38"
+     },
+     {
+      "kind": "text",
       "color": "#303b34",
       "align": "left",
       "font": "sans",
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu0e-4",
-      "x": 96,
-      "y": 410,
-      "w": 220,
-      "h": 34,
-      "text": "주목은 그대로다",
-      "size": 20,
-      "bold": false,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "d1-mxrvbu0e-5",
-      "shape": "round",
-      "x": 352,
-      "y": 300,
-      "w": 256,
-      "h": 168,
-      "fill": "#eef0ea",
-      "stroke": "none",
-      "radius": 16,
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu0e-6",
-      "x": 376,
-      "y": 318,
-      "w": 200,
-      "h": 34,
-      "text": "02",
-      "size": 20,
       "bold": true,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu0e-7",
-      "x": 376,
-      "y": 356,
-      "w": 220,
-      "h": 52,
+      "x": 352,
+      "y": 288,
+      "w": 256,
+      "h": 200,
       "text": "첫날부터 홍보",
       "size": 32,
-      "bold": true,
-      "color": "#303b34",
-      "align": "left",
-      "font": "sans",
       "fx": {
+       "card": "elevated",
        "build": 2,
        "effect": "rise"
-      }
+      },
+      "id": "0f4caa43-4d5f-4302-866f-a713fcc34a91",
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": ""
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0e-8",
-      "x": 376,
-      "y": 410,
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 378,
+      "y": 310,
+      "w": 210,
+      "h": 46,
+      "text": "02",
+      "size": 24,
+      "fx": {
+       "build": 2,
+       "effect": "rise"
+      },
+      "id": "e9b2edff-5449-42b5-a38c-26d3e123eb15"
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "x": 378,
+      "y": 430,
       "w": 220,
-      "h": 34,
+      "h": 38,
       "text": "만들면서 알린다",
       "size": 20,
-      "bold": false,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
       "fx": {
        "build": 2,
        "effect": "rise"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "d1-mxrvbu0e-9",
-      "shape": "round",
-      "x": 632,
-      "y": 300,
-      "w": 256,
-      "h": 168,
-      "fill": "#f6efe4",
-      "stroke": "none",
-      "radius": 16,
-      "fx": {
-       "build": 3,
-       "effect": "rise"
-      }
+      },
+      "id": "fc344770-75e7-43f2-8d0d-77dab8555792"
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0e-10",
-      "x": 656,
-      "y": 318,
-      "w": 200,
-      "h": 34,
-      "text": "03",
-      "size": 20,
-      "bold": true,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "fx": {
-       "build": 3,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu0e-11",
-      "x": 656,
-      "y": 356,
-      "w": 220,
-      "h": 52,
-      "text": "초개인의 시대",
-      "size": 32,
-      "bold": true,
       "color": "#303b34",
       "align": "left",
       "font": "sans",
+      "bold": true,
+      "x": 632,
+      "y": 288,
+      "w": 256,
+      "h": 200,
+      "text": "초개인의 시대",
+      "size": 32,
       "fx": {
+       "card": "elevated",
        "build": 3,
        "effect": "rise"
-      }
+      },
+      "id": "039043b3-7363-46d1-a7bb-aea7deabd1d5",
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": ""
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0e-12",
-      "x": 656,
-      "y": 410,
-      "w": 220,
-      "h": 34,
-      "text": "뾰족한 한 사람",
-      "size": 20,
-      "bold": false,
       "color": "#747d6b",
       "align": "left",
       "font": "sans",
+      "bold": true,
+      "x": 658,
+      "y": 310,
+      "w": 210,
+      "h": 46,
+      "text": "03",
+      "size": 24,
       "fx": {
        "build": 3,
        "effect": "rise"
-      }
+      },
+      "id": "eae9a23e-588f-4abc-9856-354c6f40d3cd"
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "x": 658,
+      "y": 430,
+      "w": 220,
+      "h": 38,
+      "text": "뾰족한 한 사람",
+      "size": 20,
+      "fx": {
+       "build": 3,
+       "effect": "rise"
+      },
+      "id": "f6b5f4c8-38a3-4948-bb92-597edab531f5"
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      85,
+      15
+     ]
     }
    },
    {
     "id": "ff306e97-599a-41af-8158-3ab5dd131957",
     "bg": "#fffefa",
-    "speakerNotes": "스팀: SteamDB 집계로 2025년 출시작 19,008개(2024년 18,558개, 2023년 14,111개). 그중 9,269개가 리뷰 10개 이하.\n음악: 2026년 7월 Deezer 하루 약 9만 곡이 AI 생성, 전체 업로드의 절반 이상. 4월 기준 업로드의 44%였지만 실제 청취는 1~3%.\n앱: 2026년 상반기 신규 앱은 전년 대비 두 배, 다운로드는 2% 증가.\n게임 개발자: GDC 2026 설문(약 2,300명) 40%가 생성형 AI 사용, 55%는 업계에 부정적(2년 전 18%).\n\n출처: GamingOnLinux, DJ Mag, Consequence, 9to5Mac, TechSpot, GamesRadar\n\n[화면에서 옮김] 2025년 스팀 출시작 19,008개, 그중 9,269개는 리뷰 10개 이하(SteamDB · GamingOnLinux). Deezer 하루 업로드 중 AI 곡 50% 이상, 실제로 듣는 비중은 1~3%(DJ Mag · Consequence). 2026 상반기 신규 앱 수 2배 vs 다운로드 증가율 2%(9to5Mac). 결론 문장: 만드는 비용은 0에 가까워졌지만, 선택받는 비용은 오히려 올랐다.\n이미지: 직접 만든 차트(데이터 SteamDB 집계·GamingOnLinux 2025.12). 막대를 먼저 보여 주고 \"절반이 리뷰 10개 이하\"를 말한 뒤 클릭해서 한 문장을 띄운다.",
+    "speakerNotes": "스팀: SteamDB 집계로 2025년 출시작 19,008개(2024년 18,558개, 2023년 14,111개). 그중 9,269개가 리뷰 10개 이하.\n음악: 2026년 7월 Deezer 하루 약 9만 곡이 AI 생성, 전체 업로드의 절반 이상. 4월 기준 업로드의 44%였지만 실제 청취는 1~3%.\n앱: 2026년 상반기 신규 앱은 전년 대비 두 배, 다운로드는 2% 증가.\n게임 개발자: GDC 2026 설문(약 2,300명) 40%가 생성형 AI 사용, 55%는 업계에 부정적(2년 전 18%).\n\n출처: GamingOnLinux, DJ Mag, Consequence, 9to5Mac, TechSpot, GamesRadar\n\n[화면에서 옮김] 2025년 스팀 출시작 19,008개, 그중 9,269개는 리뷰 10개 이하(SteamDB · GamingOnLinux). Deezer 하루 업로드 중 AI 곡 50% 이상, 실제로 듣는 비중은 1~3%(DJ Mag · Consequence). 2026 상반기 신규 앱 수 2배 vs 다운로드 증가율 2%(9to5Mac). 결론 문장: 만드는 비용은 0에 가까워졌지만, 선택받는 비용은 오히려 올랐다.\n차트: 화면에서 직접 그린 막대(데이터 SteamDB 집계·GamingOnLinux 2025.12, 9,269/19,008≈49%). 세 해 막대를 먼저 보여 주고, 클릭하면 2025년 막대 안에 리뷰 10개 이하 9,269개가 주황으로 채워진다.",
     "items": [
      {
-      "kind": "image",
-      "assetId": "c951f0d0-64ac-4113-88e2-2662ec7a6b41",
-      "x": 40,
-      "y": 22,
-      "w": 880,
-      "h": 495,
-      "id": "1fc2bd37-bcd6-4eaa-b2b3-7c497c809379"
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "39b8c110-ef41-44d8-8466-6daeb776b30f",
+      "x": 72,
+      "y": 40,
+      "w": 816,
+      "h": 38,
+      "text": "스팀 연간 출시작 수 · SteamDB 집계",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "d6ba172e-a53e-4858-a66b-d51399c667a3",
+      "x": 72,
+      "y": 78,
+      "w": 816,
+      "h": 92,
+      "text": "출시작 절반이 리뷰 10개 이하",
+      "size": 56
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "219f7ed4-325e-47c5-a5cc-54e4f2f3076e",
+      "x": 72,
+      "y": 196,
+      "w": 96,
+      "h": 72,
+      "text": "2023",
+      "size": 24,
+      "valign": "middle"
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "id": "d1c68dd6-b3ff-4e7b-aa24-3b5c8c7e10c6",
+      "x": 176,
+      "y": 196,
+      "w": 529,
+      "h": 72,
+      "fill": "#b9b3a6",
+      "fx": {
+       "radius": 14
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "right",
+      "font": "sans",
+      "bold": true,
+      "id": "0d83870f-3a78-4b8c-bfc2-cab1f51937d1",
+      "x": 445,
+      "y": 204,
+      "w": 240,
+      "h": 58,
+      "text": "14,111",
+      "size": 40,
+      "valign": "middle"
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "a1088ef5-15a4-478d-80a5-b5b5820356b6",
+      "x": 72,
+      "y": 284,
+      "w": 96,
+      "h": 72,
+      "text": "2024",
+      "size": 24,
+      "valign": "middle"
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "id": "bae74a5d-fe0a-449c-a847-faed273b4364",
+      "x": 176,
+      "y": 284,
+      "w": 695,
+      "h": 72,
+      "fill": "#b9b3a6",
+      "fx": {
+       "radius": 14
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "right",
+      "font": "sans",
+      "bold": true,
+      "id": "a38b6e3a-b043-4e5c-9ae1-2081614297ed",
+      "x": 611,
+      "y": 292,
+      "w": 240,
+      "h": 58,
+      "text": "18,558",
+      "size": 40,
+      "valign": "middle"
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "a12a75cf-94fc-44ea-b991-be7b3584f978",
+      "x": 72,
+      "y": 372,
+      "w": 96,
+      "h": 72,
+      "text": "2025",
+      "size": 24,
+      "valign": "middle"
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "id": "984003bb-3084-46b6-b9c0-9920c9c137a2",
+      "x": 176,
+      "y": 372,
+      "w": 712,
+      "h": 72,
+      "fill": "#cfc8ba",
+      "fx": {
+       "radius": 14
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "right",
+      "font": "sans",
+      "bold": true,
+      "id": "d07fd13d-6fdb-485d-97d8-662f4fb990d0",
+      "x": 628,
+      "y": 380,
+      "w": 240,
+      "h": 58,
+      "text": "19,008",
+      "size": 40,
+      "valign": "middle"
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "id": "5ece358e-0c36-4ab9-b229-37b483d1cefd",
+      "x": 176,
+      "y": 372,
+      "w": 347,
+      "h": 72,
+      "fill": "#b64e24",
+      "fx": {
+       "radius": 14,
+       "build": 1,
+       "effect": "right"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#fffefa",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "dbe08d8f-0802-4164-9553-8a180b69be4f",
+      "x": 196,
+      "y": 380,
+      "w": 300,
+      "h": 58,
+      "text": "9,269",
+      "size": 40,
+      "valign": "middle",
+      "fx": {
+       "build": 1,
+       "effect": "count"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#b64e24",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "130402b1-9052-4738-aa4a-f67838f6fc2d",
+      "x": 176,
+      "y": 450,
+      "w": 600,
+      "h": 46,
+      "text": "리뷰 10개 이하 · 2025년 출시작의 49%",
+      "size": 24,
+      "fx": {
+       "build": 1,
+       "effect": "fade"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "1ac05b59-0849-4e02-8c98-256a07db2d66",
+      "x": 72,
+      "y": 498,
+      "w": 816,
+      "h": 28,
+      "text": "출처: SteamDB 집계 · GamingOnLinux (2025.12)",
+      "size": 16
      }
     ],
     "fx": {
@@ -1490,13 +1693,175 @@
     "speakerNotes": "음악도 같습니다. 2026년 7월 Deezer에는 하루 약 9만 곡이 AI로 만들어져 올라오고, 전체 업로드의 절반이 넘습니다. 그런데 실제 청취는 1~3%에 그칩니다. 숫자를 소리 내어 읽어 주세요.\n이미지: 직접 만든 차트(데이터 Consequence 2026.4, DJ Mag 2026.7, 출처는 이미지 안에 표기).",
     "items": [
      {
-      "kind": "image",
-      "assetId": "8ebe7a37-37c0-499c-a74f-1f1aaebf0bcf",
-      "x": 40,
-      "y": 22,
-      "w": 880,
-      "h": 495,
-      "id": "86fefb06-6d3e-4de6-844d-a5c8d99f687d"
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 72,
+      "y": 46,
+      "w": 816,
+      "h": 38,
+      "text": "음악 스트리밍 Deezer · 2026년 4월",
+      "size": 20,
+      "id": "44bef3f1-7e45-42ef-99c3-965572e0533d"
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 72,
+      "y": 84,
+      "w": 816,
+      "h": 92,
+      "text": "넘쳐 나도, 듣지 않는다",
+      "size": 56,
+      "id": "1e270aae-2bad-4325-8784-2f5277fe52e9"
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "x": 72,
+      "y": 192,
+      "w": 500,
+      "h": 44,
+      "text": "올라오는 곡 중 AI 곡",
+      "size": 24,
+      "id": "d493f299-2ab2-4e0e-9b7b-1627eeaacc40"
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "x": 72,
+      "y": 240,
+      "w": 816,
+      "h": 84,
+      "fill": "#f1ece2",
+      "fx": {
+       "radius": 14
+      },
+      "id": "775516d5-f1e1-4c38-a89c-b4d8f2cf09d4"
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "x": 72,
+      "y": 240,
+      "w": 359,
+      "h": 84,
+      "fill": "#b9b3a6",
+      "fx": {
+       "radius": 14,
+       "build": 1,
+       "effect": "right"
+      },
+      "id": "96f2ed88-7b8c-4ae8-a8ca-019754d4d597"
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 448,
+      "y": 222,
+      "w": 300,
+      "h": 120,
+      "text": "44%",
+      "size": 80,
+      "fx": {
+       "build": 1,
+       "effect": "count"
+      },
+      "id": "1b59dfb0-19a4-4349-b1ca-d1aab2ab70d0"
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "x": 72,
+      "y": 346,
+      "w": 500,
+      "h": 44,
+      "text": "실제로 듣는 곡 중 AI 곡",
+      "size": 24,
+      "id": "8ad36605-17bf-4ab4-ae27-4daaa32d9106"
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "x": 72,
+      "y": 394,
+      "w": 816,
+      "h": 84,
+      "fill": "#f1ece2",
+      "fx": {
+       "radius": 14
+      },
+      "id": "d4faf5b8-a4fa-4ae0-8392-57f3ef3c83ef"
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "x": 72,
+      "y": 394,
+      "w": 24,
+      "h": 84,
+      "fill": "#b64e24",
+      "fx": {
+       "radius": 14,
+       "build": 2,
+       "effect": "right"
+      },
+      "id": "0389222b-848b-4d95-bb8d-4176b1c7ec21"
+     },
+     {
+      "kind": "text",
+      "color": "#b64e24",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 116,
+      "y": 374,
+      "w": 400,
+      "h": 120,
+      "text": "1~3%",
+      "size": 80,
+      "fx": {
+       "build": 2,
+       "effect": "zoom",
+       "gradientText": [
+        "#e8a15a",
+        "#b64e24",
+        100
+       ]
+      },
+      "id": "91283832-559b-4e04-871d-34ac72399d0c"
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "x": 72,
+      "y": 494,
+      "w": 816,
+      "h": 28,
+      "text": "출처: Consequence (2026.4) · DJ Mag (2026.7: 업로드의 50% 돌파)",
+      "size": 16,
+      "id": "0a0d264f-afe0-4ef0-b6d6-aeef855e9e22"
      }
     ],
     "id": "0a1d3803-046c-415f-8696-b320c55da347"
@@ -1506,26 +1871,7 @@
     "fx": {
      "transition": "push"
     },
-    "speakerNotes": "앱도 같습니다. 2026년 상반기 신규 앱은 전년 대비 두 배가 됐지만 다운로드는 2%만 늘었습니다.\n이미지: 직접 만든 차트(데이터 9to5Mac 2026.7, 출처는 이미지 안에 표기).",
-    "items": [
-     {
-      "kind": "image",
-      "assetId": "2ec8f9c3-84fd-4643-9466-a8de7133d9ee",
-      "x": 40,
-      "y": 22,
-      "w": 880,
-      "h": 495,
-      "id": "599154e8-b789-42fe-b42a-352491aefa55"
-     }
-    ],
-    "id": "3e9c9d74-b751-4bc3-b032-26d5c7877d3c"
-   },
-   {
-    "bg": "#fffefa",
-    "fx": {
-     "transition": "fade"
-    },
-    "speakerNotes": "세 그래프의 공통점을 한 문장으로 정리합니다. 만드는 사람은 폭발했고, 사람들의 주목은 그대로입니다.",
+    "speakerNotes": "앱도 같습니다. 2026년 상반기 신규 앱은 전년 대비 두 배가 됐지만 다운로드는 2%만 늘었습니다.\n[화면에서 옮김] 만드는 사람은 늘었는데, 쓰는 사람은 그대로.\n차트: 화면에서 직접 그린 막대(데이터 9to5Mac 2026.7). 전년 막대를 기준으로 올해 앱 수는 2배, 다운로드는 +2% 높이로 그렸다. 클릭 1에 2배, 클릭 2에 +2%.",
     "items": [
      {
       "kind": "text",
@@ -1533,13 +1879,119 @@
       "align": "left",
       "font": "sans",
       "bold": true,
+      "id": "f5041340-80b4-4ca8-bdd8-a55e68a64e15",
       "x": 72,
-      "y": 200,
+      "y": 40,
       "w": 816,
-      "h": 100,
-      "text": "공급은 폭발했고,",
-      "size": 64,
-      "id": "71d2b590-caf9-42b3-a702-4085f54acadc"
+      "h": 38,
+      "text": "앱스토어 · 2026년 상반기, 전년 대비",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "f6146b6e-86c6-4fdf-88ba-0af023daee31",
+      "x": 72,
+      "y": 78,
+      "w": 816,
+      "h": 92,
+      "text": "앱은 2배, 다운로드는 그대로",
+      "size": 56
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "id": "0d6a90db-a002-4703-ba6a-6a317a408e3d",
+      "x": 72,
+      "y": 338,
+      "w": 88,
+      "h": 110,
+      "fill": "#b9b3a6",
+      "fx": {
+       "radius": 12
+      }
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "id": "99e13109-ab72-4fc3-99fe-8d9c6aac1f82",
+      "x": 172,
+      "y": 228,
+      "w": 88,
+      "h": 220,
+      "fill": "#303b34",
+      "fx": {
+       "radius": 12,
+       "build": 1,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "c2c30a90-5b3c-467c-ac35-9b39e23eab38",
+      "x": 280,
+      "y": 298,
+      "w": 200,
+      "h": 124,
+      "text": "2배",
+      "size": 80,
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "5f87239e-5d61-49e1-ad8b-1a75a4deb599",
+      "x": 284,
+      "y": 412,
+      "w": 180,
+      "h": 46,
+      "text": "새로 나온 앱",
+      "size": 24
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "id": "662800ab-247d-4276-ace8-6a46a97e7e7b",
+      "x": 480,
+      "y": 238,
+      "w": 88,
+      "h": 210,
+      "fill": "#b9b3a6",
+      "fx": {
+       "radius": 12
+      }
+     },
+     {
+      "kind": "shape",
+      "shape": "round",
+      "stroke": "none",
+      "id": "2cb0bc5e-7606-4d9e-87df-5bee4a13bc62",
+      "x": 580,
+      "y": 234,
+      "w": 88,
+      "h": 214,
+      "fill": "#b64e24",
+      "fx": {
+       "radius": 12,
+       "build": 2,
+       "effect": "rise"
+      }
      },
      {
       "kind": "text",
@@ -1547,15 +1999,165 @@
       "align": "left",
       "font": "sans",
       "bold": true,
+      "id": "9d8c791b-5d2c-494e-8b32-c6967ba6b4f0",
+      "x": 686,
+      "y": 298,
+      "w": 216,
+      "h": 124,
+      "text": "+2%",
+      "size": 80,
+      "fx": {
+       "build": 2,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "5e7fb396-6116-4886-a7c1-eed4c1a809e0",
+      "x": 690,
+      "y": 412,
+      "w": 180,
+      "h": 46,
+      "text": "다운로드",
+      "size": 24
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "center",
+      "font": "sans",
+      "bold": false,
+      "id": "e28cdf9a-432e-428b-8c3c-072e5e1385f4",
       "x": 72,
-      "y": 300,
+      "y": 454,
+      "w": 88,
+      "h": 38,
+      "text": "전년",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "center",
+      "font": "sans",
+      "bold": true,
+      "id": "c49ccca9-6beb-441a-bef9-2908c4bb75f2",
+      "x": 172,
+      "y": 454,
+      "w": 88,
+      "h": 38,
+      "text": "올해",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "center",
+      "font": "sans",
+      "bold": false,
+      "id": "30753612-d793-4493-ba52-20ade48ba046",
+      "x": 480,
+      "y": 454,
+      "w": 88,
+      "h": 38,
+      "text": "전년",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "center",
+      "font": "sans",
+      "bold": true,
+      "id": "b43bbbbd-1dff-4af9-a654-6b67c084c900",
+      "x": 580,
+      "y": 454,
+      "w": 88,
+      "h": 38,
+      "text": "올해",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "7f8b0869-4aa0-4250-a84f-860c3866adf4",
+      "x": 72,
+      "y": 498,
       "w": 816,
-      "h": 100,
+      "h": 28,
+      "text": "출처: 9to5Mac (2026.7) · 막대 높이는 전년을 기준으로 한 비율",
+      "size": 16
+     }
+    ],
+    "id": "3e9c9d74-b751-4bc3-b032-26d5c7877d3c"
+   },
+   {
+    "bg": "#fffefa",
+    "fx": {
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      50,
+      62
+     ]
+    },
+    "speakerNotes": "세 그래프의 공통점을 한 문장으로 정리합니다. 만드는 사람은 폭발했고, 사람들의 주목은 그대로입니다.",
+    "items": [
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "center",
+      "font": "sans",
+      "bold": true,
+      "id": "19629cca-c886-49b7-9c27-c34a13bc1c30",
+      "x": 72,
+      "y": 120,
+      "w": 816,
+      "h": 38,
+      "text": "세 그래프의 공통점",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "center",
+      "font": "serif",
+      "bold": true,
+      "x": 72,
+      "y": 170,
+      "w": 816,
+      "h": 124,
+      "text": "공급은 폭발했고,",
+      "size": 80,
+      "id": "71d2b590-caf9-42b3-a702-4085f54acadc"
+     },
+     {
+      "kind": "text",
+      "color": "#b64e24",
+      "align": "center",
+      "font": "serif",
+      "bold": true,
+      "x": 72,
+      "y": 290,
+      "w": 816,
+      "h": 124,
       "text": "주목은 그대로다.",
-      "size": 64,
+      "size": 80,
       "fx": {
        "build": 1,
-       "effect": "rise"
+       "effect": "rise",
+       "gradientText": [
+        "#e8a15a",
+        "#b64e24",
+        100
+       ]
       },
       "id": "d2482dc5-768c-498c-ac2a-36324ba60e69"
      }
@@ -1569,124 +2171,132 @@
     "items": [
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-13",
-      "x": 72,
-      "y": 64,
-      "w": 500,
-      "h": 28,
-      "text": "변화 2 · 첫날부터 홍보",
-      "size": 16,
-      "bold": true,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans"
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu0y-14",
-      "x": 72,
-      "y": 96,
-      "w": 700,
-      "h": 76,
-      "text": "만들면서 알린다",
-      "size": 48,
-      "bold": true,
-      "color": "#303b34",
-      "align": "left",
-      "font": "sans"
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu0y-15",
-      "x": 72,
-      "y": 216,
-      "w": 90,
-      "h": 52,
-      "text": "예전",
-      "size": 20,
-      "bold": true,
       "color": "#747d6b",
       "align": "left",
       "font": "sans",
+      "bold": true,
+      "id": "2d3a31e5-e4b0-4728-9981-1007d0884329",
+      "x": 72,
+      "y": 48,
+      "w": 600,
+      "h": 36,
+      "text": "변화 2 · 첫날부터 홍보",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "c2530798-92b2-48ed-af0e-9a7244f2d84c",
+      "x": 72,
+      "y": 82,
+      "w": 816,
+      "h": 92,
+      "text": "만들면서 알린다",
+      "size": 56
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "dbbcd9fe-7c2e-4d22-837b-3e9b81536fed",
+      "x": 72,
+      "y": 200,
+      "w": 90,
+      "h": 64,
+      "text": "예전",
+      "size": 24,
       "valign": "middle"
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-16",
-      "x": 168,
-      "y": 216,
-      "w": 420,
-      "h": 52,
-      "text": "만들기",
-      "size": 20,
-      "bold": false,
       "color": "#747d6b",
       "align": "center",
       "font": "sans",
-      "fill": "#eef0ea",
-      "radius": 12,
+      "bold": false,
+      "id": "2b8ff1d4-961a-4f9a-b9e5-028f081ca458",
+      "x": 168,
+      "y": 200,
+      "w": 380,
+      "h": 64,
+      "text": "만들기",
+      "size": 24,
       "valign": "middle",
-      "pad": 0
+      "pad": 8,
+      "placeholder": "",
+      "fx": {
+       "card": "outline"
+      }
      },
      {
       "kind": "shape",
-      "id": "d1-mxrvbu0y-17",
       "shape": "arrow",
-      "x": 592,
-      "y": 226,
-      "w": 36,
-      "h": 32,
+      "x": 558,
+      "y": 218,
+      "w": 32,
+      "h": 28,
       "fill": "none",
       "stroke": "#747d6b",
-      "strokeWidth": 2
+      "strokeWidth": 2,
+      "id": "b5797fd2-9562-4b50-b8b5-1b30842e2d01"
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-18",
-      "x": 632,
-      "y": 216,
-      "w": 110,
-      "h": 52,
+      "color": "#747d6b",
+      "align": "center",
+      "font": "sans",
+      "bold": false,
+      "id": "cbe84444-6ac5-44a3-8e4d-f5abf7eed830",
+      "x": 600,
+      "y": 200,
+      "w": 120,
+      "h": 64,
       "text": "출시",
-      "size": 20,
-      "bold": false,
-      "color": "#747d6b",
-      "align": "center",
-      "font": "sans",
-      "fill": "#eef0ea",
-      "radius": 12,
-      "valign": "middle"
+      "size": 24,
+      "valign": "middle",
+      "pad": 8,
+      "placeholder": "",
+      "fx": {
+       "card": "outline"
+      }
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-19",
-      "x": 752,
-      "y": 216,
-      "w": 136,
-      "h": 52,
+      "color": "#747d6b",
+      "align": "center",
+      "font": "sans",
+      "bold": false,
+      "id": "1c3e4c1a-42f1-42b9-aab5-9006a312c15b",
+      "x": 732,
+      "y": 200,
+      "w": 156,
+      "h": 64,
       "text": "그제야 홍보",
-      "size": 20,
-      "bold": false,
-      "color": "#747d6b",
-      "align": "center",
-      "font": "sans",
-      "fill": "#eef0ea",
-      "radius": 12,
-      "valign": "middle"
+      "size": 24,
+      "valign": "middle",
+      "pad": 8,
+      "placeholder": "",
+      "fx": {
+       "card": "outline"
+      }
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-20",
-      "x": 72,
-      "y": 312,
-      "w": 90,
-      "h": 108,
-      "text": "지금",
-      "size": 20,
-      "bold": true,
       "color": "#303b34",
       "align": "left",
       "font": "sans",
+      "bold": true,
+      "id": "859fb8c1-c7c6-4cd1-9b44-f63a0d1b6d62",
+      "x": 72,
+      "y": 296,
+      "w": 90,
+      "h": 164,
+      "text": "지금",
+      "size": 24,
       "valign": "middle",
       "fx": {
        "build": 1,
@@ -1695,41 +2305,61 @@
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-21",
-      "x": 168,
-      "y": 312,
-      "w": 420,
-      "h": 50,
-      "text": "만들기",
-      "size": 20,
-      "bold": false,
       "color": "#303b34",
       "align": "center",
       "font": "sans",
-      "fill": "#eef0ea",
-      "radius": 12,
+      "bold": false,
+      "id": "554f2193-ad96-4bc8-a3c7-82739d1f6a21",
+      "x": 168,
+      "y": 296,
+      "w": 380,
+      "h": 60,
+      "text": "만들기",
+      "size": 24,
       "valign": "middle",
+      "pad": 8,
+      "placeholder": "",
       "fx": {
+       "card": "elevated",
        "build": 1,
        "effect": "left"
       }
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-22",
-      "x": 168,
-      "y": 370,
-      "w": 420,
-      "h": 50,
-      "text": "알리기 · 개발 일지 · 디스코드 · 위시리스트",
-      "size": 20,
-      "bold": true,
       "color": "#303b34",
-      "align": "center",
+      "align": "left",
       "font": "sans",
-      "fill": "#f6efe4",
-      "radius": 12,
-      "valign": "middle",
+      "bold": true,
+      "id": "b88c743d-7419-421d-9552-f7b2c75abd96",
+      "x": 168,
+      "y": 368,
+      "w": 380,
+      "h": 92,
+      "text": "알리기",
+      "size": 32,
+      "pad": 20,
+      "valign": "top",
+      "placeholder": "",
+      "fx": {
+       "card": "tint",
+       "build": 1,
+       "effect": "left"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "2417cd54-a098-4c9f-a30d-d442424fa2f5",
+      "x": 190,
+      "y": 414,
+      "w": 350,
+      "h": 38,
+      "text": "개발 일지 · 디스코드 · 위시리스트",
+      "size": 20,
       "fx": {
        "build": 1,
        "effect": "left"
@@ -1737,15 +2367,15 @@
      },
      {
       "kind": "shape",
-      "id": "d1-mxrvbu0y-23",
       "shape": "arrow",
-      "x": 592,
-      "y": 349,
-      "w": 36,
-      "h": 32,
+      "x": 558,
+      "y": 364,
+      "w": 32,
+      "h": 28,
       "fill": "none",
       "stroke": "#303b34",
       "strokeWidth": 2,
+      "id": "ba9ddede-3132-410f-bc73-9eb2042ddf89",
       "fx": {
        "build": 2,
        "effect": "fade"
@@ -1753,38 +2383,39 @@
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-24",
-      "x": 632,
-      "y": 312,
-      "w": 256,
-      "h": 108,
-      "text": "출시 =\n기다린 팬을 만나는 날",
-      "size": 20,
-      "bold": true,
       "color": "#fffefa",
       "align": "center",
       "font": "sans",
-      "fill": "#b64e24",
-      "radius": 12,
+      "bold": true,
+      "id": "7b049d52-3039-436e-a73f-ebfaace1150e",
+      "x": 600,
+      "y": 296,
+      "w": 288,
+      "h": 164,
+      "text": "출시 =\n기다린 팬을 만나는 날",
+      "size": 28,
       "valign": "middle",
+      "pad": 20,
+      "placeholder": "",
       "fx": {
+       "card": "accent",
        "build": 2,
        "effect": "zoom"
       }
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu0y-25",
-      "x": 72,
-      "y": 460,
-      "w": 816,
-      "h": 28,
-      "text": "출시일은 처음 알리는 날이 아니라, 기다려 온 사람들을 만나는 날",
-      "size": 16,
-      "bold": false,
       "color": "#747d6b",
       "align": "left",
       "font": "sans",
+      "bold": false,
+      "id": "d650babb-1a8b-4dae-8d22-f9c24d58e67c",
+      "x": 72,
+      "y": 484,
+      "w": 816,
+      "h": 36,
+      "text": "출시일은 처음 알리는 날이 아니라, 기다려 온 사람들을 만나는 날",
+      "size": 20,
       "fx": {
        "build": 2,
        "effect": "fade"
@@ -1805,10 +2436,10 @@
       "id": "d1-mxrvbu1d-26",
       "x": 72,
       "y": 64,
-      "w": 440,
-      "h": 28,
+      "w": 420,
+      "h": 36,
       "text": "변화 3 · 초개인의 시대",
-      "size": 16,
+      "size": 20,
       "bold": true,
       "color": "#747d6b",
       "align": "left",
@@ -1818,11 +2449,11 @@
       "kind": "text",
       "id": "d1-mxrvbu1d-27",
       "x": 72,
-      "y": 100,
-      "w": 460,
-      "h": 150,
+      "y": 104,
+      "w": 430,
+      "h": 160,
       "text": "모두를 위한 서비스는\n아무도 위하지 않는다",
-      "size": 40,
+      "size": 48,
       "bold": true,
       "color": "#303b34",
       "align": "left",
@@ -1850,9 +2481,9 @@
       "kind": "text",
       "id": "d1-mxrvbu1d-29",
       "x": 72,
-      "y": 414,
+      "y": 412,
       "w": 440,
-      "h": 40,
+      "h": 44,
       "text": "나를 깊이 좋아하는 진짜 팬",
       "size": 24,
       "bold": false,
@@ -1868,7 +2499,7 @@
       "kind": "text",
       "id": "d1-mxrvbu1d-30",
       "x": 72,
-      "y": 460,
+      "y": 466,
       "w": 440,
       "h": 28,
       "text": "케빈 켈리, “1,000명의 진짜 팬”",
@@ -1886,12 +2517,13 @@
       "kind": "image",
       "id": "d1-mxrvbu1d-31",
       "assetId": "d9da106c-93d1-4013-be7c-dea3f03cbeac",
-      "x": 560,
-      "y": 96,
-      "w": 328,
-      "h": 328,
+      "x": 520,
+      "y": 64,
+      "w": 368,
+      "h": 368,
       "fx": {
-       "radius": 16,
+       "radius": 20,
+       "shadow": "soft",
        "build": 1,
        "effect": "zoom"
       }
@@ -1899,12 +2531,12 @@
      {
       "kind": "text",
       "id": "d1-mxrvbu1d-32",
-      "x": 560,
-      "y": 436,
-      "w": 328,
-      "h": 28,
+      "x": 520,
+      "y": 442,
+      "w": 368,
+      "h": 40,
       "text": "점 하나 = 한 사람",
-      "size": 16,
+      "size": 20,
       "bold": false,
       "color": "#747d6b",
       "align": "right",
@@ -1926,27 +2558,27 @@
     "items": [
      {
       "kind": "text",
-      "id": "d1-mxrvbu21-33",
-      "x": 72,
-      "y": 64,
-      "w": 500,
-      "h": 28,
-      "text": "변화가 바뀌었으니, 하는 일도 바뀐다",
-      "size": 16,
-      "bold": true,
       "color": "#747d6b",
       "align": "left",
-      "font": "sans"
+      "font": "sans",
+      "bold": true,
+      "id": "e16065c1-6cf2-4b8c-9de9-bdacc21ed22c",
+      "x": 72,
+      "y": 48,
+      "w": 816,
+      "h": 36,
+      "text": "변화가 바뀌었으니, 하는 일도 바뀐다",
+      "size": 20
      },
      {
       "kind": "text",
       "id": "d1-mxrvbu21-34",
       "x": 72,
-      "y": 96,
-      "w": 760,
-      "h": 76,
+      "y": 82,
+      "w": 816,
+      "h": 92,
       "text": "오늘의 세 단계",
-      "size": 48,
+      "size": 56,
       "bold": true,
       "color": "#303b34",
       "align": "left",
@@ -1966,224 +2598,156 @@
       ]
      },
      {
-      "kind": "shape",
-      "id": "d1-mxrvbu21-35",
-      "shape": "round",
-      "x": 72,
-      "y": 224,
-      "w": 232,
-      "h": 200,
-      "fill": "#f6efe4",
-      "stroke": "none",
-      "radius": 16,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
       "kind": "text",
-      "id": "d1-mxrvbu21-36",
-      "x": 96,
-      "y": 244,
-      "w": 190,
-      "h": 28,
-      "text": "STEP 1",
-      "size": 16,
-      "bold": true,
-      "color": "#747d6b",
+      "color": "#303b34",
       "align": "left",
       "font": "sans",
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu21-37",
-      "x": 96,
-      "y": 300,
-      "w": 200,
-      "h": 100,
+      "bold": true,
+      "id": "49f5d86e-1e02-4fe8-a1b5-d40833c686e5",
+      "x": 72,
+      "y": 208,
+      "w": 256,
+      "h": 268,
       "text": "고객 가설\n하나 고르기",
       "size": 32,
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": "",
+      "fx": {
+       "card": "elevated",
+       "build": 1,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#b64e24",
+      "align": "left",
+      "font": "sans",
       "bold": true,
+      "id": "88ef9961-bf8f-49b4-8d24-2664b0f45f3e",
+      "x": 98,
+      "y": 232,
+      "w": 200,
+      "h": 36,
+      "text": "STEP 1",
+      "size": 20,
+      "fx": {
+       "build": 1,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "1619614b-a53f-4e09-956b-7e678d0c99ed",
+      "x": 98,
+      "y": 418,
+      "w": 220,
+      "h": 36,
+      "text": "← 초개인의 시대",
+      "size": 20,
+      "fx": {
+       "build": 1,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
       "color": "#303b34",
       "align": "left",
       "font": "sans",
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu21-38",
-      "x": 72,
-      "y": 436,
-      "w": 232,
-      "h": 28,
-      "text": "← 초개인의 시대",
-      "size": 16,
-      "bold": false,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "d1-mxrvbu21-39",
-      "shape": "arrow",
-      "x": 312,
-      "y": 308,
-      "w": 44,
-      "h": 32,
-      "fill": "none",
-      "stroke": "#747d6b",
-      "strokeWidth": 2,
-      "fx": {
-       "build": 2,
-       "effect": "fade"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "d1-mxrvbu21-40",
-      "shape": "round",
-      "x": 364,
-      "y": 224,
-      "w": 232,
-      "h": 200,
-      "fill": "#eef0ea",
-      "stroke": "none",
-      "radius": 16,
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu21-41",
-      "x": 388,
-      "y": 244,
-      "w": 190,
-      "h": 28,
-      "text": "STEP 2",
-      "size": 16,
       "bold": true,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu21-42",
-      "x": 388,
-      "y": 300,
-      "w": 200,
-      "h": 100,
+      "id": "09076b73-d081-4929-aca4-94839801d0f9",
+      "x": 352,
+      "y": 208,
+      "w": 256,
+      "h": 268,
       "text": "AI로\n홍보물 만들기",
       "size": 32,
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": "",
+      "fx": {
+       "card": "elevated",
+       "build": 2,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#b64e24",
+      "align": "left",
+      "font": "sans",
       "bold": true,
+      "id": "a5a8eef7-e62e-4d90-b856-8905a897e7ea",
+      "x": 378,
+      "y": 232,
+      "w": 200,
+      "h": 36,
+      "text": "STEP 2",
+      "size": 20,
+      "fx": {
+       "build": 2,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "1f366553-dbaf-4086-9193-592acfedac08",
+      "x": 378,
+      "y": 418,
+      "w": 220,
+      "h": 36,
+      "text": "← 첫날부터 홍보",
+      "size": 20,
+      "fx": {
+       "build": 2,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
       "color": "#303b34",
       "align": "left",
       "font": "sans",
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu21-43",
-      "x": 364,
-      "y": 436,
-      "w": 232,
-      "h": 28,
-      "text": "← 첫날부터 홍보",
-      "size": 16,
-      "bold": false,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "d1-mxrvbu21-44",
-      "shape": "arrow",
-      "x": 604,
-      "y": 308,
-      "w": 44,
-      "h": 32,
-      "fill": "none",
-      "stroke": "#747d6b",
-      "strokeWidth": 2,
-      "fx": {
-       "build": 3,
-       "effect": "fade"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "d1-mxrvbu21-45",
-      "shape": "round",
-      "x": 656,
-      "y": 224,
-      "w": 232,
-      "h": 200,
-      "fill": "#eef0ea",
-      "stroke": "none",
-      "radius": 16,
-      "fx": {
-       "build": 3,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu21-46",
-      "x": 680,
-      "y": 244,
-      "w": 190,
-      "h": 28,
-      "text": "STEP 3",
-      "size": 16,
       "bold": true,
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "fx": {
-       "build": 3,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "d1-mxrvbu21-47",
-      "x": 680,
-      "y": 300,
-      "w": 200,
-      "h": 100,
+      "id": "d85b82e9-2677-497f-813e-48c808207d14",
+      "x": 632,
+      "y": 208,
+      "w": 256,
+      "h": 268,
       "text": "반응을 읽을\n기준 정하기",
       "size": 32,
-      "bold": true,
-      "color": "#303b34",
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": "",
+      "fx": {
+       "card": "elevated",
+       "build": 3,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#b64e24",
       "align": "left",
       "font": "sans",
+      "bold": true,
+      "id": "20d174b3-9bab-404e-b50c-69e3a12588c2",
+      "x": 658,
+      "y": 232,
+      "w": 200,
+      "h": 36,
+      "text": "STEP 3",
+      "size": 20,
       "fx": {
        "build": 3,
        "effect": "rise"
@@ -2191,17 +2755,17 @@
      },
      {
       "kind": "text",
-      "id": "d1-mxrvbu21-48",
-      "x": 656,
-      "y": 436,
-      "w": 232,
-      "h": 28,
-      "text": "← 선택받기의 어려움",
-      "size": 16,
-      "bold": false,
       "color": "#747d6b",
       "align": "left",
       "font": "sans",
+      "bold": false,
+      "id": "e10c810a-bb9a-448f-a66b-1ee668058fd5",
+      "x": 658,
+      "y": 418,
+      "w": 220,
+      "h": 36,
+      "text": "← 선택받기의 어려움",
+      "size": 20,
       "fx": {
        "build": 3,
        "effect": "rise"
@@ -2209,27 +2773,32 @@
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      88,
+      12
+     ]
     }
    },
    {
     "id": "b83be712-0b45-442e-9023-8a646325992f",
     "bg": "#22302a",
-    "speakerNotes": "첫 가설은 틀리기 쉬우니, 하나를 골라 빨리 검증하고 틀리면 방향을 바꾸는 것이 실력이라는 흐름으로 갑니다.\n\n[화면에서 옮김] 좋은 아이디어는 한 방에 나오지 않는다. 잘 피벗하는 팀이 이긴다.",
+    "speakerNotes": "첫 가설은 틀리기 쉬우니, 하나를 골라 빨리 검증하고 틀리면 방향을 바꾸는 것이 실력이라는 흐름으로 갑니다.\n\n[화면에서 옮김] 좋은 아이디어는 한 방에 나오지 않는다. 잘 피벗하는 팀이 이긴다.\n배경 이미지: Fates Forever 공식 키아트(fatesforever.com 보관본) — 바로 다음 디스코드 사례의 출발점.",
     "items": [
      {
       "kind": "text",
-      "color": "#c9b9a0",
+      "color": "#e6d7c3",
       "align": "left",
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 150,
+      "y": 236,
       "w": 400,
-      "h": 30,
+      "h": 38,
       "text": "STEP 1",
-      "size": 16,
-      "id": "0dfaafb5-9eb4-40c3-883d-3e123f7c0bc5"
+      "size": 20,
+      "id": "97797564-ab50-4051-a420-6a50be6bd801"
      },
      {
       "kind": "text",
@@ -2238,15 +2807,20 @@
       "font": "sans",
       "bold": true,
       "x": 66,
-      "y": 258,
-      "w": 300,
-      "h": 124,
+      "y": 262,
+      "w": 400,
+      "h": 128,
       "text": "01",
       "size": 80,
       "fx": {
-       "key": "step-num"
+       "key": "step-num",
+       "gradientText": [
+        "#f0b070",
+        "#b64e24",
+        100
+       ]
       },
-      "id": "0ee03cd0-e023-4e73-a1c6-8423f4f26de2"
+      "id": "86dca337-106a-45a5-8f59-1f2041b39b60"
      },
      {
       "kind": "text",
@@ -2255,34 +2829,46 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 376,
+      "y": 380,
       "w": 816,
-      "h": 90,
+      "h": 100,
       "text": "고객 가설 하나 고르기",
-      "size": 56,
-      "id": "374981bf-f875-4add-9eab-47b232ebc49e"
+      "size": 64,
+      "fx": {
+       "textShadow": true
+      },
+      "id": "687af8b0-1cf1-400c-b634-2913d137375f"
      },
      {
       "kind": "text",
-      "color": "#c9b9a0",
+      "color": "#e6d7c3",
       "align": "left",
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 462,
+      "y": 470,
       "w": 816,
-      "h": 34,
+      "h": 38,
       "text": "좋은 아이디어는 한 방에 나오지 않는다",
       "size": 20,
       "fx": {
        "build": 1,
        "effect": "fade"
       },
-      "id": "697ab09f-823b-4592-9f26-cbd588b68a8d"
+      "id": "d22fe71e-fa85-4898-adea-d903a22b61fe"
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "bgAsset": "2a2423f7-5e32-4243-abd9-acdcdb74a665",
+     "overlay": 0.68,
+     "grain": true,
+     "glow": [
+      "#b64e24",
+      15,
+      80
+     ],
+     "vignette": true
     }
    },
    {
@@ -2294,11 +2880,11 @@
       "kind": "text",
       "id": "d1-mxrvbu2w-49",
       "x": 72,
-      "y": 64,
-      "w": 500,
-      "h": 28,
+      "y": 40,
+      "w": 600,
+      "h": 36,
       "text": "대표 사례 · 디스코드",
-      "size": 16,
+      "size": 20,
       "bold": true,
       "color": "#747d6b",
       "align": "left",
@@ -2308,11 +2894,11 @@
       "kind": "text",
       "id": "d1-mxrvbu2w-50",
       "x": 72,
-      "y": 96,
+      "y": 74,
       "w": 816,
-      "h": 70,
+      "h": 84,
       "text": "실패한 게임 옆에, 진짜 문제가 있었다",
-      "size": 40,
+      "size": 48,
       "bold": true,
       "color": "#303b34",
       "align": "left",
@@ -2339,23 +2925,25 @@
       "id": "d1-mxrvbu2w-51",
       "assetId": "2a2423f7-5e32-4243-abd9-acdcdb74a665",
       "x": 72,
-      "y": 196,
-      "w": 368,
-      "h": 232,
+      "y": 184,
+      "w": 352,
+      "h": 222,
       "fx": {
-       "radius": 16,
-       "shadow": true
+       "shadow": "soft",
+       "frame": "polaroid",
+       "rotate": -3,
+       "filter": "gray"
       }
      },
      {
       "kind": "text",
       "id": "d1-mxrvbu2w-52",
       "x": 72,
-      "y": 440,
-      "w": 368,
-      "h": 42,
+      "y": 420,
+      "w": 360,
+      "h": 52,
       "text": "Fates Forever",
-      "size": 24,
+      "size": 32,
       "bold": true,
       "color": "#303b34",
       "align": "left",
@@ -2365,11 +2953,11 @@
       "kind": "text",
       "id": "d1-mxrvbu2w-53",
       "x": 72,
-      "y": 476,
-      "w": 368,
-      "h": 28,
+      "y": 470,
+      "w": 380,
+      "h": 40,
       "text": "태블릿 MOBA · 이용자가 따라오지 않았다",
-      "size": 16,
+      "size": 20,
       "bold": false,
       "color": "#747d6b",
       "align": "left",
@@ -2379,13 +2967,13 @@
       "kind": "shape",
       "id": "d1-mxrvbu2w-54",
       "shape": "arrow",
-      "x": 452,
-      "y": 296,
-      "w": 44,
-      "h": 32,
+      "x": 440,
+      "y": 276,
+      "w": 48,
+      "h": 36,
       "fill": "none",
       "stroke": "#747d6b",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "fx": {
        "build": 1,
        "effect": "fade"
@@ -2395,13 +2983,13 @@
       "kind": "image",
       "id": "d1-mxrvbu2w-55",
       "assetId": "08b156ed-c903-4131-aeef-41ad0ad7c6b2",
-      "x": 508,
-      "y": 196,
-      "w": 380,
-      "h": 239,
+      "x": 504,
+      "y": 160,
+      "w": 384,
+      "h": 242,
       "fx": {
-       "radius": 16,
-       "shadow": true,
+       "radius": 18,
+       "shadow": "deep",
        "build": 1,
        "effect": "rise"
       }
@@ -2409,12 +2997,12 @@
      {
       "kind": "text",
       "id": "d1-mxrvbu2w-56",
-      "x": 508,
-      "y": 440,
-      "w": 380,
-      "h": 42,
+      "x": 504,
+      "y": 420,
+      "w": 384,
+      "h": 52,
       "text": "Discord",
-      "size": 24,
+      "size": 32,
       "bold": true,
       "color": "#303b34",
       "align": "left",
@@ -2427,14 +3015,14 @@
      {
       "kind": "text",
       "id": "d1-mxrvbu2w-57",
-      "x": 508,
-      "y": 476,
-      "w": 380,
-      "h": 28,
+      "x": 504,
+      "y": 470,
+      "w": 384,
+      "h": 40,
       "text": "게이머끼리 쓰는 음성 채팅으로",
-      "size": 16,
-      "bold": false,
-      "color": "#747d6b",
+      "size": 20,
+      "bold": true,
+      "color": "#b64e24",
       "align": "left",
       "font": "sans",
       "fx": {
@@ -2444,7 +3032,12 @@
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#5865f2",
+      80,
+      30
+     ]
     }
    },
    {
@@ -2456,11 +3049,11 @@
       "kind": "text",
       "id": "d1-mxrvbu3n-58",
       "x": 72,
-      "y": 64,
+      "y": 40,
       "w": 500,
-      "h": 28,
+      "h": 36,
       "text": "보조 사례 · 포트나이트",
-      "size": 16,
+      "size": 20,
       "bold": true,
       "color": "#747d6b",
       "align": "left",
@@ -2470,11 +3063,11 @@
       "kind": "text",
       "id": "d1-mxrvbu3n-59",
       "x": 72,
-      "y": 96,
+      "y": 74,
       "w": 816,
-      "h": 70,
+      "h": 84,
       "text": "신호가 오자, 두 달 만에 바꿨다",
-      "size": 40,
+      "size": 48,
       "bold": true,
       "color": "#303b34",
       "align": "left",
@@ -2485,24 +3078,25 @@
       "id": "d1-mxrvbu3n-60",
       "assetId": "4e8c8c56-53c3-4524-a78b-8c126f6c680e",
       "x": 72,
-      "y": 212,
-      "w": 320,
-      "h": 180,
+      "y": 206,
+      "w": 288,
+      "h": 162,
       "fx": {
-       "radius": 16,
-       "shadow": true,
-       "filter": "gray"
+       "shadow": "soft",
+       "filter": "gray",
+       "frame": "polaroid",
+       "rotate": -3
       }
      },
      {
       "kind": "text",
       "id": "d1-mxrvbu3n-61",
       "x": 72,
-      "y": 402,
-      "w": 320,
-      "h": 36,
+      "y": 396,
+      "w": 300,
+      "h": 44,
       "text": "2017.7  Save the World",
-      "size": 20,
+      "size": 24,
       "bold": true,
       "color": "#747d6b",
       "align": "left",
@@ -2512,11 +3106,11 @@
       "kind": "text",
       "id": "d1-mxrvbu3n-62",
       "x": 72,
-      "y": 436,
-      "w": 320,
-      "h": 28,
+      "y": 440,
+      "w": 300,
+      "h": 40,
       "text": "유료 얼리액세스 · 협동 PvE",
-      "size": 16,
+      "size": 20,
       "bold": false,
       "color": "#747d6b",
       "align": "left",
@@ -2526,13 +3120,13 @@
       "kind": "shape",
       "id": "d1-mxrvbu3n-63",
       "shape": "arrow",
-      "x": 404,
-      "y": 288,
-      "w": 48,
+      "x": 368,
+      "y": 282,
+      "w": 40,
       "h": 32,
       "fill": "none",
       "stroke": "#747d6b",
-      "strokeWidth": 2,
+      "strokeWidth": 3,
       "fx": {
        "build": 1,
        "effect": "fade"
@@ -2542,26 +3136,27 @@
       "kind": "image",
       "id": "d1-mxrvbu3n-64",
       "assetId": "4e8df5b9-05c3-4075-b20c-d75d741dfd7c",
-      "x": 464,
-      "y": 184,
-      "w": 424,
-      "h": 239,
+      "x": 420,
+      "y": 152,
+      "w": 468,
+      "h": 263,
       "fx": {
        "radius": 16,
-       "shadow": true,
+       "shadow": "deep",
        "build": 1,
-       "effect": "rise"
+       "effect": "rise",
+       "frame": "browser"
       }
      },
      {
       "kind": "text",
       "id": "d1-mxrvbu3n-65",
-      "x": 464,
-      "y": 434,
-      "w": 424,
-      "h": 36,
+      "x": 420,
+      "y": 430,
+      "w": 468,
+      "h": 44,
       "text": "2017.9.26  Battle Royale",
-      "size": 20,
+      "size": 24,
       "bold": true,
       "color": "#303b34",
       "align": "left",
@@ -2574,12 +3169,12 @@
      {
       "kind": "text",
       "id": "d1-mxrvbu3n-66",
-      "x": 464,
-      "y": 468,
-      "w": 424,
-      "h": 36,
+      "x": 420,
+      "y": 470,
+      "w": 468,
+      "h": 44,
       "text": "약 2개월 만 · 무료로 분리",
-      "size": 20,
+      "size": 24,
       "bold": true,
       "color": "#b64e24",
       "align": "left",
@@ -2603,24 +3198,23 @@
       "kind": "image",
       "id": "d1-mxrvbu45-67",
       "assetId": "c57591dc-8809-4c1a-86d8-6f80fdecb5f7",
-      "x": 72,
-      "y": 72,
-      "w": 396,
-      "h": 396,
+      "x": 452,
+      "y": 24,
+      "w": 492,
+      "h": 492,
       "fx": {
-       "radius": 16,
-       "shadow": true
+       "mask": "edge"
       }
      },
      {
       "kind": "text",
       "id": "d1-mxrvbu45-68",
-      "x": 520,
+      "x": 72,
       "y": 96,
-      "w": 368,
-      "h": 28,
+      "w": 380,
+      "h": 36,
       "text": "보조 사례 · 닌텐도 Wii",
-      "size": 16,
+      "size": 20,
       "bold": true,
       "color": "#747d6b",
       "align": "left",
@@ -2629,12 +3223,12 @@
      {
       "kind": "text",
       "id": "d1-mxrvbu45-69",
-      "x": 520,
+      "x": 72,
       "y": 128,
-      "w": 368,
-      "h": 210,
+      "w": 400,
+      "h": 262,
       "text": "고객을 정하면,\n제품 모양이\n따라온다",
-      "size": 48,
+      "size": 56,
       "bold": true,
       "color": "#303b34",
       "align": "left",
@@ -2670,9 +3264,9 @@
      {
       "kind": "text",
       "id": "d1-mxrvbu45-70",
-      "x": 520,
-      "y": 360,
-      "w": 368,
+      "x": 72,
+      "y": 396,
+      "w": 400,
       "h": 80,
       "text": "게임 안 하던 가족을 고르자\nTV 리모컨 같은 컨트롤러",
       "size": 24,
@@ -2689,8 +3283,8 @@
       "kind": "text",
       "id": "d1-mxrvbu45-71",
       "x": 72,
-      "y": 480,
-      "w": 396,
+      "y": 484,
+      "w": 400,
       "h": 28,
       "text": "Wii 본체와 Wii 리모컨 · 사진 Evan-Amos, 퍼블릭 도메인",
       "size": 16,
@@ -2717,11 +3311,11 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 64,
+      "y": 40,
       "w": 600,
-      "h": 28,
+      "h": 36,
       "text": "매칭 플랫폼 팀의 빈 서버 문제",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
@@ -2731,11 +3325,11 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 96,
+      "y": 72,
       "w": 816,
-      "h": 76,
+      "h": 92,
       "text": "사람이 없으면, 사람이 떠난다",
-      "size": 48
+      "size": 56
      },
      {
       "kind": "text",
@@ -2745,14 +3339,17 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 206,
-      "w": 200,
-      "h": 100,
+      "y": 196,
+      "w": 232,
+      "h": 120,
       "text": "사람 없음",
-      "size": 32,
+      "size": 40,
       "valign": "middle",
-      "fill": "#eef0ea",
-      "radius": 16
+      "pad": 20,
+      "placeholder": "",
+      "fx": {
+       "card": "elevated"
+      }
      },
      {
       "kind": "text",
@@ -2761,15 +3358,18 @@
       "align": "center",
       "font": "sans",
       "bold": true,
-      "x": 332,
-      "y": 206,
-      "w": 200,
-      "h": 100,
+      "x": 364,
+      "y": 196,
+      "w": 232,
+      "h": 120,
       "text": "매칭 안 됨",
-      "size": 32,
+      "size": 40,
       "valign": "middle",
-      "fill": "#eef0ea",
-      "radius": 16
+      "pad": 20,
+      "placeholder": "",
+      "fx": {
+       "card": "elevated"
+      }
      },
      {
       "kind": "text",
@@ -2778,15 +3378,18 @@
       "align": "center",
       "font": "sans",
       "bold": true,
-      "x": 592,
-      "y": 206,
-      "w": 200,
-      "h": 100,
+      "x": 656,
+      "y": 196,
+      "w": 232,
+      "h": 120,
       "text": "떠남",
-      "size": 32,
+      "size": 40,
       "valign": "middle",
-      "fill": "#eef0ea",
-      "radius": 16
+      "pad": 20,
+      "placeholder": "",
+      "fx": {
+       "card": "elevated"
+      }
      },
      {
       "kind": "shape",
@@ -2794,9 +3397,9 @@
       "fill": "none",
       "stroke": "#747d6b",
       "shape": "arrow",
-      "x": 276,
+      "x": 310,
       "y": 236,
-      "w": 52,
+      "w": 48,
       "h": 40,
       "strokeWidth": 3
      },
@@ -2806,9 +3409,9 @@
       "fill": "none",
       "stroke": "#747d6b",
       "shape": "arrow",
-      "x": 536,
+      "x": 602,
       "y": 236,
-      "w": 52,
+      "w": 48,
       "h": 40,
       "strokeWidth": 3
      },
@@ -2818,10 +3421,10 @@
       "fill": "none",
       "stroke": "#747d6b",
       "shape": "line",
-      "x": 672,
-      "y": 310,
+      "x": 762,
+      "y": 322,
       "w": 20,
-      "h": 42,
+      "h": 34,
       "dir": "v",
       "strokeWidth": 3,
       "dashed": true
@@ -2832,9 +3435,9 @@
       "fill": "none",
       "stroke": "#747d6b",
       "shape": "line",
-      "x": 162,
-      "y": 342,
-      "w": 520,
+      "x": 178,
+      "y": 346,
+      "w": 594,
       "h": 20,
       "strokeWidth": 3,
       "dashed": true
@@ -2845,10 +3448,10 @@
       "fill": "none",
       "stroke": "#747d6b",
       "shape": "arrow",
-      "x": 162,
-      "y": 310,
+      "x": 178,
+      "y": 322,
       "w": 20,
-      "h": 42,
+      "h": 34,
       "dir": "v",
       "rev": true,
       "strokeWidth": 3,
@@ -2861,30 +3464,28 @@
       "align": "center",
       "font": "sans",
       "bold": false,
-      "x": 312,
+      "x": 330,
       "y": 318,
-      "w": 240,
-      "h": 28,
+      "w": 300,
+      "h": 32,
       "text": "다시 처음으로",
       "size": 16
      },
      {
       "kind": "text",
       "id": "25c362c1-a53e-4748-bee0-7eb2205c9dea",
-      "color": "#303b34",
+      "color": "#fffefa",
       "align": "left",
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 404,
+      "y": 392,
       "w": 816,
-      "h": 84,
+      "h": 116,
       "text": "초반엔 운영자가 직접 상대편이 된다",
-      "size": 32,
+      "size": 40,
       "valign": "middle",
-      "pad": 20,
-      "fill": "#f6efe4",
-      "radius": 16,
+      "pad": 28,
       "richText": [
        {
         "runs": [
@@ -2893,7 +3494,7 @@
          },
          {
           "text": "직접 상대편",
-          "color": "#b64e24"
+          "color": "#f0b070"
          },
          {
           "text": "이 된다"
@@ -2903,8 +3504,10 @@
       ],
       "fx": {
        "build": 1,
-       "effect": "rise"
-      }
+       "effect": "rise",
+       "card": "dark"
+      },
+      "placeholder": ""
      }
     ],
     "fx": {
@@ -2924,122 +3527,106 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 72,
-      "w": 400,
-      "h": 28,
+      "y": 112,
+      "w": 320,
+      "h": 36,
       "text": "STEP 1 정리",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
       "id": "8b78946c-1cc3-4b99-bb97-f45cb8904bbf",
       "color": "#303b34",
       "align": "left",
-      "font": "sans",
+      "font": "serif",
       "bold": true,
       "x": 72,
-      "y": 104,
-      "w": 816,
-      "h": 76,
-      "text": "가설은 한 문장이다",
-      "size": 48
+      "y": 148,
+      "w": 330,
+      "h": 200,
+      "text": "가설은\n한 문장이다",
+      "size": 64
      },
      {
       "kind": "text",
       "id": "cb6b95f4-a38b-4488-84f6-c761ede33d36",
       "color": "#303b34",
-      "align": "center",
+      "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 72,
-      "y": 212,
-      "w": 256,
-      "h": 112,
+      "x": 440,
+      "y": 56,
+      "w": 448,
+      "h": 100,
       "text": "누가?",
       "size": 32,
       "valign": "middle",
-      "fill": "#eef0ea",
-      "radius": 16,
       "fx": {
        "build": 1,
-       "effect": "rise"
-      }
+       "effect": "rise",
+       "card": "elevated"
+      },
+      "pad": 26,
+      "placeholder": ""
      },
      {
       "kind": "text",
       "id": "87158b7b-b836-44c5-a59d-fa76ed7461b2",
       "color": "#303b34",
-      "align": "center",
+      "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 352,
-      "y": 212,
-      "w": 256,
-      "h": 112,
+      "x": 440,
+      "y": 170,
+      "w": 448,
+      "h": 100,
       "text": "어떤 상황에서?",
       "size": 32,
       "valign": "middle",
-      "fill": "#eef0ea",
-      "radius": 16,
       "fx": {
        "build": 1,
-       "effect": "rise"
-      }
+       "effect": "rise",
+       "card": "elevated"
+      },
+      "pad": 26,
+      "placeholder": ""
      },
      {
       "kind": "text",
       "id": "f2543dcf-096f-42e7-8328-a8de3d11e0b9",
       "color": "#303b34",
-      "align": "center",
+      "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 632,
-      "y": 212,
-      "w": 256,
-      "h": 112,
+      "x": 440,
+      "y": 284,
+      "w": 448,
+      "h": 100,
       "text": "왜 쓸까?",
       "size": 32,
       "valign": "middle",
-      "fill": "#eef0ea",
-      "radius": 16,
       "fx": {
        "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "a88c33dd-63de-49c1-8a80-68f87b47a305",
-      "fill": "none",
-      "stroke": "#747d6b",
-      "shape": "arrow",
-      "x": 470,
-      "y": 332,
-      "w": 20,
-      "h": 52,
-      "dir": "v",
-      "strokeWidth": 3,
-      "fx": {
-       "build": 2,
-       "effect": "fade"
-      }
+       "effect": "rise",
+       "card": "elevated"
+      },
+      "pad": 26,
+      "placeholder": ""
      },
      {
       "kind": "text",
       "id": "9ddeb1a0-b50c-45ab-8bb5-07c57b439a21",
-      "color": "#303b34",
-      "align": "center",
+      "color": "#fffefa",
+      "align": "left",
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 392,
+      "y": 404,
       "w": 816,
-      "h": 76,
+      "h": 104,
       "text": "틀리면 계획이 바뀌는 가정 하나만 먼저 검증",
-      "size": 24,
+      "size": 32,
       "valign": "middle",
-      "fill": "#f6efe4",
-      "radius": 16,
       "richText": [
        {
         "runs": [
@@ -3048,7 +3635,7 @@
          },
          {
           "text": "하나만",
-          "color": "#b64e24"
+          "color": "#f0b070"
          },
          {
           "text": " 먼저 검증"
@@ -3058,6 +3645,63 @@
       ],
       "fx": {
        "build": 2,
+       "effect": "rise",
+       "card": "dark"
+      },
+      "pad": 26,
+      "placeholder": ""
+     },
+     {
+      "kind": "text",
+      "id": "bb968c85-3d87-4e71-aa5b-c6af7442d5c8",
+      "color": "#b9b3a6",
+      "align": "right",
+      "font": "sans",
+      "bold": true,
+      "text": "01",
+      "x": 780,
+      "y": 84,
+      "w": 80,
+      "h": 44,
+      "size": 24,
+      "fx": {
+       "build": 1,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "id": "6324f2c9-50d9-4864-8f7e-1d95c50948fe",
+      "color": "#b9b3a6",
+      "align": "right",
+      "font": "sans",
+      "bold": true,
+      "text": "02",
+      "x": 780,
+      "y": 198,
+      "w": 80,
+      "h": 44,
+      "size": 24,
+      "fx": {
+       "build": 1,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "id": "e5627e4d-100b-4c1d-a3ae-e5f24da0319e",
+      "color": "#b9b3a6",
+      "align": "right",
+      "font": "sans",
+      "bold": true,
+      "text": "03",
+      "x": 780,
+      "y": 312,
+      "w": 80,
+      "h": 44,
+      "size": 24,
+      "fx": {
+       "build": 1,
        "effect": "rise"
       }
      }
@@ -3069,21 +3713,21 @@
    {
     "id": "fe3d5eb4-eaca-46de-a1a7-12cb5f7c3165",
     "bg": "#22302a",
-    "speakerNotes": "[화면에서 옮김] 완성 전에 보여주고, 공감할 장면 하나와 행동 하나로 승부한다.",
+    "speakerNotes": "[화면에서 옮김] 완성 전에 보여주고, 공감할 장면 하나와 행동 하나로 승부한다.\n배경 이미지: Among Us 공식 스크린샷(Steam 스토어 https://store.steampowered.com/app/945360) — 바로 다음 어몽어스 사례의 출발점.",
     "items": [
      {
       "kind": "text",
       "id": "53cc79bc-8ce9-4211-b8c0-1923f7bc0671",
-      "color": "#c9b9a0",
+      "color": "#e6d7c3",
       "align": "left",
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 110,
+      "y": 126,
       "w": 400,
-      "h": 30,
+      "h": 38,
       "text": "STEP 2",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
@@ -3093,13 +3737,18 @@
       "font": "sans",
       "bold": true,
       "x": 66,
-      "y": 172,
-      "w": 300,
-      "h": 124,
+      "y": 152,
+      "w": 400,
+      "h": 128,
       "text": "02",
       "size": 80,
       "fx": {
-       "key": "step-num"
+       "key": "step-num",
+       "gradientText": [
+        "#f0b070",
+        "#b64e24",
+        100
+       ]
       }
      },
      {
@@ -3110,23 +3759,26 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 288,
+      "y": 268,
       "w": 816,
-      "h": 172,
+      "h": 204,
       "text": "AI로 첫 고객을 만날\n홍보물 만들기",
-      "size": 56
+      "size": 64,
+      "fx": {
+       "textShadow": true
+      }
      },
      {
       "kind": "text",
       "id": "8828d1ae-2467-43c7-9682-9d0bf99de3e4",
-      "color": "#c9b9a0",
+      "color": "#e6d7c3",
       "align": "left",
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 470,
+      "y": 476,
       "w": 816,
-      "h": 34,
+      "h": 38,
       "text": "공감할 장면 하나, 행동 하나",
       "size": 20,
       "fx": {
@@ -3136,7 +3788,16 @@
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "bgAsset": "b1c3b622-30d3-49d2-9624-c0e85af42a0b",
+     "overlay": 0.68,
+     "grain": true,
+     "glow": [
+      "#b64e24",
+      15,
+      80
+     ],
+     "vignette": true
     }
    },
    {
@@ -3149,12 +3810,13 @@
       "id": "899aed46-20e4-4095-9c5e-4ed68f5e45fe",
       "assetId": "b1c3b622-30d3-49d2-9624-c0e85af42a0b",
       "x": 72,
-      "y": 112,
-      "w": 496,
-      "h": 279,
+      "y": 56,
+      "w": 536,
+      "h": 302,
       "fx": {
        "radius": 16,
-       "shadow": true
+       "shadow": "deep",
+       "frame": "browser"
       }
      },
      {
@@ -3165,8 +3827,8 @@
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 408,
-      "w": 512,
+      "y": 376,
+      "w": 536,
       "h": 28,
       "text": "Among Us · 2018년 출시 · 3명이 만든 게임",
       "size": 16
@@ -3178,12 +3840,12 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 608,
-      "y": 110,
-      "w": 280,
-      "h": 28,
+      "x": 648,
+      "y": 116,
+      "w": 240,
+      "h": 36,
       "text": "대표 사례",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
@@ -3192,12 +3854,12 @@
       "align": "left",
       "font": "serif",
       "bold": true,
-      "x": 608,
-      "y": 144,
-      "w": 280,
-      "h": 64,
+      "x": 648,
+      "y": 152,
+      "w": 260,
+      "h": 84,
       "text": "Among Us",
-      "size": 40
+      "size": 48
      },
      {
       "kind": "text",
@@ -3206,10 +3868,10 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 608,
-      "y": 210,
-      "w": 280,
-      "h": 40,
+      "x": 648,
+      "y": 236,
+      "w": 240,
+      "h": 44,
       "text": "어몽어스",
       "size": 24
      },
@@ -3218,14 +3880,14 @@
       "id": "8bf36ae8-55d7-4d98-88e8-12420fadc76f",
       "color": "#b64e24",
       "align": "left",
-      "font": "sans",
+      "font": "serif",
       "bold": true,
-      "x": 608,
-      "y": 296,
-      "w": 280,
-      "h": 104,
-      "text": "출시 몇 년 뒤에\n떴을까?",
-      "size": 32,
+      "x": 72,
+      "y": 424,
+      "w": 816,
+      "h": 84,
+      "text": "출시 몇 년 뒤에 떴을까?",
+      "size": 48,
       "fx": {
        "build": 1,
        "effect": "rise"
@@ -3239,18 +3901,200 @@
    {
     "bg": "#fffefa",
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      85,
+      20
+     ]
     },
-    "speakerNotes": "정답: 출시 2년 뒤입니다. 숫자를 순서대로 읽어 줍니다.\n2018년 출시 때 동시 접속 1,000명 미만. 2018년 말 한국·브라질 스트리머가 하면서 2,000명 가까이. 2020년 6월 한국 스트리머 한량 방송(시청자 최고 2만), 7월 Sodapoppin 방송 뒤 본격적으로 터져 2020년 9월 최대 350만 명.\n세로축은 로그 눈금이라 막대 높이 차이보다 실제 차이가 훨씬 큽니다. 1천 명 미만에서 350만 명이면 3,500배 이상입니다.\n출처: Manila Bulletin, SVG, Kotaku, Streams Charts, CNBC\n이미지: 직접 만든 차트(데이터 Manila Bulletin, SVG, Kotaku).",
+    "speakerNotes": "정답: 출시 2년 뒤입니다. 숫자를 순서대로 읽어 줍니다.\n2018년 출시 때 동시 접속 1,000명 미만. 2018년 말 한국·브라질 스트리머가 하면서 2,000명 가까이. 2020년 6월 한국 스트리머 한량 방송(시청자 최고 2만), 7월 Sodapoppin 방송 뒤 본격적으로 터져 2020년 9월 최대 350만 명.\n세로축은 로그 눈금이라 막대 높이 차이보다 실제 차이가 훨씬 큽니다. 1천 명 미만에서 350만 명이면 3,500배 이상입니다.\n출처: Manila Bulletin, SVG, Kotaku, Streams Charts, CNBC\n도표: 슬라이드에서 직접 그린 막대(데이터 Manila Bulletin, SVG, Kotaku, 막대 높이는 로그 눈금). 예전 차트 PNG(asset 7c8c0b74)는 이 그림으로 대체.",
     "items": [
      {
-      "kind": "image",
-      "id": "ad6f7307-c936-4fd0-bcbb-f167b25bea57",
-      "assetId": "7c8c0b74-c0ed-4a9d-b714-72448e7a8895",
-      "x": 40,
-      "y": 22,
-      "w": 880,
-      "h": 495
+      "kind": "text",
+      "id": "873f6ac2-e958-46fd-8a71-72508d652d08",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "text": "어몽어스 동시 접속자",
+      "x": 72,
+      "y": 36,
+      "w": 600,
+      "h": 36,
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "id": "081f4c5e-46ba-4e09-9cbe-11fa1e813a06",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "text": "출시 2년 뒤, 터졌다",
+      "x": 72,
+      "y": 68,
+      "w": 816,
+      "h": 92,
+      "size": 56
+     },
+     {
+      "kind": "shape",
+      "id": "86bbb071-fc2c-42a2-866c-943b1c2f8be0",
+      "shape": "line",
+      "x": 72,
+      "y": 450,
+      "w": 816,
+      "h": 4,
+      "fill": "none",
+      "stroke": "#b9b3a6",
+      "strokeWidth": 2
+     },
+     {
+      "kind": "shape",
+      "id": "fd791cfc-e004-4809-befc-ac7785c64a06",
+      "shape": "round",
+      "stroke": "none",
+      "x": 108,
+      "y": 402,
+      "w": 200,
+      "h": 48,
+      "fill": "#b9b3a6",
+      "fx": {
+       "radius": 12
+      }
+     },
+     {
+      "kind": "text",
+      "id": "413564d3-9bcb-4c5b-af5a-d7ac2a1db637",
+      "color": "#303b34",
+      "align": "center",
+      "font": "sans",
+      "bold": true,
+      "text": "1천 미만",
+      "x": 72,
+      "y": 346,
+      "w": 272,
+      "h": 50,
+      "size": 32
+     },
+     {
+      "kind": "text",
+      "id": "5485c32c-0ed9-4da2-adc9-c612d554ce9f",
+      "color": "#747d6b",
+      "align": "center",
+      "font": "sans",
+      "bold": false,
+      "text": "2018 출시",
+      "x": 72,
+      "y": 460,
+      "w": 272,
+      "h": 40,
+      "size": 20
+     },
+     {
+      "kind": "shape",
+      "id": "a72b75eb-1c87-450c-80ec-7850ddceccd5",
+      "shape": "round",
+      "stroke": "none",
+      "x": 380,
+      "y": 387,
+      "w": 200,
+      "h": 63,
+      "fill": "#b9b3a6",
+      "fx": {
+       "radius": 12
+      }
+     },
+     {
+      "kind": "text",
+      "id": "f21d0ef3-6450-43a4-a714-00067f060d45",
+      "color": "#303b34",
+      "align": "center",
+      "font": "sans",
+      "bold": true,
+      "text": "~2,000",
+      "x": 344,
+      "y": 331,
+      "w": 272,
+      "h": 50,
+      "size": 32
+     },
+     {
+      "kind": "text",
+      "id": "7f007ca5-dc1f-4461-a0f8-7f6662ed5e16",
+      "color": "#747d6b",
+      "align": "center",
+      "font": "sans",
+      "bold": false,
+      "text": "2018 말",
+      "x": 344,
+      "y": 460,
+      "w": 272,
+      "h": 40,
+      "size": 20
+     },
+     {
+      "kind": "shape",
+      "id": "6d7c47fc-2249-4655-8a19-3d0e5140e743",
+      "shape": "round",
+      "stroke": "none",
+      "x": 652,
+      "y": 230,
+      "w": 200,
+      "h": 220,
+      "fill": "#b64e24",
+      "fx": {
+       "radius": 12,
+       "build": 1,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "id": "c3901efc-aabc-4546-9bd7-c01aa8595ead",
+      "color": "#b64e24",
+      "align": "center",
+      "font": "sans",
+      "bold": true,
+      "text": "350만",
+      "x": 616,
+      "y": 140,
+      "w": 272,
+      "h": 120,
+      "size": 80,
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "text",
+      "id": "ce6d0e2e-4887-41ac-a0b2-72564099d6c5",
+      "color": "#303b34",
+      "align": "center",
+      "font": "sans",
+      "bold": true,
+      "text": "2020.9",
+      "x": 616,
+      "y": 460,
+      "w": 272,
+      "h": 40,
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "id": "2ead61b5-4322-457e-a9d4-a13a53a0b808",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "text": "출처: Manila Bulletin, SVG, Kotaku · 막대 높이는 로그 눈금",
+      "x": 72,
+      "y": 504,
+      "w": 816,
+      "h": 28,
+      "size": 16
      }
     ],
     "id": "6c1de249-5e07-492a-9cce-d4dc4f182c38"
@@ -3258,19 +4102,20 @@
    {
     "id": "12f69cb0-f229-443c-b802-ad11431270ec",
     "bg": "#fffefa",
-    "speakerNotes": "2025년 출시작 중 리뷰 1,000개를 넘긴 게임은 608개로 약 3%라는 집계도 있습니다(presskit.gg). 출시 전에 기다리는 사람이 몇 명인지 숫자로 세는 습관을 알려줍니다.\n스타듀 밸리: 혼자 개발한 에릭 바론은 출시 몇 년 전부터 개발 과정을 커뮤니티에 공유하며 팬을 모았습니다. [확인 필요]\n출처: How To Market A Game, Game Developer\n\n[화면에서 옮김] 라벨: 보조 사례 / 제목: 행동은 딱 하나: 위시리스트\n- 인디 게임은 출시 전 스팀 페이지를 먼저 열고, 모든 홍보를 \"위시리스트에 추가\" 버튼 하나로 모은다\n- 기준 예시: 출시 전 위시리스트 7,000개 안팎 (Chris Zukowski)\n- Dave the Diver: 스팀 페이지 → 데모 공개 → 얼리액세스 → 정식 출시\n- 질문: 우리 팀의 위시리스트 버튼은? (샘플 써보기 · 인터뷰 신청 · 대기자 명단 · 뉴스레터 구독)\n[화면에서 옮김] 모든 홍보를 버튼 하나로 모은다.\n발표 순서: 클릭 1에서 7,000을 세어 올리고, 클릭 2에서 버튼에 동그라미를 칩니다. 버튼은 Steam 화면 캡처가 아니라 설명용으로 그린 도형입니다.\n이미지 출처: Steam 스토어 Stardew Valley(https://store.steampowered.com/app/413150) 공식 스크린샷.",
+    "speakerNotes": "2025년 출시작 중 리뷰 1,000개를 넘긴 게임은 608개로 약 3%라는 집계도 있습니다(presskit.gg). 출시 전에 기다리는 사람이 몇 명인지 숫자로 세는 습관을 알려줍니다.\n스타듀 밸리: 혼자 개발한 에릭 바론은 출시 몇 년 전부터 개발 과정을 커뮤니티에 공유하며 팬을 모았습니다. [확인 필요]\n출처: How To Market A Game, Game Developer\n\n[화면에서 옮김] 라벨: 보조 사례 / 제목: 행동은 딱 하나: 위시리스트\n- 인디 게임은 출시 전 스팀 페이지를 먼저 열고, 모든 홍보를 \"위시리스트에 추가\" 버튼 하나로 모은다\n- 기준 예시: 출시 전 위시리스트 7,000개 안팎 (Chris Zukowski)\n- Dave the Diver: 스팀 페이지 → 데모 공개 → 얼리액세스 → 정식 출시\n- 질문: 우리 팀의 위시리스트 버튼은? (샘플 써보기 · 인터뷰 신청 · 대기자 명단 · 뉴스레터 구독)\n[화면에서 옮김] 모든 홍보를 버튼 하나로 모은다.\n발표 순서: 클릭 1에서 7,000을 세어 올리고, 클릭 2에서 버튼에 동그라미를 칩니다. 버튼은 Steam 화면 캡처가 아니라 설명용으로 그린 도형입니다.\n이미지 출처: Steam 스토어 Stardew Valley(https://store.steampowered.com/app/413150) 공식 스크린샷.\n[화면에서 옮김] Chris Zukowski · How To Market A Game (기준 예시 출처, 화면 아래 출처 줄로 합침)",
     "items": [
      {
       "kind": "image",
       "id": "7aaf3e08-ffac-4c8b-ae0c-31dd146cb3de",
       "assetId": "a22d1755-83b9-49ee-8245-a28f837d5c7b",
       "x": 72,
-      "y": 88,
-      "w": 480,
-      "h": 270,
+      "y": 48,
+      "w": 528,
+      "h": 297,
       "fx": {
        "radius": 16,
-       "shadow": true
+       "shadow": "deep",
+       "frame": "browser"
       }
      },
      {
@@ -3281,14 +4126,14 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 382,
-      "w": 268,
-      "h": 52,
+      "y": 378,
+      "w": 320,
+      "h": 64,
       "text": "+ 위시리스트에 추가",
-      "size": 20,
+      "size": 24,
       "valign": "middle",
       "fill": "#22302a",
-      "radius": 10
+      "radius": 12
      },
      {
       "kind": "shape",
@@ -3296,10 +4141,10 @@
       "fill": "none",
       "stroke": "#b64e24",
       "shape": "ellipse",
-      "x": 52,
-      "y": 364,
-      "w": 308,
-      "h": 88,
+      "x": 48,
+      "y": 360,
+      "w": 368,
+      "h": 100,
       "strokeWidth": 4,
       "fx": {
        "build": 2,
@@ -3314,10 +4159,10 @@
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 470,
-      "w": 480,
+      "y": 496,
+      "w": 816,
       "h": 28,
-      "text": "Stardew Valley · Steam 스토어 공식 스크린샷",
+      "text": "기준 예시: Chris Zukowski, How To Market A Game · 그림 Stardew Valley (Steam 공식 스크린샷)",
       "size": 16
      },
      {
@@ -3327,12 +4172,12 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 600,
-      "y": 150,
-      "w": 288,
-      "h": 28,
+      "x": 640,
+      "y": 116,
+      "w": 248,
+      "h": 44,
       "text": "행동은 딱 하나",
-      "size": 16
+      "size": 24
      },
      {
       "kind": "text",
@@ -3341,9 +4186,9 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 600,
-      "y": 182,
-      "w": 288,
+      "x": 636,
+      "y": 160,
+      "w": 260,
       "h": 120,
       "text": "7,000",
       "size": 80,
@@ -3359,30 +4204,12 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 600,
-      "y": 302,
-      "w": 288,
-      "h": 76,
+      "x": 640,
+      "y": 284,
+      "w": 248,
+      "h": 80,
       "text": "출시 전 위시리스트\n기준 예시",
       "size": 24,
-      "fx": {
-       "build": 1,
-       "effect": "fade"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "c0c72a1a-96be-4bff-aabe-a0d6c34a7337",
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "bold": false,
-      "x": 600,
-      "y": 396,
-      "w": 288,
-      "h": 52,
-      "text": "Chris Zukowski\nHow To Market A Game",
-      "size": 16,
       "fx": {
        "build": 1,
        "effect": "fade"
@@ -3400,112 +4227,134 @@
     "items": [
      {
       "kind": "text",
-      "id": "711f03ac-5f69-4707-ad9b-8342db9e91a8",
       "color": "#747d6b",
       "align": "left",
       "font": "sans",
       "bold": true,
+      "id": "d58665ff-4ac6-4513-bf80-2c32740ad41d",
       "x": 72,
-      "y": 64,
-      "w": 600,
-      "h": 28,
+      "y": 52,
+      "w": 816,
+      "h": 38,
       "text": "AI 연결 · 같은 요청, 다른 프롬프트",
-      "size": 16
-     },
-     {
-      "kind": "shape",
-      "id": "12c1413d-53a9-4935-8d43-b12eadf5b474",
-      "fill": "#eef0ea",
-      "stroke": "none",
-      "shape": "round",
-      "x": 72,
-      "y": 124,
-      "w": 396,
-      "h": 344,
-      "radius": 16
+      "size": 20
      },
      {
       "kind": "text",
-      "id": "b7753930-71fe-4edc-b6de-9162fa747ca4",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "19f58b58-5572-4eea-82ec-245bdd43fd3c",
+      "x": 72,
+      "y": 88,
+      "w": 816,
+      "h": 150,
+      "text": "가설 없는 프롬프트는\n아무에게도 꽂히지 않는다",
+      "size": 48,
+      "richText": [
+       {
+        "runs": [
+         {
+          "text": "가설 없는 프롬프트는"
+         }
+        ]
+       },
+       {
+        "runs": [
+         {
+          "text": "아무에게도 "
+         },
+         {
+          "text": "꽂히지 않는다",
+          "bold": true,
+          "color": "#b64e24"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "text",
       "color": "#747d6b",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 104,
-      "y": 148,
-      "w": 332,
-      "h": 34,
+      "id": "bf2560d9-5854-41d2-91b1-c39833c5303f",
+      "x": 72,
+      "y": 262,
+      "w": 396,
+      "h": 226,
+      "text": "평균적인 문구",
+      "size": 40,
+      "pad": 28,
+      "valign": "bottom",
+      "placeholder": "",
+      "fx": {
+       "card": "elevated"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "4e2bc055-5c52-4e0d-9b25-0bead5f099a0",
+      "x": 108,
+      "y": 286,
+      "w": 340,
+      "h": 38,
       "text": "가설 없이",
       "size": 20
      },
      {
       "kind": "text",
-      "id": "af51c60a-700e-465e-98a6-88e419553596",
       "color": "#303b34",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 104,
-      "y": 190,
+      "id": "dd00e275-6800-4a5e-9d06-a49b425b1ba4",
+      "x": 108,
+      "y": 324,
       "w": 332,
-      "h": 100,
+      "h": 64,
       "text": "“우리 앱 홍보 문구 써줘”",
       "size": 20
      },
      {
-      "kind": "shape",
-      "id": "6d4bc716-0b54-4b92-9ce2-b95ab114f097",
-      "fill": "none",
-      "stroke": "#747d6b",
-      "shape": "arrow",
-      "x": 104,
-      "y": 300,
-      "w": 20,
-      "h": 56,
-      "dir": "v",
-      "strokeWidth": 3
-     },
-     {
       "kind": "text",
-      "id": "970a2093-0013-434c-ab1a-62e73382868f",
-      "color": "#303b34",
+      "color": "#fffefa",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 104,
-      "y": 368,
-      "w": 332,
-      "h": 68,
-      "text": "평균적인 문구",
-      "size": 40
-     },
-     {
-      "kind": "shape",
-      "id": "1072e248-29e0-4d00-8786-fca7d0a24bb9",
-      "fill": "#f6efe4",
-      "stroke": "none",
-      "shape": "round",
+      "id": "28f124d7-f5b0-4a97-a915-9fd55d45dec1",
       "x": 492,
-      "y": 124,
+      "y": 262,
       "w": 396,
-      "h": 344,
-      "radius": 16,
+      "h": 226,
+      "text": "꽂히는 장면",
+      "size": 40,
+      "pad": 28,
+      "valign": "bottom",
+      "placeholder": "",
       "fx": {
+       "card": "accent",
        "build": 1,
        "effect": "rise"
       }
      },
      {
       "kind": "text",
-      "id": "46899b1b-c823-41b6-b6d2-93db654e94d3",
-      "color": "#747d6b",
+      "color": "#f6e3d6",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 524,
-      "y": 148,
-      "w": 332,
-      "h": 34,
+      "id": "9b12f6a5-093b-4c64-9221-497e34f94d01",
+      "x": 528,
+      "y": 286,
+      "w": 340,
+      "h": 38,
       "text": "가설 한 문장",
       "size": 20,
       "fx": {
@@ -3515,52 +4364,17 @@
      },
      {
       "kind": "text",
-      "id": "7f2bc7aa-dd3d-4470-b6ac-5ecbfec78f07",
-      "color": "#303b34",
+      "color": "#fffefa",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 524,
-      "y": 190,
+      "id": "36feebf6-97b6-43f4-be84-56d96e53f436",
+      "x": 528,
+      "y": 324,
       "w": 332,
-      "h": 100,
+      "h": 64,
       "text": "“주말마다 혼자 공연 보러 가는\n20대 직장인을 위한…”",
       "size": 20,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "2411a530-0de8-4e72-bfa7-d46956d11817",
-      "fill": "none",
-      "stroke": "#747d6b",
-      "shape": "arrow",
-      "x": 524,
-      "y": 300,
-      "w": 20,
-      "h": 56,
-      "dir": "v",
-      "strokeWidth": 3,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "14c4a3dc-3106-47e4-80b7-24b3d92e6560",
-      "color": "#b64e24",
-      "align": "left",
-      "font": "sans",
-      "bold": true,
-      "x": 524,
-      "y": 368,
-      "w": 332,
-      "h": 68,
-      "text": "꽂히는 장면",
-      "size": 40,
       "fx": {
        "build": 1,
        "effect": "rise"
@@ -3568,27 +4382,32 @@
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      88,
+      12
+     ]
     }
    },
    {
     "id": "6b807780-af01-42a3-9b7d-b0db2657df70",
     "bg": "#22302a",
-    "speakerNotes": "STEP 1의 피벗이 감이 아니라 이 기준에서 나온다는 점을 연결합니다.\n\n[화면에서 옮긴 내용]\n만든 사람은 설명하지 않는다. 기준은 결과를 보기 전에 정한다.",
+    "speakerNotes": "STEP 1의 피벗이 감이 아니라 이 기준에서 나온다는 점을 연결합니다.\n\n[화면에서 옮긴 내용]\n만든 사람은 설명하지 않는다. 기준은 결과를 보기 전에 정한다.\n배경 이미지: Slay the Spire 공식 스크린샷(Steam 스토어 https://store.steampowered.com/app/646570) — 이번 STEP의 Slay the Spire 사례와 연결.",
     "items": [
      {
       "kind": "text",
       "id": "35ce3ac2-9c58-49f4-a3da-afa9f95d0f62",
-      "color": "#c9b9a0",
+      "color": "#e6d7c3",
       "align": "left",
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 150,
+      "y": 236,
       "w": 400,
-      "h": 30,
+      "h": 38,
       "text": "STEP 3",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
@@ -3598,13 +4417,18 @@
       "font": "sans",
       "bold": true,
       "x": 66,
-      "y": 258,
-      "w": 300,
-      "h": 124,
+      "y": 262,
+      "w": 400,
+      "h": 128,
       "text": "03",
       "size": 80,
       "fx": {
-       "key": "step-num"
+       "key": "step-num",
+       "gradientText": [
+        "#f0b070",
+        "#b64e24",
+        100
+       ]
       }
      },
      {
@@ -3615,23 +4439,26 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 376,
+      "y": 380,
       "w": 816,
-      "h": 90,
+      "h": 100,
       "text": "반응을 읽을 기준 정하기",
-      "size": 56
+      "size": 64,
+      "fx": {
+       "textShadow": true
+      }
      },
      {
       "kind": "text",
       "id": "70767008-913b-4e16-b770-83f6038d18f9",
-      "color": "#c9b9a0",
+      "color": "#e6d7c3",
       "align": "left",
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 462,
+      "y": 470,
       "w": 816,
-      "h": 34,
+      "h": 40,
       "text": "기준은 결과를 보기 전에 정한다",
       "size": 20,
       "fx": {
@@ -3641,22 +4468,547 @@
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "bgAsset": "f9c82e2a-aa3c-4e63-9187-43fbecbea49d",
+     "overlay": 0.68,
+     "grain": true,
+     "glow": [
+      "#b64e24",
+      15,
+      80
+     ],
+     "vignette": true
     }
    },
    {
     "id": "ff0d7ebf-9a94-415b-a670-17a099eb5f48",
     "bg": "#fffefa",
-    "speakerNotes": "Everdale, Clash Quest는 소프트런칭 뒤 종료, Clash Mini는 2년 넘게 소프트런칭 후 Clash Royale 안으로 흡수. 학생 팀의 Go/No-go 기준과 그대로 연결됩니다.\n출처: Game World Observer, PocketGamer.biz\n\n[화면에서 옮긴 내용]\n제목: 슈퍼셀, 지표가 안 나오면 접는다\n30개+ 접고 출시에 성공한 건 5개 (2023년 CEO 발언, Game World Observer)\n일부 국가에 먼저 출시(소프트런칭)해 반응을 보고, 기준에 못 미치면 접는다\n접는 게임에 샴페인: 실패가 아니라 용기와 교훈을 축하\nHay Day Pop: “우리가 계속 사랑할 수 있는 일인가?”\n200만 달러 광고 캠페인도 돈을 쓰기 전에 취소\n결론: 숫자 기준을 미리 정하면, 아깝다는 감정 대신 데이터로 결정할 수 있다\n이미지: 직접 만든 개념도(데이터 Game World Observer 2023.2). 점 개수는 개념도이며 정확한 게임 수가 아님.",
+    "speakerNotes": "Everdale, Clash Quest는 소프트런칭 뒤 종료, Clash Mini는 2년 넘게 소프트런칭 후 Clash Royale 안으로 흡수. 학생 팀의 Go/No-go 기준과 그대로 연결됩니다.\n출처: Game World Observer, PocketGamer.biz\n\n[화면에서 옮긴 내용]\n제목: 슈퍼셀, 지표가 안 나오면 접는다\n30개+ 접고 출시에 성공한 건 5개 (2023년 CEO 발언, Game World Observer)\n일부 국가에 먼저 출시(소프트런칭)해 반응을 보고, 기준에 못 미치면 접는다\n접는 게임에 샴페인: 실패가 아니라 용기와 교훈을 축하\nHay Day Pop: “우리가 계속 사랑할 수 있는 일인가?”\n200만 달러 광고 캠페인도 돈을 쓰기 전에 취소\n결론: 숫자 기준을 미리 정하면, 아깝다는 감정 대신 데이터로 결정할 수 있다\n화면: 직접 그린 점 개념도(데이터 Game World Observer 2023.2, 예전 차트 PNG 68819e93를 네이티브로 다시 그림). 점 개수는 개념도이며 정확한 게임 수가 아님.",
     "items": [
      {
-      "kind": "image",
-      "id": "a8c82e8f-6428-488e-b4e7-13cfb0364fc1",
-      "assetId": "68819e93-c116-4ba2-9fae-e77939df23b7",
-      "x": 40,
-      "y": 22,
-      "w": 880,
-      "h": 495
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "dba2a285-6e74-48f7-8d1e-d23212513b17",
+      "x": 72,
+      "y": 44,
+      "w": 816,
+      "h": 38,
+      "text": "슈퍼셀이 만든 게임 · 2023년 CEO 발언",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "36981434-e07c-4403-9dd7-b42b12facab2",
+      "x": 72,
+      "y": 80,
+      "w": 816,
+      "h": 92,
+      "text": "지표가 안 나오면, 접는다",
+      "size": 56,
+      "richText": [
+       {
+        "runs": [
+         {
+          "text": "지표가 안 나오면, "
+         },
+         {
+          "text": "접는다",
+          "bold": true,
+          "color": "#b64e24"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "33bbce91-3458-4985-a686-47039147d288",
+      "shape": "ellipse",
+      "x": 72,
+      "y": 188,
+      "w": 46,
+      "h": 46,
+      "fill": "#b64e24",
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "55f0f4f1-9217-4916-9db1-de3e944f3364",
+      "shape": "ellipse",
+      "x": 142,
+      "y": 188,
+      "w": 46,
+      "h": 46,
+      "fill": "#b64e24",
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "3881b3ef-10c9-4275-a077-5ac7f9cc746e",
+      "shape": "ellipse",
+      "x": 212,
+      "y": 188,
+      "w": 46,
+      "h": 46,
+      "fill": "#b64e24",
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "cc72f9c7-a823-4379-a692-8c7bdc0706ff",
+      "shape": "ellipse",
+      "x": 282,
+      "y": 188,
+      "w": 46,
+      "h": 46,
+      "fill": "#b64e24",
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "8b265719-c6b2-4ed7-80ab-031d0ffcb090",
+      "shape": "ellipse",
+      "x": 352,
+      "y": 188,
+      "w": 46,
+      "h": 46,
+      "fill": "#b64e24",
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "1eef4048-0fbc-4198-9677-bd39ea53da56",
+      "shape": "ellipse",
+      "x": 422,
+      "y": 188,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "af8dbf34-e5a6-4160-897d-8689e59aa1cc",
+      "shape": "ellipse",
+      "x": 492,
+      "y": 188,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "24d4a931-8dee-4778-88c3-dff771a8d5d7",
+      "shape": "ellipse",
+      "x": 72,
+      "y": 246,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "c730ecc3-80ef-4a73-82b5-643bfd18600c",
+      "shape": "ellipse",
+      "x": 142,
+      "y": 246,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "31e5243b-2bf6-4393-9005-a6088368e07b",
+      "shape": "ellipse",
+      "x": 212,
+      "y": 246,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "9ae51bc1-0340-4abc-8d59-cca2629666f6",
+      "shape": "ellipse",
+      "x": 282,
+      "y": 246,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "1cdc223d-f575-40b6-a6a2-b7eeb76aa6c3",
+      "shape": "ellipse",
+      "x": 352,
+      "y": 246,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "e97e1e28-22e9-4428-b183-0e31208b94de",
+      "shape": "ellipse",
+      "x": 422,
+      "y": 246,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "11df6383-967f-437d-bdf9-3e81052c9a0f",
+      "shape": "ellipse",
+      "x": 492,
+      "y": 246,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "b2987882-f500-449f-ac35-4d442c9745ea",
+      "shape": "ellipse",
+      "x": 72,
+      "y": 304,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "bd74dd88-911f-481a-b6c6-e4b9a672ef50",
+      "shape": "ellipse",
+      "x": 142,
+      "y": 304,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "75951ac7-456a-4c9a-8435-43b2587023f4",
+      "shape": "ellipse",
+      "x": 212,
+      "y": 304,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "5cd6c349-6a03-4b9a-84dc-fcb57b796ce3",
+      "shape": "ellipse",
+      "x": 282,
+      "y": 304,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "e150962b-0004-434c-9c43-7f2bbb295290",
+      "shape": "ellipse",
+      "x": 352,
+      "y": 304,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "43223cd6-22f7-43da-9834-dc11aaa74da1",
+      "shape": "ellipse",
+      "x": 422,
+      "y": 304,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "4074fb7e-85b9-4a86-971b-95221e9db412",
+      "shape": "ellipse",
+      "x": 492,
+      "y": 304,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "1e2257c3-11cb-4b52-b7e5-bcd6862e54a0",
+      "shape": "ellipse",
+      "x": 72,
+      "y": 362,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "839b8942-fccc-4b27-9a3e-64a535e4070d",
+      "shape": "ellipse",
+      "x": 142,
+      "y": 362,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "72526f16-7010-4dbe-aad3-1e7f90ad7d5b",
+      "shape": "ellipse",
+      "x": 212,
+      "y": 362,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "0f147b34-738f-4fb0-9d23-8f04e5f5585f",
+      "shape": "ellipse",
+      "x": 282,
+      "y": 362,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "a75ba42e-bb68-44dc-9afd-fce8804156d9",
+      "shape": "ellipse",
+      "x": 352,
+      "y": 362,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "31bd5b1c-653b-4f7b-baaa-f94339823153",
+      "shape": "ellipse",
+      "x": 422,
+      "y": 362,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "2e3dc19a-c588-493e-8ad4-f3704c0d9dcb",
+      "shape": "ellipse",
+      "x": 492,
+      "y": 362,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "42de21be-66b6-4877-a987-4f86443106c9",
+      "shape": "ellipse",
+      "x": 72,
+      "y": 420,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "73119675-34fe-4922-87e4-e541501b5186",
+      "shape": "ellipse",
+      "x": 142,
+      "y": 420,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "52fedd40-f01a-463e-a2b4-dd6da19bacad",
+      "shape": "ellipse",
+      "x": 212,
+      "y": 420,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "1bb4b2a3-49ae-4c51-a3ac-8371f2f40243",
+      "shape": "ellipse",
+      "x": 282,
+      "y": 420,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "8c9726c0-14dc-44ae-a431-2f49ba3ba8e4",
+      "shape": "ellipse",
+      "x": 352,
+      "y": 420,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "ad296f4d-e609-468d-8408-4699cb21f583",
+      "shape": "ellipse",
+      "x": 422,
+      "y": 420,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "00fa3781-f5aa-4db0-b815-e3c225943532",
+      "shape": "ellipse",
+      "x": 492,
+      "y": 420,
+      "w": 46,
+      "h": 46,
+      "fill": "#e9e3d8"
+     },
+     {
+      "kind": "text",
+      "color": "#b64e24",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "36745325-2533-4bee-8939-07c0135a7aa0",
+      "x": 616,
+      "y": 180,
+      "w": 272,
+      "h": 120,
+      "text": "5",
+      "size": 80,
+      "fx": {
+       "build": 1,
+       "effect": "count"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "2cd5d4d9-8955-4a03-b736-e6307dcff219",
+      "x": 620,
+      "y": 284,
+      "w": 268,
+      "h": 44,
+      "text": "출시까지 간 게임",
+      "size": 24,
+      "fx": {
+       "build": 1,
+       "effect": "rise"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#b9b3a6",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "859d7bb4-3b8e-4ee9-8424-5cf3a607e23d",
+      "x": 616,
+      "y": 336,
+      "w": 272,
+      "h": 120,
+      "text": "30+",
+      "size": 80
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "f9fcd114-c533-4c53-9b09-23d193198b79",
+      "x": 620,
+      "y": 440,
+      "w": 268,
+      "h": 44,
+      "text": "접은 게임",
+      "size": 24
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "7890e54c-0dde-4bca-84f0-5b5ec845f2a6",
+      "x": 72,
+      "y": 494,
+      "w": 816,
+      "h": 28,
+      "text": "출처: Game World Observer (2023.2, CEO 발언) · 점 개수는 개념도",
+      "size": 16
      }
     ],
     "fx": {
@@ -3666,7 +5018,12 @@
    {
     "bg": "#fffefa",
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      86,
+      22
+     ]
     },
     "speakerNotes": "질문을 던지고 잠깐 기다립니다. 손을 들게 해도 좋습니다. 1년 넘게 만든 게임을 지표 하나로 접을 수 있는가? 슈퍼셀은 접는 게임에 샴페인을 터뜨리고, 실패가 아니라 용기와 교훈을 축하합니다. 핵심: 기준을 미리 정해 두면 아깝다는 감정 대신 데이터로 결정할 수 있다.",
     "items": [
@@ -3674,28 +5031,33 @@
       "kind": "text",
       "id": "b0f33089-4cb3-4ff1-9d9e-30877e0481a4",
       "color": "#747d6b",
-      "align": "left",
+      "align": "center",
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 150,
-      "w": 600,
-      "h": 38,
+      "y": 120,
+      "w": 300,
+      "h": 48,
       "text": "지표가 기준에 못 미쳤다",
-      "size": 16
+      "size": 20,
+      "pad": 12,
+      "valign": "middle",
+      "fx": {
+       "card": "tint"
+      }
      },
      {
       "kind": "text",
       "id": "052b5cef-c87e-49c5-a388-844dfe8e984f",
       "color": "#303b34",
       "align": "left",
-      "font": "sans",
+      "font": "serif",
       "bold": true,
       "x": 72,
-      "y": 190,
+      "y": 188,
       "w": 816,
-      "h": 200,
-      "size": 64,
+      "h": 250,
+      "size": 80,
       "text": "여러분이라면\n접을까요?",
       "richText": [
        {
@@ -3723,9 +5085,9 @@
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 400,
+      "y": 444,
       "w": 816,
-      "h": 46,
+      "h": 44,
       "size": 24,
       "text": "슈퍼셀은 접는 날 샴페인을 딴다",
       "fx": {
@@ -3749,11 +5111,11 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 72,
+      "y": 52,
       "w": 400,
       "h": 38,
       "text": "CPI 테스트",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
@@ -3763,36 +5125,28 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 104,
+      "y": 88,
       "w": 816,
-      "h": 82,
+      "h": 92,
       "text": "만들기 전에, 광고부터 돌린다",
-      "size": 48
-     },
-     {
-      "kind": "shape",
-      "id": "d5870da8-d057-49d5-b2c7-0aa9622edcf9",
-      "shape": "round",
-      "x": 72,
-      "y": 236,
-      "w": 174,
-      "h": 176,
-      "fill": "#eef0ea",
-      "radius": 16
-     },
-     {
-      "kind": "text",
-      "id": "4d2f4e5d-5ef7-4ec6-983e-cf0de8b34322",
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "bold": true,
-      "x": 92,
-      "y": 256,
-      "w": 134,
-      "h": 34,
-      "text": "01",
-      "size": 16
+      "size": 56,
+      "richText": [
+       {
+        "runs": [
+         {
+          "text": "만들기 전에, "
+         },
+         {
+          "text": "광고부터",
+          "bold": true,
+          "color": "#b64e24"
+         },
+         {
+          "text": " 돌린다"
+         }
+        ]
+       }
+      ]
      },
      {
       "kind": "text",
@@ -3801,24 +5155,44 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 92,
-      "y": 292,
-      "w": 134,
-      "h": 58,
+      "x": 72,
+      "y": 228,
+      "w": 186,
+      "h": 232,
       "text": "광고",
-      "size": 32
+      "size": 32,
+      "pad": 22,
+      "valign": "middle",
+      "placeholder": "",
+      "fx": {
+       "card": "elevated"
+      }
+     },
+     {
+      "kind": "text",
+      "id": "4d2f4e5d-5ef7-4ec6-983e-cf0de8b34322",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 98,
+      "y": 250,
+      "w": 142,
+      "h": 38,
+      "text": "01",
+      "size": 20
      },
      {
       "kind": "text",
       "id": "58c15452-81be-42be-a44b-9b3bf7410b54",
-      "color": "#303b34",
+      "color": "#747d6b",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 92,
-      "y": 344,
-      "w": 138,
-      "h": 68,
+      "x": 98,
+      "y": 370,
+      "w": 150,
+      "h": 66,
       "text": "게임 없이\n영상만",
       "size": 20
      },
@@ -3830,44 +5204,11 @@
       "font": "sans",
       "bold": true,
       "text": "→",
-      "size": 32,
-      "x": 246,
-      "y": 296,
-      "w": 40,
-      "h": 56
-     },
-     {
-      "kind": "shape",
-      "id": "fa40be55-7fff-495b-b8bb-9e1a91ff4c71",
-      "shape": "round",
-      "x": 286,
-      "y": 236,
-      "w": 174,
-      "h": 176,
-      "fill": "#eef0ea",
-      "radius": 16,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "235efefb-6bf3-4695-9943-747d86a083c1",
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "bold": true,
-      "x": 306,
-      "y": 256,
-      "w": 134,
-      "h": 34,
-      "text": "02",
-      "size": 16,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
+      "size": 24,
+      "x": 258,
+      "y": 318,
+      "w": 24,
+      "h": 52
      },
      {
       "kind": "text",
@@ -3876,12 +5217,34 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 306,
-      "y": 292,
-      "w": 134,
-      "h": 58,
+      "x": 282,
+      "y": 228,
+      "w": 186,
+      "h": 232,
       "text": "클릭",
       "size": 32,
+      "fx": {
+       "card": "elevated",
+       "build": 1,
+       "effect": "rise"
+      },
+      "pad": 22,
+      "valign": "middle",
+      "placeholder": ""
+     },
+     {
+      "kind": "text",
+      "id": "235efefb-6bf3-4695-9943-747d86a083c1",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 308,
+      "y": 250,
+      "w": 142,
+      "h": 38,
+      "text": "02",
+      "size": 20,
       "fx": {
        "build": 1,
        "effect": "rise"
@@ -3890,14 +5253,14 @@
      {
       "kind": "text",
       "id": "1c74ffa5-14a0-4815-8a57-4d0063c47fa1",
-      "color": "#303b34",
+      "color": "#747d6b",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 306,
-      "y": 344,
-      "w": 138,
-      "h": 68,
+      "x": 308,
+      "y": 370,
+      "w": 150,
+      "h": 66,
       "text": "몇 명이 눌렀나\n(CTR)",
       "size": 20,
       "fx": {
@@ -3913,46 +5276,13 @@
       "font": "sans",
       "bold": true,
       "text": "→",
-      "size": 32,
-      "x": 460,
-      "y": 296,
-      "w": 40,
-      "h": 56,
+      "size": 24,
+      "x": 468,
+      "y": 318,
+      "w": 24,
+      "h": 52,
       "fx": {
        "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "552210dc-46fb-4343-967f-aecaa5118aa8",
-      "shape": "round",
-      "x": 500,
-      "y": 236,
-      "w": 174,
-      "h": 176,
-      "fill": "#eef0ea",
-      "radius": 16,
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "ab00e029-4f7e-4b13-8d35-ae27635cdd28",
-      "color": "#747d6b",
-      "align": "left",
-      "font": "sans",
-      "bold": true,
-      "x": 520,
-      "y": 256,
-      "w": 134,
-      "h": 34,
-      "text": "03",
-      "size": 16,
-      "fx": {
-       "build": 2,
        "effect": "rise"
       }
      },
@@ -3963,12 +5293,34 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 520,
-      "y": 292,
-      "w": 134,
-      "h": 58,
+      "x": 492,
+      "y": 228,
+      "w": 186,
+      "h": 232,
       "text": "설치 비용",
       "size": 32,
+      "fx": {
+       "card": "elevated",
+       "build": 2,
+       "effect": "rise"
+      },
+      "pad": 22,
+      "valign": "middle",
+      "placeholder": ""
+     },
+     {
+      "kind": "text",
+      "id": "ab00e029-4f7e-4b13-8d35-ae27635cdd28",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 518,
+      "y": 250,
+      "w": 142,
+      "h": 38,
+      "text": "03",
+      "size": 20,
       "fx": {
        "build": 2,
        "effect": "rise"
@@ -3977,14 +5329,14 @@
      {
       "kind": "text",
       "id": "bb3f15b5-31ce-4ea7-ac3c-21b6748cffaf",
-      "color": "#303b34",
+      "color": "#747d6b",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 520,
-      "y": 344,
-      "w": 138,
-      "h": 68,
+      "x": 518,
+      "y": 370,
+      "w": 150,
+      "h": 66,
       "text": "한 명당 얼마\n(CPI)",
       "size": 20,
       "fx": {
@@ -4000,62 +5352,51 @@
       "font": "sans",
       "bold": true,
       "text": "→",
-      "size": 32,
-      "x": 674,
-      "y": 296,
-      "w": 40,
-      "h": 56,
+      "size": 24,
+      "x": 678,
+      "y": 318,
+      "w": 24,
+      "h": 52,
       "fx": {
        "build": 2,
        "effect": "rise"
       }
      },
      {
-      "kind": "shape",
-      "id": "e2782a20-ce87-473e-98c6-233ed66a52dc",
-      "shape": "round",
-      "x": 714,
-      "y": 236,
-      "w": 174,
-      "h": 176,
-      "fill": "#f6efe4",
-      "radius": 16,
+      "kind": "text",
+      "id": "bc07579b-7f9f-4395-90ad-6d0c1c253667",
+      "color": "#fffefa",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "x": 702,
+      "y": 228,
+      "w": 186,
+      "h": 232,
+      "text": "개발",
+      "size": 32,
       "fx": {
+       "card": "accent",
        "build": 3,
        "effect": "rise"
-      }
+      },
+      "pad": 22,
+      "valign": "middle",
+      "placeholder": ""
      },
      {
       "kind": "text",
       "id": "095940f5-79bc-4a0c-b7eb-9428c460548e",
-      "color": "#747d6b",
+      "color": "#f6e3d6",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 734,
-      "y": 256,
-      "w": 134,
-      "h": 34,
+      "x": 728,
+      "y": 250,
+      "w": 142,
+      "h": 38,
       "text": "04",
-      "size": 16,
-      "fx": {
-       "build": 3,
-       "effect": "rise"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "bc07579b-7f9f-4395-90ad-6d0c1c253667",
-      "color": "#b64e24",
-      "align": "left",
-      "font": "sans",
-      "bold": true,
-      "x": 734,
-      "y": 292,
-      "w": 134,
-      "h": 58,
-      "text": "개발",
-      "size": 32,
+      "size": 20,
       "fx": {
        "build": 3,
        "effect": "rise"
@@ -4064,14 +5405,14 @@
      {
       "kind": "text",
       "id": "74b5ce72-db6f-4ce9-86fe-50be9430c6e8",
-      "color": "#303b34",
+      "color": "#fffefa",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 734,
-      "y": 344,
-      "w": 138,
-      "h": 68,
+      "x": 728,
+      "y": 370,
+      "w": 150,
+      "h": 66,
       "text": "기준을 넘으면\n그때",
       "size": 20,
       "fx": {
@@ -4087,9 +5428,9 @@
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 452,
+      "y": 488,
       "w": 816,
-      "h": 38,
+      "h": 28,
       "text": "예: Bazooka Boy, 테스트 광고 CPI 0.15달러 (Supersonic)",
       "size": 16
      }
@@ -4126,26 +5467,27 @@
       "kind": "image",
       "id": "53b6ca6d-eb7c-42db-9663-74e1c4f5145a",
       "assetId": "71276c4c-5c48-43e0-880f-e888bbadf29c",
-      "x": 72,
-      "y": 64,
-      "w": 384,
-      "h": 240,
+      "x": 40,
+      "y": 56,
+      "w": 528,
+      "h": 330,
       "fx": {
-       "radius": 16,
-       "shadow": true
+       "frame": "browser",
+       "shadow": "deep"
       }
      },
      {
       "kind": "image",
       "id": "d0cc0f41-253d-47d6-ad3d-7be05cd3ccc7",
       "assetId": "e794a9a3-c5a6-4db7-bddb-9f2850e8828e",
-      "x": 196,
-      "y": 262,
-      "w": 368,
-      "h": 207,
+      "x": 300,
+      "y": 300,
+      "w": 288,
+      "h": 162,
       "fx": {
-       "radius": 16,
-       "shadow": true,
+       "frame": "polaroid",
+       "rotate": 3,
+       "shadow": "deep",
        "build": 1,
        "effect": "rise"
       }
@@ -4157,12 +5499,12 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 612,
-      "y": 150,
-      "w": 276,
+      "x": 628,
+      "y": 132,
+      "w": 270,
       "h": 38,
       "text": "얼리액세스",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
@@ -4171,9 +5513,9 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 612,
-      "y": 182,
-      "w": 300,
+      "x": 628,
+      "y": 172,
+      "w": 290,
       "h": 190,
       "size": 40,
       "text": "얼리액세스는\n돈을 받는\n플레이테스트다",
@@ -4212,10 +5554,10 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 612,
-      "y": 376,
-      "w": 276,
-      "h": 82,
+      "x": 628,
+      "y": 372,
+      "w": 270,
+      "h": 80,
       "size": 24,
       "text": "작게 열고,\n반응으로 고친다"
      },
@@ -4226,16 +5568,21 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 612,
-      "y": 458,
-      "w": 276,
-      "h": 34,
+      "x": 628,
+      "y": 470,
+      "w": 290,
+      "h": 28,
       "size": 16,
       "text": "Vampire Survivors · Dave the Diver"
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      90,
+      10
+     ]
     }
    },
    {
@@ -4251,11 +5598,11 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 72,
+      "y": 52,
       "w": 400,
       "h": 38,
       "text": "반응 읽는 법",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
@@ -4265,22 +5612,28 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 104,
+      "y": 88,
       "w": 816,
-      "h": 82,
+      "h": 92,
       "text": "말이 아니라 행동을 센다",
-      "size": 48
-     },
-     {
-      "kind": "shape",
-      "id": "0da44c01-747b-4ae8-b14c-b4d70b0aea71",
-      "shape": "round",
-      "x": 72,
-      "y": 212,
-      "w": 396,
-      "h": 120,
-      "fill": "#eef0ea",
-      "radius": 16
+      "size": 56,
+      "richText": [
+       {
+        "runs": [
+         {
+          "text": "말이 아니라 "
+         },
+         {
+          "text": "행동",
+          "bold": true,
+          "color": "#b64e24"
+         },
+         {
+          "text": "을 센다"
+         }
+        ]
+       }
+      ]
      },
      {
       "kind": "text",
@@ -4289,12 +5642,18 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 96,
-      "y": 232,
-      "w": 120,
-      "h": 90,
+      "x": 72,
+      "y": 220,
+      "w": 380,
+      "h": 120,
       "text": "말",
-      "size": 48
+      "size": 48,
+      "pad": 28,
+      "valign": "middle",
+      "placeholder": "",
+      "fx": {
+       "card": "elevated"
+      }
      },
      {
       "kind": "text",
@@ -4303,58 +5662,47 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 224,
-      "y": 254,
-      "w": 236,
-      "h": 46,
+      "x": 220,
+      "y": 258,
+      "w": 220,
+      "h": 44,
       "text": "재밌어요 · 좋아요",
       "size": 20,
       "valign": "middle"
      },
      {
-      "kind": "shape",
-      "id": "d4a40ead-3a17-4fb5-b96e-3d2c93b2f52a",
-      "shape": "round",
-      "x": 72,
-      "y": 352,
-      "w": 396,
-      "h": 120,
-      "fill": "#f6efe4",
-      "radius": 16,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      }
-     },
-     {
       "kind": "text",
       "id": "19af6e3d-2f12-448b-b4aa-4d85d2f04cb0",
-      "color": "#b64e24",
+      "color": "#fffefa",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 96,
-      "y": 372,
-      "w": 120,
-      "h": 90,
+      "x": 72,
+      "y": 360,
+      "w": 380,
+      "h": 120,
       "text": "행동",
       "size": 48,
       "fx": {
+       "card": "accent",
        "build": 1,
        "effect": "rise"
-      }
+      },
+      "pad": 28,
+      "valign": "middle",
+      "placeholder": ""
      },
      {
       "kind": "text",
       "id": "9d0eca5a-1a8d-49a7-a45c-f01d737a6768",
-      "color": "#303b34",
+      "color": "#fffefa",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 224,
-      "y": 394,
-      "w": 236,
-      "h": 46,
+      "x": 220,
+      "y": 398,
+      "w": 220,
+      "h": 44,
       "text": "신청 · 재방문 · 소개",
       "size": 20,
       "valign": "middle",
@@ -4367,15 +5715,15 @@
       "kind": "image",
       "id": "f30a9feb-0ec0-45fe-8473-a1d7dad87032",
       "assetId": "f9c82e2a-aa3c-4e63-9187-43fbecbea49d",
-      "x": 512,
+      "x": 492,
       "y": 212,
-      "w": 376,
-      "h": 212,
+      "w": 396,
+      "h": 223,
       "fx": {
-       "radius": 16,
-       "shadow": true,
+       "frame": "browser",
+       "shadow": "deep",
        "build": 2,
-       "effect": "fade"
+       "effect": "rise"
       }
      },
      {
@@ -4385,10 +5733,10 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 512,
-      "y": 440,
-      "w": 376,
-      "h": 34,
+      "x": 492,
+      "y": 452,
+      "w": 396,
+      "h": 28,
       "size": 16,
       "text": "Slay the Spire: 실제 카드 선택·승률로 밸런스 조정",
       "fx": {
@@ -4406,16 +5754,160 @@
     "fx": {
      "transition": "fade"
     },
-    "speakerNotes": "같은 위시리스트 숫자라도 첫 주 판매는 1.5%에서 100% 넘게까지 갈린다 — 그래서 말이 아니라 행동을 센다. 숫자 하나로 안심하지 않습니다.\n이미지: 직접 만든 차트(데이터 Game Developer)",
+    "speakerNotes": "같은 위시리스트 숫자라도 첫 주 판매는 1.5%에서 100% 넘게까지 갈린다 — 그래서 말이 아니라 행동을 센다. 숫자 하나로 안심하지 않습니다.\n화면: 직접 그린 범위 막대(데이터 Game Developer, Steam 개발자 설문; 예전 차트 PNG f7bd4546를 네이티브로 다시 그림)",
     "items": [
      {
-      "kind": "image",
-      "id": "d1eba439-ab3c-4410-b389-edfe0ef425f4",
-      "assetId": "f7bd4546-ba6a-43fd-add0-cf0da5f50ec7",
-      "x": 40,
-      "y": 22,
-      "w": 880,
-      "h": 495
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "3333e01a-f0be-4ea6-9e81-79315593cd2d",
+      "x": 72,
+      "y": 52,
+      "w": 816,
+      "h": 38,
+      "text": "위시리스트 대비 첫 주 판매",
+      "size": 20
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "serif",
+      "bold": true,
+      "id": "3a702824-9c1b-4eba-8866-7c0de521656d",
+      "x": 72,
+      "y": 88,
+      "w": 816,
+      "h": 92,
+      "text": "숫자 하나로 안심하지 않는다",
+      "size": 56
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "id": "4ecaab28-c71d-45a0-b675-7144acf3558c",
+      "x": 72,
+      "y": 214,
+      "w": 400,
+      "h": 120,
+      "text": "1.5%",
+      "size": 80
+     },
+     {
+      "kind": "text",
+      "color": "#b64e24",
+      "align": "right",
+      "font": "sans",
+      "bold": true,
+      "id": "e7ebd58a-2f2b-4df4-8130-18b191224413",
+      "x": 488,
+      "y": 214,
+      "w": 400,
+      "h": 120,
+      "text": "100%+",
+      "size": 80,
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "49e65dfa-6dcb-47cc-82f2-08c0994c5ed8",
+      "shape": "round",
+      "x": 72,
+      "y": 340,
+      "w": 816,
+      "h": 36,
+      "fill": "#f1ece2",
+      "fx": {
+       "radius": 18
+      }
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "cb5f3a97-9d29-49d2-85b2-d34403caed57",
+      "shape": "round",
+      "x": 72,
+      "y": 340,
+      "w": 816,
+      "h": 36,
+      "fill": "#b64e24",
+      "fx": {
+       "radius": 18,
+       "gradient": [
+        "#e8c9a8",
+        "#b64e24",
+        90
+       ],
+       "build": 1,
+       "effect": "right"
+      }
+     },
+     {
+      "kind": "shape",
+      "stroke": "none",
+      "id": "7f45313b-397b-46ba-9591-b26d508e63ef",
+      "shape": "ellipse",
+      "x": 64,
+      "y": 334,
+      "w": 48,
+      "h": 48,
+      "fill": "#303b34"
+     },
+     {
+      "kind": "shape",
+      "shape": "ellipse",
+      "stroke": "none",
+      "id": "77806d27-9d73-40f8-b55f-a30e9ce440a7",
+      "x": 848,
+      "y": 334,
+      "w": 48,
+      "h": 48,
+      "fill": "#b64e24",
+      "fx": {
+       "build": 1,
+       "effect": "zoom"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#303b34",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "15832614-a36d-4a7f-8d28-8fcbd400d443",
+      "x": 72,
+      "y": 404,
+      "w": 816,
+      "h": 44,
+      "text": "같은 숫자라도 게임마다 이만큼 다르다",
+      "size": 24,
+      "fx": {
+       "build": 1,
+       "effect": "fade"
+      }
+     },
+     {
+      "kind": "text",
+      "color": "#747d6b",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "id": "8f48610c-6dab-44c8-a790-2368ad3cea74",
+      "x": 72,
+      "y": 494,
+      "w": 816,
+      "h": 28,
+      "text": "출처: Game Developer, Steam 개발자 설문",
+      "size": 16
      }
     ],
     "id": "a3e05f78-9697-4cf7-a485-96ef3fe0745e"
@@ -4428,16 +5920,16 @@
      {
       "kind": "text",
       "id": "ccdbf0e9-18f0-4cb4-b80a-41b8129cc53b",
-      "color": "#747d6b",
+      "color": "#b64e24",
       "align": "left",
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 72,
+      "y": 56,
       "w": 400,
-      "h": 38,
+      "h": 36,
       "text": "주의 사례",
-      "size": 16
+      "size": 20
      },
      {
       "kind": "text",
@@ -4447,22 +5939,11 @@
       "font": "sans",
       "bold": true,
       "x": 72,
-      "y": 104,
+      "y": 92,
       "w": 816,
-      "h": 150,
-      "size": 48,
+      "h": 176,
+      "size": 56,
       "text": "가짜 문 테스트는 하되,\n솔직하게."
-     },
-     {
-      "kind": "shape",
-      "id": "53134cc1-c474-40a0-9b9d-3cf8507c8459",
-      "shape": "round",
-      "x": 72,
-      "y": 280,
-      "w": 300,
-      "h": 140,
-      "fill": "#eef0ea",
-      "radius": 16
      },
      {
       "kind": "text",
@@ -4471,59 +5952,51 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 100,
-      "y": 304,
-      "w": 250,
-      "h": 58,
+      "x": 72,
+      "y": 296,
+      "w": 340,
+      "h": 170,
       "text": "광고",
-      "size": 32
+      "size": 40,
+      "pad": 28,
+      "valign": "middle",
+      "fx": {
+       "card": "elevated"
+      },
+      "placeholder": ""
      },
      {
       "kind": "text",
       "id": "d6044a13-2f5c-48be-affd-effa891d9bb4",
-      "color": "#303b34",
+      "color": "#747d6b",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 100,
-      "y": 360,
-      "w": 250,
-      "h": 42,
+      "x": 110,
+      "y": 416,
+      "w": 290,
+      "h": 36,
       "text": "핀 뽑기 퍼즐",
       "size": 20
      },
      {
       "kind": "text",
       "id": "f234cbad-3783-4414-9007-9d33dfe004a4",
-      "color": "#747d6b",
+      "color": "#b64e24",
       "align": "center",
       "font": "sans",
       "bold": true,
-      "x": 372,
-      "y": 302,
-      "w": 100,
-      "h": 101,
+      "x": 412,
+      "y": 318,
+      "w": 136,
+      "h": 124,
       "text": "≠",
-      "size": 64,
+      "size": 80,
       "fx": {
        "build": 1,
        "effect": "fade"
-      }
-     },
-     {
-      "kind": "shape",
-      "id": "601b8517-d00f-4f63-bc09-e905d94bcf9a",
-      "shape": "round",
-      "x": 472,
-      "y": 280,
-      "w": 300,
-      "h": 140,
-      "fill": "#f6efe4",
-      "radius": 16,
-      "fx": {
-       "build": 1,
-       "effect": "fade"
-      }
+      },
+      "valign": "middle"
      },
      {
       "kind": "text",
@@ -4532,55 +6005,37 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 500,
-      "y": 304,
-      "w": 250,
-      "h": 58,
+      "x": 548,
+      "y": 296,
+      "w": 340,
+      "h": 170,
       "text": "실제 게임",
-      "size": 32,
+      "size": 40,
       "fx": {
+       "card": "elevated",
        "build": 1,
        "effect": "fade"
-      }
+      },
+      "pad": 28,
+      "valign": "middle",
+      "placeholder": ""
      },
      {
       "kind": "text",
       "id": "e94260e3-f21f-41cf-b4fe-2f0e4515a981",
-      "color": "#303b34",
+      "color": "#747d6b",
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 500,
-      "y": 360,
-      "w": 250,
-      "h": 42,
+      "x": 586,
+      "y": 416,
+      "w": 290,
+      "h": 36,
       "text": "광고와 다른 플레이",
       "size": 20,
       "fx": {
        "build": 1,
        "effect": "fade"
-      }
-     },
-     {
-      "kind": "text",
-      "id": "81237f18-46a7-4a58-a4c0-59043004c2ce",
-      "color": "#b64e24",
-      "align": "center",
-      "font": "sans",
-      "bold": true,
-      "x": 620,
-      "y": 250,
-      "w": 150,
-      "h": 58,
-      "text": "게재 금지",
-      "size": 24,
-      "valign": "middle",
-      "stroke": "#b64e24",
-      "radius": 8,
-      "fill": "#fffefa",
-      "fx": {
-       "build": 2,
-       "effect": "zoom"
       }
      },
      {
@@ -4591,15 +6046,43 @@
       "font": "sans",
       "bold": false,
       "x": 72,
-      "y": 452,
+      "y": 488,
       "w": 816,
-      "h": 34,
+      "h": 30,
       "size": 16,
       "text": "영국 광고심의기구(ASA) · 2020 Playrix, 2026 King · Scopely 광고 금지"
+     },
+     {
+      "kind": "text",
+      "id": "81237f18-46a7-4a58-a4c0-59043004c2ce",
+      "color": "#fffefa",
+      "align": "center",
+      "font": "sans",
+      "bold": true,
+      "x": 708,
+      "y": 252,
+      "w": 190,
+      "h": 74,
+      "text": "게재 금지",
+      "size": 28,
+      "valign": "middle",
+      "fx": {
+       "card": "accent",
+       "rotate": -6,
+       "build": 2,
+       "effect": "zoom",
+       "shadow": "deep"
+      },
+      "placeholder": ""
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      88,
+      12
+     ]
     }
    },
    {
@@ -4612,13 +6095,13 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#747d6b",
+      "color": "#b64e24",
       "x": 72,
-      "y": 118,
+      "y": 84,
       "w": 400,
-      "h": 38,
+      "h": 36,
       "text": "STEP 3 정리",
-      "size": 16,
+      "size": 20,
       "id": "5863168d-248d-4a4d-b485-c1e5190ea36e"
      },
      {
@@ -4628,9 +6111,9 @@
       "bold": true,
       "color": "#747d6b",
       "x": 72,
-      "y": 152,
-      "w": 400,
-      "h": 82,
+      "y": 120,
+      "w": 360,
+      "h": 80,
       "text": "100명 중",
       "size": 48,
       "id": "c4efad3b-f31d-4a6d-b454-65c0c5bf360b"
@@ -4640,11 +6123,11 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#303b34",
+      "color": "#b64e24",
       "x": 72,
-      "y": 222,
-      "w": 400,
-      "h": 128,
+      "y": 190,
+      "w": 360,
+      "h": 124,
       "text": "5명",
       "size": 80,
       "fx": {
@@ -4660,12 +6143,18 @@
       "bold": false,
       "color": "#303b34",
       "x": 72,
-      "y": 348,
-      "w": 400,
-      "h": 84,
+      "y": 330,
+      "w": 360,
+      "h": 120,
       "text": "신청 5명 이상이면 다음 단계,\n아니면 가설 수정",
       "size": 24,
-      "id": "eef59a50-4f42-4a19-a35b-c4b2322b5b3d"
+      "id": "eef59a50-4f42-4a19-a35b-c4b2322b5b3d",
+      "pad": 24,
+      "valign": "middle",
+      "fx": {
+       "card": "tint"
+      },
+      "placeholder": ""
      },
      {
       "kind": "text",
@@ -4674,9 +6163,9 @@
       "bold": false,
       "color": "#747d6b",
       "x": 72,
-      "y": 440,
-      "w": 400,
-      "h": 38,
+      "y": 466,
+      "w": 360,
+      "h": 30,
       "text": "기준은 결과를 보기 전에, 숫자로",
       "size": 16,
       "id": "bcc48d25-28e6-40f7-ae39-a9fa5b3cf9b1"
@@ -4684,10 +6173,10 @@
      {
       "kind": "image",
       "assetId": "5c37d222-9815-48c6-b031-3219bb30f4bb",
-      "x": 500,
-      "y": 78,
-      "w": 388,
-      "h": 388,
+      "x": 452,
+      "y": 44,
+      "w": 452,
+      "h": 452,
       "id": "adc46858-b7ea-4bcb-b7de-c0eeecf2b565"
      }
     ],
@@ -4698,20 +6187,36 @@
    {
     "id": "b6867740-7ce2-48e8-b8dc-01d3eceef0cd",
     "bg": "#22302a",
-    "speakerNotes": "시장이 이미 이해하는 틀 위에 작은 변주를 얹은 게임이 큰 성공을 거둔 사례가 많습니다. STEP 1과 함께 쓰거나 오프닝 뒤 독립 파트로 둘 수 있습니다.\n\n[화면에서 옮김] 독창성은 필수 조건이 아니다. 익숙한 것에 한 겹 더하기.\n이미지 출처: Steam 스토어 Vampire Survivors(https://store.steampowered.com/app/1794680) 공식 스크린샷.",
+    "speakerNotes": "시장이 이미 이해하는 틀 위에 작은 변주를 얹은 게임이 큰 성공을 거둔 사례가 많습니다. STEP 1과 함께 쓰거나 오프닝 뒤 독립 파트로 둘 수 있습니다.\n\n[화면에서 옮김] 독창성은 필수 조건이 아니다. 익숙한 것에 한 겹 더하기.\n배경 이미지 출처: Steam 스토어 Balatro(https://store.steampowered.com/app/2379780) 공식 스크린샷. (이전 배경: Vampire Survivors 공식 스크린샷, 화면이 복잡해 교체)",
     "items": [
+     {
+      "kind": "image",
+      "assetId": "864c2876-d0c6-4d85-bfdf-37145184cb12",
+      "x": 400,
+      "y": 0,
+      "w": 560,
+      "h": 540,
+      "fx": {
+       "fit": "cover",
+       "mask": "left",
+       "filter": "dark",
+       "opacity": 0.45,
+       "slowZoom": true
+      },
+      "id": "cc1a1d80-5e14-494a-b209-faa2ac45d5df"
+     },
      {
       "kind": "text",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#c9b9a0",
+      "color": "#e6d7c3",
       "x": 72,
-      "y": 150,
+      "y": 236,
       "w": 400,
-      "h": 40,
+      "h": 36,
       "text": "BONUS",
-      "size": 16,
+      "size": 20,
       "fx": {
        "textShadow": true
       },
@@ -4724,9 +6229,9 @@
       "bold": true,
       "color": "#b64e24",
       "x": 66,
-      "y": 258,
+      "y": 262,
       "w": 300,
-      "h": 134,
+      "h": 124,
       "text": "+",
       "size": 80,
       "fx": {
@@ -4742,11 +6247,11 @@
       "bold": true,
       "color": "#fffefa",
       "x": 72,
-      "y": 376,
+      "y": 378,
       "w": 816,
       "h": 100,
       "text": "아이디어에 매몰되지 않기",
-      "size": 56,
+      "size": 64,
       "fx": {
        "textShadow": true
       },
@@ -4757,11 +6262,11 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "color": "#e6dccb",
+      "color": "#e6d7c3",
       "x": 72,
-      "y": 462,
+      "y": 472,
       "w": 816,
-      "h": 44,
+      "h": 38,
       "text": "익숙한 것에 한 겹 더하기",
       "size": 20,
       "fx": {
@@ -4774,8 +6279,13 @@
     ],
     "fx": {
      "transition": "fade",
-     "bgAsset": "71276c4c-5c48-43e0-880f-e888bbadf29c",
-     "overlay": 0.8
+     "grain": true,
+     "glow": [
+      "#b64e24",
+      14,
+      82
+     ],
+     "vignette": true
     }
    },
    {
@@ -4788,13 +6298,13 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#747d6b",
+      "color": "#b64e24",
       "x": 72,
-      "y": 140,
+      "y": 118,
       "w": 380,
-      "h": 38,
+      "h": 36,
       "text": "개념 · 훅과 앵커",
-      "size": 16,
+      "size": 20,
       "id": "95b38b0d-0073-42d7-b3b6-a61796819881"
      },
      {
@@ -4804,11 +6314,11 @@
       "bold": true,
       "color": "#303b34",
       "x": 72,
-      "y": 176,
+      "y": 154,
       "w": 400,
-      "h": 154,
+      "h": 200,
       "text": "앵커 위에\n훅 한 겹",
-      "size": 48,
+      "size": 64,
       "id": "f664dba9-ab82-42f7-afd7-42af9840db88"
      },
      {
@@ -4818,26 +6328,12 @@
       "bold": false,
       "color": "#747d6b",
       "x": 72,
-      "y": 356,
-      "w": 400,
-      "h": 72,
+      "y": 370,
+      "w": 380,
+      "h": 76,
       "text": "구매자의 첫 반응은 “독특하다”가 아니라\n“무엇과 비슷하다”",
       "size": 20,
       "id": "16888a7e-99d9-4e46-bada-c6203b9872a9"
-     },
-     {
-      "kind": "shape",
-      "shape": "round",
-      "x": 500,
-      "y": 240,
-      "w": 388,
-      "h": 200,
-      "fill": "#eef0ea",
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      },
-      "id": "9294197e-746f-4795-94c0-b0dd8fa009d5"
      },
      {
       "kind": "text",
@@ -4845,17 +6341,39 @@
       "font": "sans",
       "bold": true,
       "color": "#303b34",
-      "x": 528,
-      "y": 262,
-      "w": 340,
-      "h": 56,
+      "x": 488,
+      "y": 256,
+      "w": 400,
+      "h": 212,
       "text": "앵커 Anchor",
-      "size": 32,
+      "size": 40,
+      "fx": {
+       "card": "elevated",
+       "build": 1,
+       "effect": "rise"
+      },
+      "id": "a6b8916b-cb9b-49bc-b4e9-dc7aeaba66af",
+      "pad": 30,
+      "valign": "middle",
+      "placeholder": ""
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "color": "#747d6b",
+      "x": 518,
+      "y": 282,
+      "w": 350,
+      "h": 36,
+      "text": "익숙한 장르와 핵심 재미",
+      "size": 20,
       "fx": {
        "build": 1,
        "effect": "rise"
       },
-      "id": "a6b8916b-cb9b-49bc-b4e9-dc7aeaba66af"
+      "id": "77584b7b-f4d0-42aa-a796-a3ce2bd13cba"
      },
      {
       "kind": "text",
@@ -4863,10 +6381,10 @@
       "font": "sans",
       "bold": false,
       "color": "#303b34",
-      "x": 528,
-      "y": 310,
-      "w": 340,
-      "h": 40,
+      "x": 518,
+      "y": 404,
+      "w": 350,
+      "h": 38,
       "text": "팬으로 남는 이유",
       "size": 20,
       "fx": {
@@ -4879,51 +6397,23 @@
       "kind": "text",
       "align": "left",
       "font": "sans",
-      "bold": false,
-      "color": "#747d6b",
-      "x": 528,
-      "y": 396,
-      "w": 340,
-      "h": 36,
-      "text": "익숙한 장르와 핵심 재미",
-      "size": 16,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      },
-      "id": "77584b7b-f4d0-42aa-a796-a3ce2bd13cba"
-     },
-     {
-      "kind": "shape",
-      "shape": "round",
-      "x": 500,
-      "y": 124,
-      "w": 388,
-      "h": 104,
-      "fill": "#b64e24",
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      },
-      "id": "a5506257-a905-46eb-bd1f-499a20e15c46"
-     },
-     {
-      "kind": "text",
-      "align": "left",
-      "font": "sans",
       "bold": true,
       "color": "#fffefa",
-      "x": 528,
-      "y": 138,
-      "w": 340,
-      "h": 56,
+      "x": 488,
+      "y": 72,
+      "w": 400,
+      "h": 168,
       "text": "훅 Hook",
-      "size": 32,
+      "size": 40,
       "fx": {
+       "card": "accent",
        "build": 2,
        "effect": "rise"
       },
-      "id": "36e3efdd-b678-41a4-9f04-4734cd489500"
+      "id": "36e3efdd-b678-41a4-9f04-4734cd489500",
+      "pad": 30,
+      "valign": "top",
+      "placeholder": ""
      },
      {
       "kind": "text",
@@ -4931,10 +6421,10 @@
       "font": "sans",
       "bold": false,
       "color": "#fffefa",
-      "x": 528,
-      "y": 184,
-      "w": 340,
-      "h": 40,
+      "x": 518,
+      "y": 176,
+      "w": 350,
+      "h": 38,
       "text": "사람들이 들어오는 이유",
       "size": 20,
       "fx": {
@@ -4945,7 +6435,12 @@
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      90,
+      10
+     ]
     }
    },
    {
@@ -4976,25 +6471,25 @@
       "kind": "image",
       "assetId": "864c2876-d0c6-4d85-bfdf-37145184cb12",
       "x": 72,
-      "y": 64,
-      "w": 480,
-      "h": 270,
+      "y": 60,
+      "w": 496,
+      "h": 279,
       "fx": {
-       "radius": 16,
-       "shadow": true
+       "frame": "browser",
+       "shadow": "deep"
       },
       "id": "a0397945-1750-4808-b296-a32fb88237e4"
      },
      {
       "kind": "image",
       "assetId": "71276c4c-5c48-43e0-880f-e888bbadf29c",
-      "x": 72,
+      "x": 92,
       "y": 356,
-      "w": 176,
-      "h": 110,
+      "w": 196,
+      "h": 150,
       "fx": {
-       "radius": 12,
-       "shadow": true,
+       "frame": "polaroid",
+       "rotate": -3,
        "build": 2,
        "effect": "rise"
       },
@@ -5003,13 +6498,13 @@
      {
       "kind": "image",
       "assetId": "575be35a-726b-431b-b1b0-c3b4b741ca0f",
-      "x": 266,
-      "y": 356,
-      "w": 196,
-      "h": 110,
+      "x": 320,
+      "y": 362,
+      "w": 212,
+      "h": 150,
       "fx": {
-       "radius": 12,
-       "shadow": true,
+       "frame": "polaroid",
+       "rotate": 3,
        "build": 2,
        "effect": "rise"
       },
@@ -5021,11 +6516,11 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 72,
-      "y": 474,
-      "w": 480,
-      "h": 28,
-      "text": "Vampire Survivors · Palworld도 같은 공식",
+      "x": 608,
+      "y": 446,
+      "w": 290,
+      "h": 56,
+      "text": "Vampire Survivors · Palworld도\n같은 공식",
       "size": 16,
       "fx": {
        "build": 2,
@@ -5035,16 +6530,16 @@
      },
      {
       "kind": "text",
-      "color": "#747d6b",
+      "color": "#b64e24",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 600,
-      "y": 110,
-      "w": 300,
-      "h": 28,
+      "x": 608,
+      "y": 92,
+      "w": 290,
+      "h": 36,
       "text": "익숙한 것 + 한 겹",
-      "size": 16,
+      "size": 20,
       "id": "12a83e62-c785-4076-8e00-a1362c13772c"
      },
      {
@@ -5053,12 +6548,12 @@
       "align": "left",
       "font": "serif",
       "bold": true,
-      "x": 600,
-      "y": 142,
-      "w": 300,
-      "h": 92,
+      "x": 608,
+      "y": 126,
+      "w": 290,
+      "h": 100,
       "text": "Balatro",
-      "size": 56,
+      "size": 64,
       "id": "e16e3582-be0e-455f-a419-4d7bf3c493f1"
      },
      {
@@ -5067,9 +6562,9 @@
       "align": "left",
       "font": "sans",
       "bold": false,
-      "x": 600,
-      "y": 236,
-      "w": 300,
+      "x": 608,
+      "y": 232,
+      "w": 290,
       "h": 80,
       "text": "포커 규칙에\n로그라이크 한 겹",
       "size": 24,
@@ -5081,12 +6576,12 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "x": 600,
-      "y": 340,
+      "x": 608,
+      "y": 330,
       "w": 300,
-      "h": 76,
+      "h": 100,
       "text": "500만 장",
-      "size": 48,
+      "size": 64,
       "fx": {
        "build": 1,
        "effect": "count"
@@ -5101,20 +6596,20 @@
    {
     "id": "23655741-8c12-4203-895c-e44404c2fbd9",
     "bg": "#22302a",
-    "speakerNotes": "출처: How To Market A Game, GamesRadar, Game Developer\n\n[화면에서 옮김] 한 겹 더하기의 위험. 섞기는 어렵다: 두 장르를 섞으면 두 배가 아니라 훨씬 어려워진다. 복제와 분쟁: Vampire Survivors는 출시 직후 복제본, Palworld는 법적 분쟁. 너무 평범하면 묻힌다: 설정 · 그래픽 · 플레이 중 하나는 새로워야 한다.\n[확인 필요] Palworld와 닌텐도의 법적 분쟁은 진행 중인 사안이므로, 발표 직전에 현재 상황을 확인하고 결과를 단정하지 않는다. Vampire Survivors 복제본 이야기는 GamesRadar 인터뷰 근거.",
+    "speakerNotes": "출처: How To Market A Game, GamesRadar, Game Developer\n\n[화면에서 옮김] 한 겹 더하기의 위험. 섞기는 어렵다: 두 장르를 섞으면 두 배가 아니라 훨씬 어려워진다. 복제와 분쟁: Vampire Survivors는 출시 직후 복제본, Palworld는 법적 분쟁. 너무 평범하면 묻힌다: 설정 · 그래픽 · 플레이 중 하나는 새로워야 한다.\n[확인 필요] Palworld와 닌텐도의 법적 분쟁은 진행 중인 사안이므로, 발표 직전에 현재 상황을 확인하고 결과를 단정하지 않는다. Vampire Survivors 복제본 이야기는 GamesRadar 인터뷰 근거.\n[화면에서 옮김] 섞기는 어렵고, 복제와 분쟁은 따라온다.",
     "items": [
      {
       "kind": "text",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#e6dccb",
+      "color": "#e8a15a",
       "x": 72,
-      "y": 286,
+      "y": 72,
       "w": 500,
-      "h": 38,
+      "h": 36,
       "text": "주의 · 한 겹 더하기의 위험",
-      "size": 16,
+      "size": 20,
       "fx": {
        "textShadow": true
       },
@@ -5127,9 +6622,9 @@
       "bold": true,
       "color": "#fffefa",
       "x": 72,
-      "y": 320,
+      "y": 108,
       "w": 816,
-      "h": 132,
+      "h": 140,
       "text": "구조와 경험의 재해석이지,\n남의 자산을 가져다 쓰는 것이 아니다.",
       "size": 40,
       "fx": {
@@ -5165,24 +6660,186 @@
       "kind": "text",
       "align": "left",
       "font": "sans",
-      "bold": false,
-      "color": "#e6dccb",
+      "bold": true,
+      "color": "#fffefa",
       "x": 72,
-      "y": 460,
-      "w": 816,
-      "h": 40,
-      "text": "섞기는 어렵고, 복제와 분쟁은 따라온다",
+      "y": 288,
+      "w": 264,
+      "h": 200,
+      "text": "섞기는 어렵다",
+      "size": 32,
+      "pad": 20,
+      "valign": "middle",
+      "placeholder": "",
+      "fx": {
+       "card": "glass",
+       "build": 1,
+       "effect": "rise"
+      },
+      "id": "abb93ad0-426e-44c7-9c5a-56ec3796d214"
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "color": "#e8a15a",
+      "x": 94,
+      "y": 306,
+      "w": 200,
+      "h": 36,
+      "text": "01",
       "size": 20,
       "fx": {
        "build": 1,
-       "effect": "fade",
-       "textShadow": true
+       "effect": "rise"
       },
-      "id": "48948108-69e7-4620-9a29-a0b1ee33187a"
+      "id": "1bc3814a-2671-4372-97d7-ed0e02931b2d"
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "color": "#e6d7c3",
+      "x": 94,
+      "y": 432,
+      "w": 224,
+      "h": 36,
+      "text": "두 배보다 훨씬 어렵다",
+      "size": 20,
+      "fx": {
+       "build": 1,
+       "effect": "rise"
+      },
+      "id": "6d0af7eb-43f4-468f-ab46-8a10073058b8"
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "color": "#fffefa",
+      "x": 348,
+      "y": 288,
+      "w": 264,
+      "h": 200,
+      "text": "복제와 분쟁",
+      "size": 32,
+      "pad": 20,
+      "valign": "middle",
+      "placeholder": "",
+      "fx": {
+       "card": "glass",
+       "build": 2,
+       "effect": "rise"
+      },
+      "id": "f5ae2e7d-85ad-402b-8b8f-16c3d0cea7e6"
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "color": "#e8a15a",
+      "x": 370,
+      "y": 306,
+      "w": 200,
+      "h": 36,
+      "text": "02",
+      "size": 20,
+      "fx": {
+       "build": 2,
+       "effect": "rise"
+      },
+      "id": "ab0810db-c73d-4501-9599-e0244d49f0d8"
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "color": "#e6d7c3",
+      "x": 370,
+      "y": 432,
+      "w": 224,
+      "h": 36,
+      "text": "잘되면 따라온다",
+      "size": 20,
+      "fx": {
+       "build": 2,
+       "effect": "rise"
+      },
+      "id": "7a44fa3b-36e9-4bca-b661-e38db026cfa1"
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "color": "#fffefa",
+      "x": 624,
+      "y": 288,
+      "w": 264,
+      "h": 200,
+      "text": "평범하면 묻힌다",
+      "size": 32,
+      "pad": 20,
+      "valign": "middle",
+      "placeholder": "",
+      "fx": {
+       "card": "glass",
+       "build": 3,
+       "effect": "rise"
+      },
+      "id": "f49ad59c-95af-47af-9b4c-f03e415a7654"
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "color": "#e8a15a",
+      "x": 646,
+      "y": 306,
+      "w": 200,
+      "h": 36,
+      "text": "03",
+      "size": 20,
+      "fx": {
+       "build": 3,
+       "effect": "rise"
+      },
+      "id": "28864471-b431-48f3-a736-47d7654d170a"
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": false,
+      "color": "#e6d7c3",
+      "x": 646,
+      "y": 432,
+      "w": 224,
+      "h": 36,
+      "text": "하나는 새로워야 한다",
+      "size": 20,
+      "fx": {
+       "build": 3,
+       "effect": "rise"
+      },
+      "id": "42c6b260-0027-4294-b215-05b9c48669d6"
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "grain": true,
+     "glow": [
+      "#b64e24",
+      12,
+      18
+     ],
+     "vignette": true
     }
    },
    {
@@ -5195,11 +6852,11 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#747d6b",
+      "color": "#b64e24",
       "x": 72,
-      "y": 72,
+      "y": 64,
       "w": 400,
-      "h": 38,
+      "h": 36,
       "text": "실습 · 팀별 5분",
       "size": 16,
       "id": "ef63aa3c-64d1-4634-88ed-5a968863b3b8"
@@ -5211,39 +6868,47 @@
       "bold": true,
       "color": "#303b34",
       "x": 72,
-      "y": 104,
+      "y": 100,
       "w": 816,
-      "h": 80,
+      "h": 92,
       "text": "우리 팀의 한 줄",
-      "size": 48,
+      "size": 56,
       "id": "e4dcb9c1-e880-415e-9c70-e10540cec955"
-     },
-     {
-      "kind": "shape",
-      "shape": "round",
-      "x": 72,
-      "y": 206,
-      "w": 232,
-      "h": 180,
-      "fill": "#eef0ea",
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      },
-      "id": "581b6296-9342-4f15-beef-e6609e53a9a2"
      },
      {
       "kind": "text",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#747d6b",
-      "x": 96,
-      "y": 226,
-      "w": 184,
+      "color": "#303b34",
+      "x": 72,
+      "y": 224,
+      "w": 240,
+      "h": 210,
+      "text": "○○처럼",
+      "size": 40,
+      "fx": {
+       "build": 1,
+       "effect": "rise",
+       "card": "elevated"
+      },
+      "id": "ee721c82-9d1c-493a-82dc-3fdc74d838d0",
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": ""
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "color": "#b64e24",
+      "x": 98,
+      "y": 244,
+      "w": 190,
       "h": 36,
       "text": "앵커",
-      "size": 16,
+      "size": 20,
       "fx": {
        "build": 1,
        "effect": "rise"
@@ -5254,30 +6919,12 @@
       "kind": "text",
       "align": "left",
       "font": "sans",
-      "bold": true,
-      "color": "#303b34",
-      "x": 96,
-      "y": 262,
-      "w": 200,
-      "h": 58,
-      "text": "○○처럼",
-      "size": 32,
-      "fx": {
-       "build": 1,
-       "effect": "rise"
-      },
-      "id": "ee721c82-9d1c-493a-82dc-3fdc74d838d0"
-     },
-     {
-      "kind": "text",
-      "align": "left",
-      "font": "sans",
       "bold": false,
-      "color": "#303b34",
-      "x": 96,
-      "y": 318,
-      "w": 184,
-      "h": 40,
+      "color": "#747d6b",
+      "x": 98,
+      "y": 378,
+      "w": 190,
+      "h": 36,
       "text": "이미 쓰이는 방식에",
       "size": 20,
       "fx": {
@@ -5291,45 +6938,54 @@
       "align": "center",
       "font": "sans",
       "bold": true,
-      "color": "#747d6b",
-      "x": 304,
-      "y": 262,
-      "w": 60,
-      "h": 68,
+      "color": "#b64e24",
+      "x": 312,
+      "y": 290,
+      "w": 48,
+      "h": 76,
       "text": "+",
-      "size": 40,
+      "size": 48,
       "fx": {
        "build": 2,
        "effect": "rise"
       },
-      "id": "d50b8f99-a32c-4772-9693-935d0602a010"
-     },
-     {
-      "kind": "shape",
-      "shape": "round",
-      "x": 364,
-      "y": 206,
-      "w": 232,
-      "h": 180,
-      "fill": "#f6efe4",
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      },
-      "id": "ad3b4073-e7bf-4efb-bc50-e11a5323f876"
+      "id": "d50b8f99-a32c-4772-9693-935d0602a010",
+      "valign": "middle"
      },
      {
       "kind": "text",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#747d6b",
-      "x": 388,
-      "y": 226,
-      "w": 184,
+      "color": "#303b34",
+      "x": 360,
+      "y": 224,
+      "w": 240,
+      "h": 210,
+      "text": "우리 고객",
+      "size": 40,
+      "fx": {
+       "build": 2,
+       "effect": "rise",
+       "card": "elevated"
+      },
+      "id": "8855fa36-89a8-48c4-aaac-38a3f36710d6",
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": ""
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "color": "#b64e24",
+      "x": 386,
+      "y": 244,
+      "w": 190,
       "h": 36,
       "text": "고객",
-      "size": 16,
+      "size": 20,
       "fx": {
        "build": 2,
        "effect": "rise"
@@ -5340,30 +6996,12 @@
       "kind": "text",
       "align": "left",
       "font": "sans",
-      "bold": true,
-      "color": "#303b34",
-      "x": 388,
-      "y": 262,
-      "w": 200,
-      "h": 58,
-      "text": "우리 고객",
-      "size": 32,
-      "fx": {
-       "build": 2,
-       "effect": "rise"
-      },
-      "id": "8855fa36-89a8-48c4-aaac-38a3f36710d6"
-     },
-     {
-      "kind": "text",
-      "align": "left",
-      "font": "sans",
       "bold": false,
-      "color": "#303b34",
-      "x": 388,
-      "y": 318,
-      "w": 184,
-      "h": 40,
+      "color": "#747d6b",
+      "x": 386,
+      "y": 378,
+      "w": 190,
+      "h": 36,
       "text": "에게 맞는",
       "size": 20,
       "fx": {
@@ -5377,45 +7015,54 @@
       "align": "center",
       "font": "sans",
       "bold": true,
-      "color": "#747d6b",
-      "x": 596,
-      "y": 262,
-      "w": 60,
-      "h": 68,
+      "color": "#b64e24",
+      "x": 600,
+      "y": 290,
+      "w": 48,
+      "h": 76,
       "text": "+",
-      "size": 40,
+      "size": 48,
       "fx": {
        "build": 3,
        "effect": "rise"
       },
-      "id": "7fcf8c84-5033-4518-9597-4012be04d187"
-     },
-     {
-      "kind": "shape",
-      "shape": "round",
-      "x": 656,
-      "y": 206,
-      "w": 232,
-      "h": 180,
-      "fill": "#f6efe4",
-      "fx": {
-       "build": 3,
-       "effect": "rise"
-      },
-      "id": "5609d5be-114a-44ba-8408-8cef643c45f9"
+      "id": "7fcf8c84-5033-4518-9597-4012be04d187",
+      "valign": "middle"
      },
      {
       "kind": "text",
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#747d6b",
-      "x": 680,
-      "y": 226,
-      "w": 184,
+      "color": "#fffefa",
+      "x": 648,
+      "y": 224,
+      "w": 240,
+      "h": 210,
+      "text": "△△ 한 겹",
+      "size": 40,
+      "fx": {
+       "build": 3,
+       "effect": "rise",
+       "card": "accent"
+      },
+      "id": "bf8398b6-8990-4f5d-8b9d-776341727d0d",
+      "pad": 26,
+      "valign": "middle",
+      "placeholder": ""
+     },
+     {
+      "kind": "text",
+      "align": "left",
+      "font": "sans",
+      "bold": true,
+      "color": "#fde7d6",
+      "x": 674,
+      "y": 244,
+      "w": 190,
       "h": 36,
       "text": "훅",
-      "size": 16,
+      "size": 20,
       "fx": {
        "build": 3,
        "effect": "rise"
@@ -5426,30 +7073,12 @@
       "kind": "text",
       "align": "left",
       "font": "sans",
-      "bold": true,
-      "color": "#b64e24",
-      "x": 680,
-      "y": 262,
-      "w": 200,
-      "h": 58,
-      "text": "△△ 한 겹",
-      "size": 32,
-      "fx": {
-       "build": 3,
-       "effect": "rise"
-      },
-      "id": "bf8398b6-8990-4f5d-8b9d-776341727d0d"
-     },
-     {
-      "kind": "text",
-      "align": "left",
-      "font": "sans",
       "bold": false,
-      "color": "#303b34",
-      "x": 680,
-      "y": 318,
-      "w": 184,
-      "h": 40,
+      "color": "#fffefa",
+      "x": 674,
+      "y": 378,
+      "w": 190,
+      "h": 36,
       "text": "을 더한다",
       "size": 20,
       "fx": {
@@ -5465,16 +7094,21 @@
       "bold": false,
       "color": "#747d6b",
       "x": 72,
-      "y": 430,
+      "y": 466,
       "w": 816,
       "h": 38,
       "text": "이 문장이 STEP 1의 가설, STEP 3의 기준이 된다",
-      "size": 16,
+      "size": 20,
       "id": "cad3154c-693f-402c-91f2-95cb3cf5528e"
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "glow": [
+      "#e8a15a",
+      10,
+      90
+     ]
     }
    },
    {
@@ -5487,13 +7121,13 @@
       "align": "left",
       "font": "sans",
       "bold": true,
-      "color": "#c9b9a0",
+      "color": "#e8a15a",
       "x": 72,
-      "y": 96,
+      "y": 72,
       "w": 400,
-      "h": 38,
+      "h": 36,
       "text": "오늘의 한 문장",
-      "size": 16,
+      "size": 20,
       "id": "20af7506-8686-4798-ab75-a4722477f185"
      },
      {
@@ -5503,9 +7137,9 @@
       "bold": true,
       "color": "#c9b9a0",
       "x": 72,
-      "y": 138,
+      "y": 112,
       "w": 816,
-      "h": 70,
+      "h": 66,
       "text": "승부는",
       "size": 40,
       "id": "ab3f638f-127e-4751-a6d8-245fdf6c3def"
@@ -5517,9 +7151,9 @@
       "bold": true,
       "color": "#fffefa",
       "x": 72,
-      "y": 206,
+      "y": 180,
       "w": 816,
-      "h": 82,
+      "h": 80,
       "text": "누구를 위해 만드는지 아는 사람,",
       "size": 48,
       "fx": {
@@ -5535,9 +7169,9 @@
       "bold": true,
       "color": "#fffefa",
       "x": 72,
-      "y": 282,
+      "y": 258,
       "w": 816,
-      "h": 82,
+      "h": 80,
       "text": "그리고 그 사람을 먼저 만나는 사람이",
       "size": 48,
       "fx": {
@@ -5553,20 +7187,32 @@
       "bold": true,
       "color": "#b64e24",
       "x": 72,
-      "y": 362,
+      "y": 340,
       "w": 816,
-      "h": 106,
+      "h": 136,
       "text": "가져간다.",
-      "size": 64,
+      "size": 80,
       "fx": {
        "build": 3,
-       "effect": "rise"
+       "effect": "rise",
+       "gradientText": [
+        "#f0b070",
+        "#b64e24",
+        100
+       ]
       },
       "id": "0711345f-c92f-473e-a8f1-dbef67183442"
      }
     ],
     "fx": {
-     "transition": "fade"
+     "transition": "fade",
+     "grain": true,
+     "glow": [
+      "#b64e24",
+      86,
+      84
+     ],
+     "vignette": true
     }
    }
   ]
