@@ -26,3 +26,12 @@
 | dave-the-diver-screenshot-sushi-bar.jpg | https://store.steampowered.com/app/1868140 | https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/ss_783e1f6c2d4c358fb494d055c47c0e888922abd5.1920x1080.jpg · Steam 스토어 공식 스크린샷 (© MINTROCKET) |
 | slay-the-spire-screenshot-card-play.jpg | https://store.steampowered.com/app/646570 | https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/ss_01aa3e7759e457bfbf2422f31c325d7b3ba8a6eb.1920x1080.jpg · Steam 스토어 공식 스크린샷 (© Mega Crit) |
 | chart-100-people-5-signups.png | 직접 제작(원문 STEP 3 예시 기준 "100명 노출 · 신청 5명") | 자체 제작 점 그리드, 라이선스 문제 없음 |
+
+## 수치 출처 (그림 없이 슬라이드에 쓴 숫자)
+
+| 쪽 | 내용 | 출처 |
+| --- | --- | --- |
+| 불황에도 사람들은 놀았다 | 1999년 10월 전국 PC방 1만 곳 | 전자신문 1999-10-15 https://www.etnews.com/199910150126 |
+| 불황에도 사람들은 놀았다 | 1998년 PC방 3,000여 곳, 스타크래프트 1998.4, IMF가 기폭제 | 게임메카 2007-05-12 https://www.gamemeca.com/view.php?gid=36130 |
+| 불황에도 사람들은 놀았다 | 외환위기 속 벤처·온라인 게임 사업 모델 | 전자신문 2026-07-29 https://www.etnews.com/20260729000044 |
+| 불황에도 사람들은 놀았다 | 2008년 미국 게임 판매 213억 3천만 달러, 역대 최고(NPD) | AP·NBC News 2009-01-15 https://www.nbcnews.com/news/amp/wbna28682836 |
