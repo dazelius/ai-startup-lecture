@@ -130,6 +130,12 @@ const server = http.createServer(async (req, res) => {
     if (typeof pre.agent === 'string' && pre.agent) agent = pre.agent.slice(0, 40);
     const readBodyOnce = async () => pre;
     if (m === 'GET' && (p === '/' || p === '/index.html')) return send(res, 200, injectedApp(true), 'text/html; charset=utf-8');
+    if (m === 'GET' && p.startsWith('/fonts/')) { // 슬라이드 글꼴 (Pretendard, Noto Serif KR): 인터넷 없이도 같은 모양
+      const dir = path.join(ROOT, 'live/fonts'), f = path.resolve(dir, decodeURIComponent(p.slice(7)));
+      if (!f.startsWith(dir + path.sep) || !fs.existsSync(f)) return send(res, 404, { error: 'no font' });
+      res.writeHead(200, { 'content-type': f.endsWith('.css') ? 'text/css; charset=utf-8' : 'font/woff2', 'cache-control': 'public, max-age=86400', 'access-control-allow-origin': '*' });
+      return fs.createReadStream(f).pipe(res);
+    }
     if (m === 'GET' && p === '/events') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       const c = { res }; clients.add(c); req.on('close', () => { clients.delete(c); broadcast('presence', presence()); });

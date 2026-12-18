@@ -314,11 +314,106 @@
         el.classList.toggle('fx-slowzoom', !!x.slowZoom);
       }
       if (x.radius) { el.style.borderRadius = x.radius + 'px'; if (it.kind !== 'text') el.style.overflow = 'hidden'; }
-      if (x.shadow) el.style.boxShadow = '0 18px 40px rgba(0,0,0,.28)';
+      if (x.shadow === true) el.style.boxShadow = '0 18px 40px rgba(0,0,0,.28)';
       if (x.textShadow) el.style.textShadow = '0 2px 12px rgba(0,0,0,.55)';
     });
+    polishSlide(canvasEl, slide, list);
   }
   function canvasPairs() { const s = current(); return [...$('canvas').querySelectorAll(':scope > .item[data-id]')].map(el => [el, s.items.find(i => i.id === el.dataset.id)]).filter(p => p[1]); }
+
+
+  // =====================================================================
+  // 디자인 엔진: 글꼴·타이포 자동 보정 + 카드·그라디언트 글자·이미지 액자·질감
+  //   item.fx  += { weight:300~900, tracking:em, gradientText:[c1,c2], card:'glass|elevated|tint|outline|dark',
+  //                 shadow:'soft|deep|glow', opacity, rotate, mask:'bottom|right|left|edge', frame:'browser|phone|polaroid',
+  //                 gradient:[c1,c2,deg] (도형 채우기) }
+  //   slide.fx += { grain:true, glow:[색, x%, y%], vignette:true }
+  // =====================================================================
+  const fontLink = document.createElement('link'); fontLink.rel = 'stylesheet'; fontLink.href = '/fonts/fonts.css';
+  fontLink.onerror = () => { // 서버가 예전 버전이라 /fonts 가 없으면 공개 CDN 에서 같은 글꼴을 받는다
+    for (const href of ['https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css', 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap']) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.append(l); }
+  };
+  document.head.append(fontLink);
+  const SANS = '"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif';
+  const SERIF = '"Noto Serif KR","Pretendard",Georgia,serif';
+  const GRAIN = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>')}")`;
+  const polishCss = document.createElement('style');
+  polishCss.textContent = `
+    #canvas .item .text-content,#canvas .item.text-item,.thumb-item{word-break:keep-all;font-kerning:normal;font-feature-settings:"ss01","tnum" 0}
+    #canvas .fx-tex{position:absolute;inset:0;pointer-events:none;z-index:0}
+    .thumb-inner .fx-tex{position:absolute;inset:0;pointer-events:none}
+    #canvas .item.fx-card-glass,.thumb-item.fx-card-glass{background:rgba(255,255,255,.10)!important;backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.22)!important}
+    #canvas .item.fx-card-elevated,.thumb-item.fx-card-elevated{background:#fffefa!important;box-shadow:0 1px 2px rgba(48,59,52,.06),0 18px 44px -12px rgba(48,59,52,.22)!important;border:1px solid rgba(48,59,52,.06)!important}
+    #canvas .item.fx-card-tint,.thumb-item.fx-card-tint{background:#f6efe4!important;border:0!important}
+    #canvas .item.fx-card-outline,.thumb-item.fx-card-outline{background:transparent!important;border:1.5px solid rgba(48,59,52,.22)!important}
+    #canvas .item.fx-card-dark,.thumb-item.fx-card-dark{background:#22302a!important;border:0!important}
+    #canvas .item.fx-card-accent,.thumb-item.fx-card-accent{background:#b64e24!important;border:0!important}
+    #canvas .item.fx-frame-browser,.thumb-item.fx-frame-browser{background:#1b221e!important;padding-top:24px!important;border-radius:12px!important;overflow:hidden;box-shadow:0 24px 50px -16px rgba(0,0,0,.45)}
+    .fx-frame-browser::before{content:"";position:absolute;left:12px;top:8px;width:8px;height:8px;border-radius:50%;background:#e2725b;box-shadow:14px 0 #e8b54d,28px 0 #7fb069;z-index:2}
+    #canvas .item.fx-frame-browser img,.thumb-item.fx-frame-browser img{height:100%!important}
+    #canvas .item.fx-frame-phone,.thumb-item.fx-frame-phone{background:#111!important;padding:10px!important;border-radius:34px!important;overflow:hidden;box-shadow:0 24px 50px -14px rgba(0,0,0,.5)}
+    #canvas .item.fx-frame-phone img,.thumb-item.fx-frame-phone img{border-radius:24px;object-fit:cover!important}
+    .fx-frame-polaroid img{object-fit:cover!important}
+    #canvas .item.fx-frame-polaroid,.thumb-item.fx-frame-polaroid{background:#fff!important;padding:12px 12px 44px!important;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);transform:rotate(var(--rot,-2deg))}
+    .fx-gradtext,.fx-gradtext *{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}`;
+  document.head.append(polishCss);
+
+  function typeStyle(item, f) {
+    const s = item.size || 24, b = !!item.bold;
+    let w, ls, lh;
+    if (s >= 56) { w = b ? 760 : 560; ls = -0.035; lh = 1.16; }
+    else if (s >= 40) { w = b ? 740 : 520; ls = -0.03; lh = 1.2; }
+    else if (s >= 28) { w = b ? 720 : 480; ls = -0.022; lh = 1.3; }
+    else if (s >= 20) { w = b ? 650 : 420; ls = -0.012; lh = 1.48; }
+    else { w = b ? 650 : 450; ls = 0; lh = 1.45; }
+    if (item.font === 'serif') { w = 700; ls = Math.min(ls, -0.02); }
+    if (f?.weight) w = f.weight;
+    if (Number.isFinite(f?.tracking)) ls = f.tracking;
+    return { fontFamily: item.font === 'serif' ? SERIF : SANS, fontWeight: String(w), letterSpacing: ls + 'em', lineHeight: String(lh), textWrap: s >= 28 ? 'balance' : 'pretty' };
+  }
+  function polishSlide(canvasEl, slide, list) {
+    const f = sfx(slide);
+    canvasEl.querySelector(':scope > .fx-tex')?.remove();
+    if (f.grain || f.glow || f.vignette) {
+      const t = document.createElement('div'); t.className = 'fx-tex'; const layers = [];
+      if (f.vignette) layers.push('radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.38) 100%)');
+      if (f.glow) { const [c, gx, gy] = Array.isArray(f.glow) ? f.glow : ['#b64e24', 78, 22]; layers.push(`radial-gradient(circle at ${gx ?? 78}% ${gy ?? 22}%, ${c}66 0, ${c}22 22%, transparent 48%)`); }
+      if (f.grain) layers.push(GRAIN);
+      t.style.background = layers.join(','); if (f.grain) t.style.backgroundSize = layers.slice(0, -1).map(() => 'auto').concat('220px 220px').join(',');
+      t.style.mixBlendMode = 'normal'; t.style.opacity = f.grain && !f.glow && !f.vignette ? '.5' : '1';
+      const bg = canvasEl.querySelector(':scope > .fx-bg'); bg ? bg.after(t) : canvasEl.prepend(t);
+    }
+    list.forEach(([el, it]) => {
+      const x = it.fx || {};
+      if (it.kind === 'text') {
+        const st = typeStyle(it, x), tc = el.querySelector('.text-content') || el;
+        for (const t of new Set([el, tc])) Object.assign(t.style, st);
+        // 강조 run(굵게)도 같은 굵기 체계로
+        tc.querySelectorAll('b,strong,[style*="font-weight: 700"],[style*="font-weight:700"]').forEach(r => { r.style.fontWeight = String(Math.min(900, Number(st.fontWeight) + 80)); });
+        if (x.gradientText) { tc.classList.add('fx-gradtext'); tc.style.backgroundImage = `linear-gradient(${x.gradientText[2] ?? 100}deg, ${x.gradientText[0]}, ${x.gradientText[1]})`; }
+      }
+      if (x.card) { el.classList.add('fx-card-' + x.card); el.style.borderRadius = (x.radius || 20) + 'px'; if (it.kind === 'text' && !Number.isFinite(it.pad)) { (el.querySelector('.text-content') || el).style.padding = '18px 24px'; } }
+      if (x.frame && it.kind === 'image') { el.classList.add('fx-frame-' + x.frame); if (x.rotate) el.style.setProperty('--rot', x.rotate + 'deg'); }
+      if (x.shadow === 'soft') el.style.boxShadow = '0 14px 34px -14px rgba(48,59,52,.35)';
+      if (x.shadow === 'deep') el.style.boxShadow = '0 30px 60px -18px rgba(0,0,0,.55)';
+      if (x.shadow === 'glow') el.style.filter = 'drop-shadow(0 0 22px rgba(182,78,36,.55))';
+      if (Number.isFinite(x.opacity)) el.style.opacity = x.opacity;
+      if (x.rotate && !x.frame) el.style.transform = `rotate(${x.rotate}deg)`;
+      if (x.mask) {
+        const m = { bottom: 'linear-gradient(to bottom, #000 55%, transparent)', right: 'linear-gradient(to right, #000 55%, transparent)', left: 'linear-gradient(to left, #000 55%, transparent)', edge: 'radial-gradient(ellipse at center, #000 50%, transparent 78%)' }[x.mask];
+        if (m) { el.style.webkitMaskImage = m; el.style.maskImage = m; }
+      }
+      if (it.kind === 'shape' && Array.isArray(x.gradient)) {
+        const svg = el.querySelector('svg'); const shp = svg?.querySelector('rect,ellipse,polygon,path');
+        if (svg && shp) {
+          const gid = 'g' + it.id.replace(/[^a-z0-9]/gi, '').slice(0, 12) + (canvasEl.id || 't');
+          const a = ((x.gradient[2] ?? 135) - 90) * Math.PI / 180, cx = Math.cos(a) / 2, cy = Math.sin(a) / 2;
+          svg.insertAdjacentHTML('afterbegin', `<defs><linearGradient id="${gid}" x1="${.5 - cx}" y1="${.5 - cy}" x2="${.5 + cx}" y2="${.5 + cy}"><stop offset="0" stop-color="${x.gradient[0]}"/><stop offset="1" stop-color="${x.gradient[1]}"/></linearGradient></defs>`);
+          shp.setAttribute('fill', `url(#${gid})`);
+        }
+      }
+    });
+  }
 
   // ---- 빌드 상태 ----
   let step = 0, stepSlide = null;
@@ -440,6 +535,7 @@
     const g = sfx(s).gradient;
     const grads = [['없음', null], ['밤', ['#22302a', '#0f1512', 160]], ['노을', ['#b64e24', '#f2b16b', 135]], ['종이', ['#fffefa', '#efe6d6', 180]], ['바다', ['#16324f', '#3d7ea6', 135]]];
     fp.append(row(...grads.map(([n, v]) => btn(n, JSON.stringify(g || null) === JSON.stringify(v), () => setSlide(f => { if (v) f.gradient = v; else delete f.gradient; })))));
+    fp.append(row(btn('필름 질감', !!sfx(s).grain, () => setSlide(f => { if (f.grain) delete f.grain; else f.grain = true; })), btn('주황 빛', !!sfx(s).glow, () => setSlide(f => { if (f.glow) delete f.glow; else f.glow = ['#b64e24', 80, 20]; })), btn('비네트', !!sfx(s).vignette, () => setSlide(f => { if (f.vignette) delete f.vignette; else f.vignette = true; }))));
     if (sfx(s).bgAsset || sfx(s).gradient) fp.append(row(document.createTextNode('어둡게'), ...[0, .3, .5, .7].map(v => btn(v ? Math.round(v * 100) + '%' : '0', (sfx(s).overlay || 0) === v, () => setSlide(f => { if (v) f.overlay = v; else delete f.overlay; })))));
     if (sfx(s).bgAsset) fp.append(row(btn('배경 이미지 빼기', false, () => setSlide(f => { delete f.bgAsset; }))));
     if (!it) { fp.append(h('요소를 고르면 등장 효과를 정할 수 있어요')); return; }
@@ -455,6 +551,17 @@
     } else {
       fp.append(row(btn('둥글게', !!fxv.radius, () => setItem(f => { if (f.radius) delete f.radius; else f.radius = 16; })), btn('그림자', !!(fxv.shadow || fxv.textShadow), () => setItem(f => { if (it.kind === 'text') { if (f.textShadow) delete f.textShadow; else f.textShadow = true; } else { if (f.shadow) delete f.shadow; else f.shadow = true; } }))));
     }
+    fp.append(h('스타일'));
+    if (it.kind === 'text' || it.kind === 'markdown') {
+      fp.append(row(...[['카드 없음', ''], ['떠 있는 카드', 'elevated'], ['베이지', 'tint'], ['테두리', 'outline'], ['어두운', 'dark'], ['주황', 'accent'], ['유리', 'glass']].map(([n, v]) => btn(n, (fxv.card || '') === v, () => setItem(f => { if (v) f.card = v; else delete f.card; })))));
+      if (it.kind === 'text') fp.append(row(btn('그라디언트 글자', !!fxv.gradientText, () => setItem(f => { if (f.gradientText) delete f.gradientText; else f.gradientText = ['#b64e24', '#e8a15a', 100]; })), btn('더 굵게', fxv.weight === 900, () => setItem(f => { if (f.weight === 900) delete f.weight; else f.weight = 900; })), btn('가늘게', fxv.weight === 300, () => setItem(f => { if (f.weight === 300) delete f.weight; else f.weight = 300; }))));
+    }
+    if (it.kind === 'image') {
+      fp.append(row(...[['액자 없음', ''], ['브라우저', 'browser'], ['휴대폰', 'phone'], ['폴라로이드', 'polaroid']].map(([n, v]) => btn(n, (fxv.frame || '') === v, () => setItem(f => { if (v) f.frame = v; else delete f.frame; })))));
+      fp.append(row(...[['가장자리 그대로', ''], ['아래로 흐리게', 'bottom'], ['오른쪽 흐리게', 'right'], ['둥글게 번짐', 'edge']].map(([n, v]) => btn(n, (fxv.mask || '') === v, () => setItem(f => { if (v) f.mask = v; else delete f.mask; })))));
+    }
+    if (it.kind === 'shape') fp.append(row(...[['단색', null], ['주황 그라디언트', ['#b64e24', '#e8a15a', 135]], ['숲 그라디언트', ['#22302a', '#4b6354', 135]], ['종이 그라디언트', ['#fffefa', '#efe6d6', 180]]].map(([n, v]) => btn(n, JSON.stringify(fxv.gradient || null) === JSON.stringify(v), () => setItem(f => { if (v) f.gradient = v; else delete f.gradient; })))));
+    fp.append(row(...[['그림자 없음', ''], ['은은하게', 'soft'], ['깊게', 'deep'], ['빛나게', 'glow']].map(([n, v]) => btn(n, (typeof fxv.shadow === 'string' ? fxv.shadow : '') === v, () => setItem(f => { if (v) f.shadow = v; else delete f.shadow; })))));
     fp.append(row(btn(fxv.key ? `매직 무브 이름: ${fxv.key}` : '매직 무브 이름 붙이기', !!fxv.key, () => setItem(f => { const k = prompt('앞뒤 페이지에서 같은 이름을 붙인 요소가 부드럽게 이어져요. (비우면 해제)', f.key || ''); if (k) f.key = k.slice(0, 40); else delete f.key; }))));
   }
   setInterval(drawPanel, 400);
