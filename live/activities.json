@@ -1,0 +1,85 @@
+{
+  "01efe836-0e4e-4110-a764-19d43459e1eb": {
+    "qr": false
+  },
+  "297f2522-5529-4119-bf57-f39a15cc08ca": {
+    "auto": true
+  },
+  "14192acb-0fd9-4f90-92f3-ae2a19eb4818": {
+    "qr": true,
+    "large": true
+  },
+  "73e4a3ae-06b5-46d8-b0b6-1c3a23b945ab": {
+    "auto": true
+  },
+  "7e3f84c6-43fe-486f-b1c4-9333af79877b": {
+    "auto": true
+  },
+  "11211461-1bc1-42f8-a30d-bc196ec5447a": {
+    "auto": true
+  },
+  "e7fa7d88-3f04-4de6-a826-b336869c0511": {
+    "auto": true
+  },
+  "8ef4be48-f847-4e24-ad1b-e2e582349f35": {},
+  "75bd0933-4d3c-4164-823c-0399a061fc6d": {
+    "auto": true
+  },
+  "8fabbfa8-cf3a-4588-b886-42df6fc9cb64": {},
+  "1d181836-0882-4008-8645-85f49e724051": {},
+  "40f96fea-7d53-4d25-abdf-035d32b7b387": {},
+  "c5cf464d-4866-4ba1-aae5-65912fb92dcf": {
+    "auto": true
+  },
+  "6c41fe47-2ff0-4e9c-a9d5-ea9cda86b96d": {
+    "auto": true
+  },
+  "d4d4716c-4836-49eb-b713-9ff68fca922d": {},
+  "3cd52a56-7537-45dd-8425-11b5e23c89ae": {},
+  "414e8ee6-55e8-4d63-ba8c-0c531c33bd9b": {},
+  "31c1e876-17e5-476c-9e32-e21dce484c68": {
+    "auto": true
+  },
+  "8aa9dd3a-dc34-4f12-8bec-28dab46ff095": {},
+  "1c2ae9a7-0d3b-46f2-8479-9916e16b8817": {
+    "q": "시간 가는 줄 모르고 해 본 일은 무엇인가요?",
+    "text": true,
+    "options": []
+  },
+  "e220fc11-72c0-47e0-9452-2a44435f50f3": {
+    "auto": true
+  },
+  "de5614c5-b0ff-4871-8d1a-d342b186e0ff": {
+    "text": true,
+    "topic": "career",
+    "q": "여러분은 어떤 일을 하고 싶으신가요?",
+    "options": []
+  },
+  "87a8f48f-e6dc-4cc7-8ff5-95db0a26fe2e": {
+    "auto": true
+  },
+  "fbff36ad-ec1e-43e2-8cd7-6fbea791d852": {
+    "auto": true
+  },
+  "8270bd59-bbbb-4e30-8390-b44fa855b30d": {
+    "auto": true
+  },
+  "fd6f655d-19b0-40d4-82dc-679375a750d6": {
+    "text": true,
+    "topic": "job",
+    "q": "어떤 일들이 살아남을까요?",
+    "options": []
+  },
+  "44c79f5b-c269-44fc-9a52-07b42d39b244": {
+    "auto": true
+  },
+  "038890ec-e621-4591-8018-6ed1230b42ee": {
+    "q": "시제품을 보여준 뒤 가장 반가운 반응은?",
+    "options": [
+      "재밌어 보인다",
+      "친구에게 보낸다",
+      "다시 하러 온다",
+      "가격을 묻는다"
+    ]
+  }
+}

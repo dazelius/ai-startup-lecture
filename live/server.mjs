@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : def; };
-const PORT = Number(arg('port', process.env.LIVE_PORT || 4777));
+const PORT = Number(arg('port', process.env.LIVE_PORT || 4788));
 const HOST = arg('host', '127.0.0.1');
 const DATA = path.resolve(ROOT, arg('data', 'deck/AI시대-선택받는-창업아이디어.memo.json'));
 const APP = path.resolve(ROOT, arg('app', 'tools/슬라이드-메모장.html'));
@@ -110,7 +110,7 @@ function injectedApp(live) {
     // 메모장 스크립트는 하나의 즉시 실행 함수 안에 있으므로, 그 함수가 닫히기 직전에 넣어야 deck·render 등에 닿는다.
     const end = app.lastIndexOf('\n})();\n</script>');
     if (end < 0) throw new Error('메모장 HTML 구조가 달라 실시간 스크립트를 넣지 못했습니다');
-    app = app.slice(0, end) + '\n' + fs.readFileSync(CLIENT_PATH, 'utf8') + app.slice(end);
+    app = app.slice(0, end) + String.fromCharCode(10) + fs.readFileSync(CLIENT_PATH, 'utf8') + String.fromCharCode(10) + fs.readFileSync(path.join(ROOT,'live/arcade.js'),'utf8') + String.fromCharCode(10) + fs.readFileSync(path.join(ROOT,'live/stage.js'),'utf8') + app.slice(end);
   }
   return app;
 }
@@ -120,9 +120,12 @@ const standaloneHTML = () => injectedApp(false);
 function send(res, status, body, type = 'application/json; charset=utf-8') { res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' }); res.end(typeof body === 'string' ? body : JSON.stringify(body, null, 1)); }
 async function readBody(req) { let b = ''; for await (const c of req) { b += c; if (b.length > 600 * 1024 * 1024) throw new Error('본문이 너무 큽니다'); } try { return b ? JSON.parse(b) : {}; } catch { const e = new Error('JSON 본문을 읽지 못했습니다'); e.status = 400; throw e; } }
 
+import {room} from "./room.mjs"
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname, m = req.method;
+  if (!["127.0.0.1:4788","localhost:4788"].includes(req.headers.host)) return send(res,403,"");
+  if(p.startsWith("/room/")) return room(req,res);
   let agent = url.searchParams.get('agent') || 'anonymous';
   try { if (req.headers['x-agent']) agent = decodeURIComponent(req.headers['x-agent']); } catch {}
   try {

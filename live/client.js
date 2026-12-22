@@ -569,3 +569,27 @@
   window.__live = { get deck() { return deck; }, edit(fn) { fn(deck); changed(); }, base, get step() { return step; }, present: on => presentation(on), next: () => pageStep(1), prev: () => pageStep(-1) }; // 디버그·테스트용
   start();
 })();
+
+;(()=>{
+ // Page controls are installed by stage.js
+ const lib=document.createElement('script');lib.src='/room/canvas';document.head.append(lib)
+ let last='',busy=false
+ setInterval(async()=>{
+ if(busy||!window.html2canvas)return
+ const s=presenting?current():null
+ const key=s?s.id+'-'+window.__live.step:''
+ if(last===key)return
+ busy=true
+ try{
+ let blob=null
+ if(s){
+ await new Promise(r=>setTimeout(r,550))
+ if(!presenting||current()!==s)return
+ const shot=await window.html2canvas(document.getElementById('canvas'),{scale:1,width:960,height:540,logging:false,ignoreElements:e=>e.tagName==='IFRAME'||e.tagName==='VIDEO',onclone:d=>{d.getElementById('canvas').style.transform='none'}})
+ blob=await new Promise(r=>shot.toBlob(r,'image/jpeg',.83))
+ }
+ const response=await fetch('/room/frame?slide='+encodeURIComponent(s?.id||'')+'&page='+(s?deck.slides.indexOf(s)+1:0),{method:'POST',headers:{'x-live':'1'},body:blob})
+ if(response.ok)last=key
+ }finally{busy=false}
+ },400)
+})()

@@ -1,2 +1,10 @@
 live/history.jsonl
 live/server.log
+
+# Local presentation sessions
+/join.svg
+/tunnel.log
+/cloudflared
+/previous-live.json
+/previous-session.json
+.DS_Store

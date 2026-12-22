@@ -1,0 +1,213 @@
+<!doctype html><html lang="ko"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>슬라이드룸</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#172e28;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#103e35;color:white}nav,main{margin:auto;max-width:560px;padding:16px;display:grid;gap:16px}.host main,.host nav{max-width:1080px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{padding-block:19px}b{font-size:19px;letter-spacing:-.6px}small,label{font-weight:700;font-size:13px;color:#55706a}nav small{color:#cbff86}section,details{background:white;border:1px solid #dde3dc;border-radius:21px;padding:21px;margin-bottom:15px}h2{font-size:clamp(22px,3vw,30px);letter-spacing:-1px;line-height:1.32;margin:12px 0 22px}p{margin:9px 0}button,a,input,textarea,select{font:inherit;border-radius:12px;padding:12px;border:1px solid #d5ded8;color:inherit;background:white;min-width:0}input,textarea,select{width:100%;margin:6px 0 12px}button,a,summary{font-weight:700;cursor:pointer;text-decoration:none}button:active{transform:scale(.98)}button:disabled{cursor:default}button.primary,a{background:#164f41;color:white;border:none}#opts button{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;gap:8px;text-align:left;width:100%;margin:9px 0;min-height:55px;align-items:center}#opts i{position:absolute;inset:0 auto 0 0;background:#dcf3de;z-index:-1}#opts .chosen{border:2px solid #16795d;background:#eefbf4}#opts strong{white-space:nowrap}#qr{text-align:center}#qr img{width:100%;max-width:280px;cursor:zoom-in}#qr img:fullscreen{background:white;object-fit:contain}#react button{flex:1;padding:9px 0;font-size:23px}#react span{display:block;font-size:13px}#feature{background:#d2fc97;font-size:21px;font-weight:bold}#inbox p{border-top:1px solid #eee;padding-top:12px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#182f29;color:white;border-radius:24px;padding:12px 18px;white-space:nowrap}#frame{width:100%;border-radius:12px}#count{background:#eaf5eb;border-radius:18px;padding:5px 12px;font-size:14px}.host .student,body:not(.host) .teacher,[hidden]{display:none!important}@media(min-width:760px){.host main{grid-template-columns:340px 1fr;padding-top:32px;gap:24px}}
+
+.phone{background:#f5f6f2;--green:#164e40}
+.phone header{background:transparent;color:var(--green)}
+.phone nav{padding:14px 18px 10px}
+.phone nav b{font-size:16px}
+.phone nav small{color:#357767;font-size:12px}
+.phone main{padding:0 12px 126px;display:block}
+.phone section{background:none;border:none;padding:0;margin:0 0 14px;border-radius:0}
+.phone #welcome{padding:18vh 12px 0}
+.phone #slide{position:relative;overflow:hidden;border-radius:15px;aspect-ratio:16/9;background:#fffefa;box-shadow:0 2px 12px #12291b10;isolation:isolate;margin:0 0 16px}
+.phone #frame{position:absolute;inset:0;height:100%;object-fit:contain;border-radius:0}
+.phone #page{position:absolute;top:37%;width:100%;text-align:center}
+.phone #walker{position:absolute;bottom:3px;transform:translateX(-50%);transition:left .22s linear;text-align:center;font-size:clamp(21px,6vw,32px);line-height:1.15;pointer-events:none}
+.phone #pet{font-size:inherit;display:block;filter:drop-shadow(0 2px 2px #103e3530)}
+.phone #me{display:block;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;border-radius:12px;background:#143e35;color:white;padding:2px 5px}
+.phone #left,.phone #right{position:absolute;top:0;height:100%;width:50%;border:0;background:transparent;color:#285e4e70;font-size:17px;touch-action:manipulation;user-select:none;-webkit-touch-callout:none;padding:7px}
+.phone #left{left:0;text-align:left}.phone #right{right:0;text-align:right}
+.phone #slide button:active{background:#317c6412}
+.phone #ballot{padding:0 3px}
+.phone h2{font-size:19px;margin:7px 0 10px}
+.phone #opts button{padding:10px 14px;min-height:46px;font-size:15px;margin:7px 0}
+.phone #help{font-size:12px;color:#56766b}
+.phone #dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:3;background:#f5f6f2;padding:5px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid #dfe7df}
+.phone #react{margin:0 0 4px}
+.phone #react button{background:none;border:0;padding:3px;font-size:24px}
+.phone #react span{display:none}
+.phone #message{display:flex;background:white;border-radius:26px;border:1px solid #dfe4df;padding:4px;align-items:center}
+.phone #msg{border:0;background:none;padding:6px 12px;margin:0;resize:none;outline:none;line-height:24px;height:36px}
+.phone #message button{border-radius:24px;padding:0;width:38px;height:38px;flex:none;font-size:21px}
+.phone #feature{padding:12px 16px;border-radius:12px;background:#dbf4d1;font-size:16px}
+.phone #toast{z-index:5;bottom:130px;font-size:14px}
+@media(orientation:landscape) and (max-height:510px){.phone header{display:none}.phone main{padding-top:6px;padding-bottom:0;max-width:none;display:block}.phone #slide{max-height:94dvh;width:auto;margin:auto}.phone #dock{position:static;transform:none;margin:auto}.phone #ballot{max-width:540px;margin:10px auto}}
+</style><link rel="stylesheet" href="game.css?v=8"><script src="arcade.js"></script><script src="scene.js?v=6"></script>
+<header><nav><b>슬라이드룸</b><button class=student type=button id=ask hidden>익명 질문</button><small id=status>연결 중</small></nav></header>
+<main>
+<aside class=teacher>
+<section id=qr><b>휴대폰으로 참여하기</b><img src="qr" alt="참여 QR 코드" onclick="this.requestFullscreen()"><small>카메라로 QR 코드를 스캔하세요</small><p id=url></p><div class=row><a href="/" target=_blank>편집기 열기 ↗</a><button id=copy>주소 복사</button></div></section>
+<details open><summary>새 투표 · 퀴즈 만들기</summary><form id=create><input id=q placeholder="질문" required maxlength=140><label>한 줄에 보기 하나씩 · 2~6개<textarea rows=4 id=choices required placeholder="찬성&#10;반대"></textarea></label><select id=answer><option value="-1">일반 투표</option></select><button class=primary>새로 시작</button></form></details>
+</aside>
+<div>
+<section class=student id=welcome hidden><h2>어떤 이름으로 참여할까요?</h2><form id=join class=row><input id=nickname maxlength=14 placeholder="닉네임" required><button class=primary style="flex:none">입장</button></form></section>
+<div id=active hidden>
+<section id=slide hidden><small id=page></small><img id=frame hidden alt="현재 슬라이드"></section>
+<section id=feature hidden></section>
+<section id=ballot><div class=row><small id=mode></small><span id=count></span></div><h2 id=question></h2><div id=opts></div><progress id=participation aria-label="투표 참여 현황" max="1" value="0"></progress><p id=help></p><button class="teacher primary" id=close>마감하고 결과 공개</button></section>
+<div id=world class=student><canvas id=scenery></canvas><div id=feed role=log></div><div class=student id=walker><b id=pet></b><small id=me></small></div><button class=student id=left aria-label="왼쪽 이동">‹</button><button class=student id=right aria-label="오른쪽 이동">›</button></div><div id=dock><section class=teacher><b>실시간 반응</b></section><div id=react class=row></div>
+<form class=student id=message><span id=publicLabel>전체</span><textarea required maxlength=70 rows=1 id=msg aria-label="전체 채팅" placeholder="모두에게 채팅 보내기"></textarea><button class=primary aria-label="전체 채팅 전송">전송</button></form></div>
+<section class=teacher><b>전체 채팅</b><div id=publicLog></div></section><section class=teacher><div class=row><b>익명 메시지</b><button id=hide>공개 해제</button><button id=clear>기록 비우기</button></div><div id=inbox></div></section>
+</div></div></main><dialog id=privateDialog><form id=privateForm><b>강사에게 익명 질문</b><p>전체 채팅에는 올라가지 않아요. 강사가 선택하면 화면에 공개될 수 있어요.</p><textarea id=privateText required maxlength=200 rows=4 placeholder="질문을 입력하세요"></textarea><div class=row><button type=button id=cancelAsk>취소</button><button class=primary>강사에게 보내기</button></div></form></dialog><div id=toast hidden role=status></div>
+<script>
+const host=HOST_FLAG,$=x=>document.getElementById(x),put=(x,t)=>$(x).textContent=t
+if(host)document.body.className='host'
+else {document.body.className='phone';$('qr').hidden=true}
+if(!host){
+ $('slide').append($('world'))
+ $('active').insertBefore($('feed'),$('dock'))
+
+}
+const drawWorld=host?null:setupWorld()
+if(!host)$('welcome').prepend(SRArcade.sprite('🐥'))
+$('ask').onclick=()=>$('privateDialog').showModal()
+$('cancelAsk').onclick=()=>$('privateDialog').close()
+$('privateForm').onsubmit=async e=>{
+ e.preventDefault()
+ const input=$('privateText')
+ if(!input.value.trim())return
+ if(await act('message',input.value)){input.value='';$('privateDialog').close();toast('강사에게 익명으로 보냈어요')}
+}
+const id=localStorage.heroId||=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+let s,timer,version=-1,lastInbox,ballotKey
+function toast(t){put('toast',t);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2300)}
+async function act(action,value){
+ try{const r=await fetch('action',{method:'POST',headers:{'x-live':'1'},body:JSON.stringify({action,value,id,round:s?.p.id})});if(!r.ok)throw Error(await r.text());return true}catch(e){toast(e.message);return false}
+}
+for(let i=1;i<=6;i++)$('answer').add(new Option('퀴즈 · 정답 '+i+'번',i-1))
+$('create').onsubmit=async e=>{e.preventDefault();if(s.total&&!confirm('현재 투표 집계를 초기화하고 새로 시작할까요?'))return;await act('start',{q:$('q').value,options:$('choices').value.split('\n'),answer:+$('answer').value})}
+$('join').onsubmit=e=>{e.preventDefault();act('join',$('nickname').value)}
+$('message').onsubmit=async e=>{
+ e.preventDefault()
+ const input=$('msg'),send=e.target.querySelector('button'),value=input.value.trim()
+ if(!value||send.disabled)return
+ send.disabled=true;send.textContent='…'
+ try{
+ if(await act('chat',value)){
+ if(input.value.trim()===value)input.value=''
+ toast('전체 채팅에 보냈어요')
+ if(remote)refreshChat()
+ }
+ }finally{send.disabled=false;send.textContent='전송'}
+}
+$('close').onclick=()=>act('close')
+$('hide').onclick=()=>act('show','')
+$('clear').onclick=()=>confirm('메시지와 반응을 모두 지울까요?')&&act('clear')
+$('copy').onclick=async()=>{await navigator.clipboard.writeText(s.url);toast('주소를 복사했어요')}
+function button(parent,text,fn){
+ const b=document.createElement('button');b.textContent=text;b.onclick=fn;$(parent).append(b);return b
+}
+$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('message').requestSubmit()}}
+const reactions=['👏','😂','💡','❤️','❓'].map((v,i)=>{let b=button('react',v,async()=>{if(await act('react',i)){const f=document.createElement('span');f.textContent=v;f.style.cssText='position:fixed;bottom:100px;left:'+b.getBoundingClientRect().left+'px;z-index:9;font-size:34px;pointer-events:none';document.body.append(f);f.animate([{transform:'translate(12px,0)'},{transform:'translate(24px,-170px)',opacity:0}],850).onfinish=()=>f.remove()}});b.disabled=host;let span=document.createElement('span');b.append(span);return span})
+for(const [name,dir] of [['left',-1],['right',1]]){
+ const b=$(name)
+ let hold,pending=false
+ const move=async()=>{if(pending||!s?.name)return;pending=true;const x=Math.min(96,Math.max(4,(s.x??50)+dir*5));$('walker').style.left=x+'%';if(await act('move',dir))s.x=x;pending=false}
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);clearInterval(hold);move();hold=setInterval(move,225)}
+ b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>clearInterval(hold)
+ b.onclick=e=>{if(!e.detail)move()}
+ b.oncontextmenu=e=>e.preventDefault()
+}
+const remote=!host&&location.protocol==='https:'
+const stream=remote?{}:new EventSource('events?id='+id)
+let refreshChat=()=>{}
+if(remote){
+ let timeout,busy=false,again=false
+ refreshChat=()=>{clearTimeout(timeout);if(busy)again=true;else poll()}
+ let prev=''
+ async function poll(){
+ busy=true
+ try{
+ const r=await fetch('poll?id='+id,{cache:'no-store',signal:AbortSignal.timeout(7000)})
+ if(!r.ok)throw Error()
+ const data=await r.text()
+ if(data!==prev){stream.onmessage({data});prev=data}
+ }catch{prev='';stream.onerror()}
+ busy=false;timeout=setTimeout(poll,again?0:document.hidden?5000:850);again=false
+ }
+ setTimeout(poll,0)
+}
+stream.onerror=()=>put('status','재연결 중…')
+stream.onmessage=e=>{
+ s=JSON.parse(e.data)
+ const {p,mine,counts,total}=s
+ put('status',(s.bots?'연습 · 봇 '+s.bots+'명　':'● LIVE　')+s.online+'명 접속')
+ $('welcome').hidden=host||!!s.name;$('active').hidden=!host&&!s.name
+ $('ask').hidden=host||!s.name
+ if(host){
+ put('url',s.url)
+ const list=$('publicLog')
+ if(list.dataset.last!==String(s.chat?.at(-1)?.seq)){
+ list.dataset.last=String(s.chat?.at(-1)?.seq)
+ list.textContent=s.chat?.length?'':'아직 전체 채팅이 없습니다.'
+ for(const a of [...(s.chat||[])].reverse()){const row=document.createElement('p');row.textContent=a.name+' · '+a.text;list.append(row)}
+ }
+ }
+ put('me',s.name||'')
+ $('slide').hidden=host&&!s.page
+ $('frame').hidden=!s.page
+ $('page').hidden=!host&&!!s.page
+ if(!s.page)put('page','발표를 기다리고 있어요')
+ if(s.page&&version!==s.version){version=s.version;$('frame').src='frame?v='+version;put('page','발표 중 · '+s.page+'쪽')}
+ $('feature').hidden=!s.featured;put('feature',s.featured)
+ if(!host&&p.open&&p.q&&$('ballot').dataset.round!==String(p.id)){
+ $('ballot').dataset.round=String(p.id)
+ if(s.name)toast(p.text?'한 문장으로 답할 수 있어요':'투표가 열렸어요 · 하나를 선택하세요')
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('ballot').animate([{transform:'translateY(8px)',opacity:.45},{transform:'none',opacity:1}],300)
+ }
+ $('ballot').classList.toggle('accepting',p.open&&mine===undefined)
+ $('ballot').hidden=!p.q
+ $('participation').hidden=!p.open
+ $('participation').max=Math.max(1,s.eligible??(s.online+s.bots),total)
+ $('participation').value=total
+ document.body.classList.toggle('voting',!!p.q)
+ document.body.classList.toggle('onAir',!!s.page)
+ 
+ drawWorld?.(s);$('walker').classList.toggle('nearLeft',s.x<18);$('walker').classList.toggle('nearRight',s.x>82);$('walker').style.left=Math.max(6,Math.min(94,s.x??50))+'%'
+ $('create').closest('details').hidden=!!s.active
+ if(p.text){
+ const key=JSON.stringify([p.id,p.open,mine])
+ put('count',total+'명 참여')
+ put('mode',p.open?(mine?'✓ 제출 완료':'한 문장'):'응답 결과')
+ put('question',p.q)
+ $('help').hidden=true;$('close').hidden=!p.open
+ if(ballotKey!==key){
+ ballotKey=key;put('opts','')
+ const list=$('opts')
+ if(p.open&&!host){
+ const form=document.createElement('form'),a=document.createElement('input'),b=document.createElement('button')
+ form.style.cssText='display:flex;gap:5px;width:100%'
+ a.id='sentence';a.maxLength=p.topic?24:80;a.required=true;a.placeholder=p.topic==='job'?'직업 하나':p.topic==='career'?'짧게 한 줄로':'한 문장으로 답해주세요';a.value=mine||''
+ a.style.cssText='font-size:16px;min-width:0;flex:1;background:white;color:#152635;margin:0;padding:9px'
+ b.textContent=mine?'수정':'제출';b.style.cssText='width:auto;flex:none;margin:0'
+ form.append(a,b);list.append(form)
+ const hint=document.createElement('small');hint.style.color='inherit';hint.textContent='답변 일부가 화면에 표시될 수 있어요. 개인정보는 빼 주세요.';list.append(hint)
+ form.onsubmit=async e=>{e.preventDefault();if(!a.value.trim()||s.p.id!==p.id)return;b.disabled=true;if(await act('sentence',a.value.trim())){a.blur();toast('답변을 저장했어요');if(remote)refreshChat()}b.disabled=false}
+ }else if(!p.open){
+ for(const [label,num] of s.groups||[]){const chip=document.createElement('span');chip.style.cssText='display:inline-block;padding:5px 10px;margin:3px;background:#21574d;color:white;border-radius:24px';chip.textContent=label+' '+num;list.append(chip)}
+ list.style.display='block'
+ if(!total)list.textContent='아직 응답이 없습니다.'
+ }
+ }
+ }else{
+ $('opts').style.display=''
+ const nextKey=JSON.stringify([p,mine,counts,total]);if(nextKey!==ballotKey){ballotKey=nextKey
+ put('mode',!host&&p.open?(mine===undefined?'● 투표 중':'✓ 참여 완료'):(s.answer===-1?'투표':s.answer>=0&&s.answer!==null?'퀴즈':'실시간 참여')+(p.open?' 진행 중':' 결과'))
+ put('count',total+'명 참여');put('question',p.q);put('opts','')
+ p.options.forEach((x,i)=>{
+ const b=button('opts',(mine===i?'✓ ':'')+(i+1)+'. '+x,async()=>{if(await act('vote',i)&&remote)refreshChat()})
+ b.disabled=host||!p.open;if(mine===i)b.className='chosen'
+ if(counts){let bar=document.createElement('i'),v=document.createElement('strong');let percent=Math.round(counts[i]*100/(total||1));bar.style.width=percent+'%';v.textContent=counts[i]+'표 · '+percent+'%';b.append(bar,v)}
+ })
+ $('help').hidden=!host&&(p.open||s.answer<0)
+ $('close').hidden=!p.open
+ put('help',p.open?(host?'마감하면 학생에게 집계와 정답이 공개됩니다.':mine===undefined?'하나를 골라 주세요.':'참여 완료 · 마감 전까지 변경할 수 있어요.'):(s.answer>=0?('정답은 '+(s.answer+1)+'번'+(mine===s.answer?' 🎉 정답이에요!':'')):'투표가 끝났어요.'))
+ }
+ }
+ reactions.forEach((x,i)=>x.textContent=s.reactions[i])
+ if(host&&lastInbox!==JSON.stringify(s.messages)){lastInbox=JSON.stringify(s.messages);put('inbox',s.messages.length?'':'아직 도착한 메시지가 없습니다.')
+ for(const m of s.messages){const el=document.createElement('p');el.textContent=m.text;$('inbox').append(el);button('inbox','모두에게 공개',()=>act('show',m.key))}}
+}
+</script></html>
