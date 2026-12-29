@@ -481,7 +481,7 @@
     if (presenting && delta > 0 && step < maxBuild(s)) { step++; applyBuild(true); return; }
     if (presenting && delta < 0 && step > 0) { step--; applyBuild(false); return; }
     if (!presenting) return origPageStep(delta);
-    const i = deck.slides.indexOf(s), next = deck.slides[i + delta]; if (!next) return;
+    const next = adjacentPage(s,delta); if (!next) return;
     const tr = sfx(next).transition || (delta > 0 ? 'fade' : 'none');
     const before = tr === 'magic' ? snapshotRects() : null;
     fxEnteringBack = delta < 0;

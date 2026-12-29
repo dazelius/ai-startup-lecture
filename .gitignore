@@ -8,3 +8,6 @@ live/server.log
 /previous-live.json
 /previous-session.json
 .DS_Store
+
+/.room-code
+/.responses/

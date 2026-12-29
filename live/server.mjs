@@ -110,7 +110,7 @@ function injectedApp(live) {
     // 메모장 스크립트는 하나의 즉시 실행 함수 안에 있으므로, 그 함수가 닫히기 직전에 넣어야 deck·render 등에 닿는다.
     const end = app.lastIndexOf('\n})();\n</script>');
     if (end < 0) throw new Error('메모장 HTML 구조가 달라 실시간 스크립트를 넣지 못했습니다');
-    app = app.slice(0, end) + String.fromCharCode(10) + fs.readFileSync(CLIENT_PATH, 'utf8') + String.fromCharCode(10) + fs.readFileSync(path.join(ROOT,'live/arcade.js'),'utf8') + String.fromCharCode(10) + fs.readFileSync(path.join(ROOT,'live/stage.js'),'utf8') + app.slice(end);
+    app = app.slice(0, end) + String.fromCharCode(10) + fs.readFileSync(CLIENT_PATH, 'utf8') + String.fromCharCode(10) + fs.readFileSync(path.join(ROOT,'live/arcade.js'),'utf8') + String.fromCharCode(10) + fs.readFileSync(path.join(ROOT,'live/gold.js'),'utf8') + String.fromCharCode(10) + fs.readFileSync(path.join(ROOT,'live/stage.js'),'utf8') + app.slice(end);
   }
   return app;
 }
@@ -125,7 +125,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname, m = req.method;
   if (!["127.0.0.1:4788","localhost:4788"].includes(req.headers.host)) return send(res,403,"");
-  if(p.startsWith("/room/")) return room(req,res);
+  if(p.startsWith("/room/")) return room(req,res,true,id=>state.document.slides.findIndex(s=>s.id===id)+1);
   let agent = url.searchParams.get('agent') || 'anonymous';
   try { if (req.headers['x-agent']) agent = decodeURIComponent(req.headers['x-agent']); } catch {}
   try {

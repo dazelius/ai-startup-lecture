@@ -34,7 +34,17 @@ header{background:#103e35;color:white}nav,main{margin:auto;max-width:560px;paddi
 .phone #feature{padding:12px 16px;border-radius:12px;background:#dbf4d1;font-size:16px}
 .phone #toast{z-index:5;bottom:130px;font-size:14px}
 @media(orientation:landscape) and (max-height:510px){.phone header{display:none}.phone main{padding-top:6px;padding-bottom:0;max-width:none;display:block}.phone #slide{max-height:94dvh;width:auto;margin:auto}.phone #dock{position:static;transform:none;margin:auto}.phone #ballot{max-width:540px;margin:10px auto}}
-</style><link rel="stylesheet" href="game.css?v=8"><script src="arcade.js"></script><script src="scene.js?v=6"></script>
+</style><link rel="stylesheet" href="game.css?v=8">
+<style>
+body.qaLive #active,#qaPhone[hidden]{display:none!important}
+body.phone #qaPhone{margin:18px auto;width:92%;max-width:540px;padding:24px 19px;background:#fffefa;color:#10233d;text-align:left;border-radius:16px;box-sizing:border-box}
+#qaPhone small,#qaPhone output{color:#146354}
+#qaPhone h2{font:700 25px/1.3 system-ui;margin:20px 0}
+#qaPhone textarea{background:#f1f4f4;color:#152739;font:18px/1.5 system-ui;border:1px solid #ccd6d6;width:100%;padding:13px;border-radius:10px}
+#qaPhone p{font:14px/1.6 system-ui;color:#4f6070}
+#qaPhone button{background:#126354;color:white;border:0;width:100%;font-size:18px;padding:14px}
+#qaSent{display:block;min-height:27px;margin-top:10px;font-size:15px}
+</style><script src="gold.js"></script><script src="arcade.js"></script><script src="scene.js?v=6"></script>
 <header><nav><b>슬라이드룸</b><button class=student type=button id=ask hidden>익명 질문</button><small id=status>연결 중</small></nav></header>
 <main>
 <aside class=teacher>
@@ -42,7 +52,13 @@ header{background:#103e35;color:white}nav,main{margin:auto;max-width:560px;paddi
 <details open><summary>새 투표 · 퀴즈 만들기</summary><form id=create><input id=q placeholder="질문" required maxlength=140><label>한 줄에 보기 하나씩 · 2~6개<textarea rows=4 id=choices required placeholder="찬성&#10;반대"></textarea></label><select id=answer><option value="-1">일반 투표</option></select><button class=primary>새로 시작</button></form></details>
 </aside>
 <div>
-<section class=student id=welcome hidden><h2>어떤 이름으로 참여할까요?</h2><form id=join class=row><input id=nickname maxlength=14 placeholder="닉네임" required><button class=primary style="flex:none">입장</button></form></section>
+<section class=student id=welcome hidden><h2>어떤 이름으로 참여할까요?</h2><p style="font-size:12px">투표·주관식·게임 답변은 강사의 컴퓨터에 참여 번호로 저장돼요. 같은 브라우저에서 내 답변을 볼 수 있어요. 채팅과 익명 질문은 답안에 포함되지 않아요.</p><form id=join class=row><input id=nickname maxlength=14 placeholder="닉네임" required><button class=primary style="flex:none">입장</button></form></section>
+<section id=qaPhone hidden>
+<small>Q&A　 ·　 <span id=qaSize></span></small>
+<h2>무엇이든 물어보세요.</h2>
+<form id=qaForm><textarea id=qaText rows=4 maxlength=160 required placeholder="질문을 적어 주세요" aria-label="발표 화면에 올릴 질문"></textarea>
+<p>보내면 발표 화면에 익명으로 바로 공개됩니다.<br>이름이나 연락처는 적지 마세요.</p>
+<button class=primary>질문 올리기</button><output id=qaSent aria-live=polite></output></form></section>
 <div id=active hidden>
 <section id=slide hidden><small id=page></small><img id=frame hidden alt="현재 슬라이드"></section>
 <section id=feature hidden></section>
@@ -71,10 +87,11 @@ $('privateForm').onsubmit=async e=>{
  if(await act('message',input.value)){input.value='';$('privateDialog').close();toast('강사에게 익명으로 보냈어요')}
 }
 const id=localStorage.heroId||=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+const answerKey=localStorage.srAnswersKey||=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
 let s,timer,version=-1,lastInbox,ballotKey
 function toast(t){put('toast',t);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2300)}
 async function act(action,value){
- try{const r=await fetch('action',{method:'POST',headers:{'x-live':'1'},body:JSON.stringify({action,value,id,round:s?.p.id})});if(!r.ok)throw Error(await r.text());return true}catch(e){toast(e.message);return false}
+ try{const r=await fetch('action',{method:'POST',headers:{'x-live':'1'},body:JSON.stringify({action,value,id,round:s?.p.id,secret:['dig','sentence','vote'].includes(action)?answerKey:undefined})});if(!r.ok)throw Error(await r.text());return true}catch(e){toast(e.message);return false}
 }
 for(let i=1;i<=6;i++)$('answer').add(new Option('퀴즈 · 정답 '+i+'번',i-1))
 $('create').onsubmit=async e=>{e.preventDefault();if(s.total&&!confirm('현재 투표 집계를 초기화하고 새로 시작할까요?'))return;await act('start',{q:$('q').value,options:$('choices').value.split('\n'),answer:+$('answer').value})}
@@ -111,7 +128,153 @@ for(const [name,dir] of [['left',-1],['right',1]]){
  b.oncontextmenu=e=>e.preventDefault()
 }
 const remote=!host&&location.protocol==='https:'
+let playFrame
+function followFeed(){
+ const key=!host&&s.name&&s.feed?.key
+ if(playFrame&&playFrame.dataset.key!==key){playFrame.remove();playFrame=null}
+ if(key&&playFrame&&s.feed.ranking)playFrame.contentWindow?.postMessage({ranking:s.feed.ranking},'*')
+ if(!key||playFrame)return
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close())
+ playFrame=document.createElement('iframe')
+ playFrame.title='FLIP · 바로 하는 게임'
+ playFrame.dataset.key=key
+ playFrame.setAttribute('sandbox','allow-scripts')
+ playFrame.style.cssText='position:fixed;z-index:10000;inset:0;width:100%;height:100dvh;border:0;background:#0e1222'
+ const frame=playFrame;fetch(s.feed.ranking?.social?'flip-social.html':s.feed.ranking?'flip-rank.html':'flip.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(code=>{if(frame===playFrame)frame.srcdoc=code}).catch(()=>{frame.remove();if(frame===playFrame){playFrame=null;toast('게임 연결을 확인해 주세요')}})
+ document.body.append(playFrame)
+}
+window.addEventListener('message',e=>{
+ if(playFrame&&e.source===playFrame.contentWindow&&s.feed?.ranking){
+ if(e.data?.flip==='ready')e.source.postMessage({ranking:s.feed.ranking},'*')
+ if(e.data?.flip==='social'&&s.feed.ranking.social){
+ const {kind,game,order,text,token,mask}=e.data
+ act('social',{kind,game,order,text,token,mask,key:s.feed.key}).then(ok=>{if(kind==='comment')e.source.postMessage({commentAck:ok,game},'*');if(kind!=='pulse')refreshChat()})
+ }
+ if(e.data?.flip==='register')act('rankScore',{key:s.feed.key,game:e.data.game,score:e.data.score}).then(ok=>{e.source.postMessage({ack:e.data.token,ok},'*');refreshChat()})
+ }
+ if(!playFrame||e.source!==playFrame.contentWindow||!s.feed||!['ready','play'].includes(e.data?.flip))return
+ act('flip',{key:s.feed.key,game:e.data.flip==='ready'?-1:e.data.game})
+})
 const stream=remote?{}:new EventSource('events?id='+id)
+const goldBox=document.createElement('div')
+goldBox.hidden=true
+goldBox.style.cssText='position:relative;overflow:hidden;width:100%;padding:18px 10px;background:#112740;border-radius:15px;color:white;text-align:center;box-sizing:border-box;border:1px solid #49607b'
+goldBox.innerHTML='<strong></strong><div style="margin:16px 0;overflow:hidden;border-radius:6px;outline:1px solid #b0bcc8;touch-action:manipulation"></div><b style="font-size:14px;color:#166354"></b>'
+$('active').prepend(goldBox)
+const mapBox=goldBox.querySelector('div')
+let autoJoin=false
+mapBox.onclick=async e=>{
+ const g=s.gold
+ if(!g||g.dots.length||g.totals)return
+ const b=mapBox.getBoundingClientRect()
+ await act('dig',{key:g.key,round:g.round,x:900*(e.clientX-b.left)/b.width,y:400*(e.clientY-b.top)/b.height});refreshChat()
+}
+function updateGold(g){
+ goldBox.hidden=!g
+ $('slide').style.display=g?'none':''
+ if(!g)return
+ goldBox.querySelector('strong').textContent=g.round===1?'딱 한 번, 어디를 파겠어요?':(g.results?'2005 → 2006 · 국내 시장의 변화':'2005년, 어디에 시간을 투자하시겠어요?')
+ const key=JSON.stringify(g)
+ if(mapBox.dataset.key===key)return
+ const session=g.key+':'+g.round
+ const opening=mapBox.dataset.session===session&&g.totals&&mapBox.dataset.open==='false'
+ const landing=!g.totals&&g.dots.length&&mapBox.dataset.count==='0'
+ Object.assign(mapBox.dataset,{key,session,open:String(!!g.totals),count:g.dots.length})
+ mapBox.innerHTML=goldMap(g,true,landing?0:Infinity)
+ if(opening)mineReveal(goldBox,g.round)
+ const hit=g.dots[0]?.[2]
+ goldBox.querySelector(':scope > b').style.color=hit===false?'#ffb5a3':'#ffdb77'
+ goldBox.querySelector(':scope > b').style.fontSize=g.dots.length?'18px':'14px'
+ if(g.round===2){
+ const pt=g.dots[0]
+ goldBox.querySelector(':scope > b').style.color='#ffdb77'
+ goldBox.querySelector(':scope > b').style.fontSize='15px'
+ goldBox.querySelector(':scope > b').textContent=pt?'내 선택 · '+g.sectors[Number(pt[0]>=450)+2*Number(pt[1]>=200)]:g.results?'노란색은 성장한 분야예요':'일하고 싶은 분야 한 곳을 눌러 주세요'
+ return
+ }
+ const pt=g.dots[0]
+ const near=pt&&g.zones?.some(([x,y])=>Math.hypot(x-pt[0],y-pt[1])<110)
+ const msg=g.totals?(!pt?'이번 판은 관전했어요':hit?'금광 발견!':near?'아깝다! 금광 바로 옆이었어요':'이번엔 돌만 나왔어요'):pt?'자리 선택 완료! 공개를 기다려 주세요':'지도에서 한 곳을 톡 눌러 주세요'
+ const result=goldBox.querySelector(':scope > b')
+ result.textContent=msg
+ result.style.display='block'
+ if(g.totals&&pt){
+ const badge=document.createElement('img')
+ badge.src=mineIcon(hit?'gold':'rock')
+ badge.style.cssText='display:block;margin:0 auto 8px;width:54px;image-rendering:pixelated'
+ result.prepend(badge)
+ }
+
+}
+
+const gallery=document.createElement('dialog')
+gallery.id='ideaGallery'
+gallery.innerHTML='<header><strong>한 문장 아이디어</strong><button type="button">닫기</button></header><p></p><section></section>'
+document.body.append(gallery)
+gallery.querySelector('button').onclick=()=>gallery.close()
+const heartStyle=document.createElement('style')
+heartStyle.textContent=`
+#ideaGallery{margin:auto;border:0;padding:0;border-radius:20px;width:min(96vw,580px);max-height:90dvh;background:#f0f5f3;color:#113f37;text-align:left;overflow:auto;overscroll-behavior:contain}
+#ideaGallery::backdrop{background:#0c1d35ab}
+#ideaGallery header{position:sticky;top:0;background:#103e35;color:white;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;z-index:1;font-size:18px}
+#ideaGallery button{border:0;border-radius:12px;font-weight:700;padding:9px 12px;background:#edf4f1;color:#174739;width:auto;margin:0;box-shadow:none;flex:none}
+#ideaGallery p{font-size:14px;margin:14px}
+#ideaGallery section{padding:0 10px 8px;background:none;border:0}
+#ideaGallery article{background:white;display:flex;align-items:center;gap:12px;padding:15px 13px;margin-bottom:9px;border-radius:14px;font-size:16px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+#ideaGallery article span{flex:1;min-width:0}
+#ideaGallery article small{display:block;color:#22785f;font-size:12px;margin-bottom:5px}
+#ideaGallery article button{min-width:68px;min-height:48px;font-size:17px;color:#78304a;background:#fff0f4}
+#ideaGallery button[aria-pressed=true]{background:#cf325e;color:white}
+#ideaGallery button:disabled{opacity:1}
+`
+document.head.append(heartStyle)
+let galleryRound=null,galleryClosed=false
+function showGallery(){
+ const board=s.ideas
+ if(!board||!board.items.length||!s.name||host){
+ if(gallery.open)gallery.close()
+ galleryRound=null;return
+ }
+ const fresh=galleryRound!==s.p.id,container=gallery.querySelector('section')
+ if(fresh){
+ galleryRound=s.p.id
+ container.replaceChildren()
+ for(const item of board.items){
+ const row=document.createElement('article'),body=document.createElement('span'),title=document.createElement('small'),like=document.createElement('button')
+ title.textContent=(item.mine?'내 아이디어 · ':'')+'#'+(item.index+1)
+ body.append(title,document.createTextNode(item.text))
+ row.append(body,like);container.append(row)
+ like.dataset.idx=String(item.index)
+ like.onclick=async()=>{
+ if(like.disabled||s.ideas?.closed||galleryRound!==s.p.id)return
+ like.disabled=true
+ const ok=await act('heart',{index:item.index,on:like.getAttribute('aria-pressed')!=='true'})
+ if(ok)refreshChat()
+ else{like.disabled=false;gallery.querySelector('p').textContent='다시 시도해 주세요.'}
+ }
+ }
+ if(!gallery.open)gallery.showModal()
+ gallery.scrollTop=0
+ }
+ if(fresh||board.closed!==galleryClosed){
+ galleryClosed=board.closed
+ const ordered=board.items.slice()
+ if(board.closed)ordered.sort((a,b)=>b.count-a.count)
+ const rows=Array.from(container.children)
+ if(board.closed){for(const item of ordered)container.append(rows[item.index]);gallery.scrollTop=0}
+ }
+ gallery.querySelector('p').textContent=board.closed?'좋아요가 마감됐어요. 많이 받은 순서대로 모았어요.':'마음에 드는 아이디어에 ♡를 눌러 주세요. 다시 누르면 취소돼요.'
+ for(const row of container.children){
+ const like=row.querySelector('button')
+
+ const item=board.items[+like.dataset.idx]
+ like.disabled=item.mine||board.closed
+ like.setAttribute('aria-pressed',String(item.liked))
+ like.setAttribute('aria-label',item.mine?'내가 받은 좋아요 '+item.count:'아이디어 '+(item.index+1)+' 좋아요 '+item.count)
+ like.textContent=(item.liked||item.mine||board.closed?'♥ ':'♡ ')+item.count
+ }
+}
+
 let refreshChat=()=>{}
 if(remote){
  let timeout,busy=false,again=false
@@ -130,12 +293,34 @@ if(remote){
  setTimeout(poll,0)
 }
 stream.onerror=()=>put('status','재연결 중…')
+$('qaForm').onsubmit=async e=>{
+ e.preventDefault()
+ const field=$('qaText'),text=field.value.trim(),button=e.target.querySelector('button')
+ if(!s?.qa||!text||button.disabled)return
+ button.disabled=true;put('qaSent','보내는 중…')
+ try{
+ if(await act('qaAsk',{slide:s.active,text})){field.value='';put('qaSent','질문을 올렸어요.');refreshChat()}
+ else put('qaSent','전송되지 않았어요. 잠시 후 다시 시도해 주세요.')
+ }finally{button.disabled=false}
+}
+$('qaText').oninput=()=>put('qaSent','')
 stream.onmessage=e=>{
  s=JSON.parse(e.data)
+ followFeed()
+ if(!host){
+ const k='srNick:'+location.pathname
+ if(s.name){localStorage[k]=s.name;autoJoin=false}
+ else if(localStorage[k]&&!autoJoin){autoJoin=true;act('join',localStorage[k]).then(ok=>{if(!ok)autoJoin=false})}
+ updateGold(s.gold)
+ }
  const {p,mine,counts,total}=s
  put('status',(s.bots?'연습 · 봇 '+s.bots+'명　':'● LIVE　')+s.online+'명 접속')
  $('welcome').hidden=host||!!s.name;$('active').hidden=!host&&!s.name
- $('ask').hidden=host||!s.name
+ const publicQ=!!(!host&&s.name&&s.qa)
+ $('qaPhone').hidden=!publicQ
+ document.body.classList.toggle('qaLive',publicQ)
+ if(publicQ)put('qaSize','대기 중인 질문 '+s.qa.count+'개')
+ $('ask').hidden=host||!s.name||publicQ
  if(host){
  put('url',s.url)
  const list=$('publicLog')
@@ -177,16 +362,22 @@ stream.onmessage=e=>{
  ballotKey=key;put('opts','')
  const list=$('opts')
  if(p.open&&!host){
- const form=document.createElement('form'),a=document.createElement('input'),b=document.createElement('button')
+ const form=document.createElement('form'),a=document.createElement(p.topic==='idea'?'textarea':'input'),b=document.createElement('button')
  form.style.cssText='display:flex;gap:5px;width:100%'
- a.id='sentence';a.maxLength=p.topic?24:80;a.required=true;a.placeholder=p.topic==='job'?'직업 하나':p.topic==='career'?'짧게 한 줄로':'한 문장으로 답해주세요';a.value=mine||''
+ a.id='sentence';a.maxLength=p.topic&&p.topic!=='idea'?24:80;a.required=true;a.placeholder=p.topic==='job'?'직업 하나':p.topic==='career'?'짧게 한 줄로':'한 문장으로 답해주세요';a.value=mine||''
  a.style.cssText='font-size:16px;min-width:0;flex:1;background:white;color:#152635;margin:0;padding:9px'
  b.textContent=mine?'수정':'제출';b.style.cssText='width:auto;flex:none;margin:0'
+ if(p.topic==='idea'){a.rows=2;a.placeholder='내 아이디어 한 문장 · 80자 이내';a.style.height='66px'}
  form.append(a,b);list.append(form)
- const hint=document.createElement('small');hint.style.color='inherit';hint.textContent='답변 일부가 화면에 표시될 수 있어요. 개인정보는 빼 주세요.';list.append(hint)
+ const hint=document.createElement('small');hint.style.color='inherit';hint.textContent='답변이 익명으로 공개됩니다. 개인정보는 빼 주세요.';list.append(hint)
  form.onsubmit=async e=>{e.preventDefault();if(!a.value.trim()||s.p.id!==p.id)return;b.disabled=true;if(await act('sentence',a.value.trim())){a.blur();toast('답변을 저장했어요');if(remote)refreshChat()}b.disabled=false}
  }else if(!p.open){
- for(const [label,num] of s.groups||[]){const chip=document.createElement('span');chip.style.cssText='display:inline-block;padding:5px 10px;margin:3px;background:#21574d;color:white;border-radius:24px';chip.textContent=label+' '+num;list.append(chip)}
+ if(p.topic==='idea'){
+ const more=document.createElement('button')
+ more.textContent='아이디어 모아보기 ♥'
+ more.onclick=()=>gallery.showModal()
+ if(!host)list.append(more)
+ }else for(const [label,num] of s.groups||[]){const chip=document.createElement('span');chip.style.cssText='display:inline-block;padding:5px 10px;margin:3px;background:#21574d;color:white;border-radius:24px';chip.textContent=label+' '+num;list.append(chip)}
  list.style.display='block'
  if(!total)list.textContent='아직 응답이 없습니다.'
  }
@@ -206,8 +397,9 @@ stream.onmessage=e=>{
  put('help',p.open?(host?'마감하면 학생에게 집계와 정답이 공개됩니다.':mine===undefined?'하나를 골라 주세요.':'참여 완료 · 마감 전까지 변경할 수 있어요.'):(s.answer>=0?('정답은 '+(s.answer+1)+'번'+(mine===s.answer?' 🎉 정답이에요!':'')):'투표가 끝났어요.'))
  }
  }
+ showGallery()
  reactions.forEach((x,i)=>x.textContent=s.reactions[i])
  if(host&&lastInbox!==JSON.stringify(s.messages)){lastInbox=JSON.stringify(s.messages);put('inbox',s.messages.length?'':'아직 도착한 메시지가 없습니다.')
  for(const m of s.messages){const el=document.createElement('p');el.textContent=m.text;$('inbox').append(el);button('inbox','모두에게 공개',()=>act('show',m.key))}}
 }
-</script></html>
+</script><script src="answers.js"></script></html>

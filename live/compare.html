@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#11151e;color:#f4f6fc;font:600 2vw -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.05em;padding:4vw 6vw;overflow:hidden}
+header,footer,section,article{display:flex;align-items:center}header,footer{justify-content:space-between;color:#b7c2d3;font-size:1.7vw}header b{color:#8cf1c2}
+h1{font-size:4.2vw;letter-spacing:-.06em;margin:1.3vw 0 3.6vw}main{display:grid;grid-template-columns:1fr 26vw;gap:4vw}
+section{gap:2vw;height:8.5vw}label{width:10vw}small{display:block;color:#a3adc1;font-size:1.55vw;letter-spacing:0;margin-top:.6vw}
+.track{flex:1;background:#222a38;border-radius:.8vw;overflow:hidden;height:4.5vw}
+.bar{background:#95a6c3;width:0;height:100%;transition:width .65s ease-out;border-radius:.8vw}
+section+section .bar{background:#71ecc0}strong{width:10vw;font-size:3.2vw;text-align:right}
+aside{border-left:1px solid #39414e;display:grid;justify-items:center;align-content:center;gap:1vw;color:#c4cddd}
+#diff{font-size:5vw;color:#81f5c6;letter-spacing:-.05em}
+article{background:#1e2633;border-radius:1.6vw;margin:3vw 0 2.2vw;padding:2vw 0;justify-content:space-evenly;color:#ccd3e1}
+article b{margin-left:1vw;color:white;font-size:2.5vw}article b:last-child{color:#81f5c6}
+button{color:#aab5c8;background:transparent;border:1px solid #435065;border-radius:8px;padding:.6vw 1vw;font:inherit;font-size:1.4vw;cursor:pointer}
+</style>
+<header><b>가설 검증　 /　 1인당 평균 플레이 횟수</b><span id="status"></span></header>
+<h1>랭킹이 생기면 몇 판 더 할까?</h1>
+<main><div>
+<section><label>랭킹 전<small></small></label><div class="track"><div class="bar"></div></div><strong></strong></section>
+<section><label>랭킹 후<small></small></label><div class="track"><div class="bar"></div></div><strong></strong></section>
+</div><aside>한 사람당 변화<div id="diff"></div></aside></main>
+<article><span>줄었다 <b></b></span><span>같았다 <b></b></span><span>늘었다 <b></b></span></article>
+<footer><span id="note"></span><button id="reset">새 측정</button></footer>
+<script>
+const $=s=>document.querySelector(s)
+function render({n,ms,totals,changes,complete,opened}){
+ $('#status').textContent=(complete?'5분씩 측정 완료':ms.some(Boolean)?'중간 결과':'측정 전')+'　·　공통 참여 '+n+'명'
+ const delta=(totals[1]-totals[0])/n
+ const fmt=x=>x!==0&&Math.abs(x)<.05?Math.abs(x).toFixed(3):Math.abs(x).toFixed(1)
+ $('#diff').textContent=n?(delta>0?'+':delta<0?'−':'')+fmt(delta)+'판':'—'
+ document.querySelectorAll('section').forEach((el,i)=>{
+ const seconds=Math.floor(ms[i]/1000)
+ el.querySelector('small').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' / 5:00'
+ el.querySelector('strong').textContent=n?fmt(totals[i]/n)+'판':'—'
+ el.querySelector('.bar').style.width=totals[i]/Math.max(1,...totals)*100+'%'
+ })
+ document.querySelectorAll('article b').forEach((el,i)=>el.textContent=n?changes[i]+'명':'—')
+ $('#note').textContent=(n?'두 화면을 모두 연 학생 기준 · 0판 포함':'두 게임 화면에 모두 접속해야 비교할 수 있어요')+'　 |　전 '+opened[0]+'명 · 후 '+opened[1]+'명 접속'
+}
+render({n:0,ms:[0,0],totals:[0,0],changes:[],opened:[0,0]})
+window.onmessage=e=>{if(e.source===parent&&e.data?.report)render(e.data.report)}
+$('#reset').onclick=()=>parent.postMessage({flip:'trialReset'},'*')
+window.onkeydown=e=>parent.postMessage({flipKey:e.code},'*')
+document.body.onclick=e=>{if(!e.target.closest('button'))parent.postMessage({flipKey:'ArrowRight'},'*')}
+parent.postMessage({flip:'ready'},'*')
+</script></html>
